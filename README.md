@@ -4,7 +4,7 @@
 
 ## 自動抓取（每 1 小時）
 
-- GitHub Actions（`.github/workflows/hourly-patrol.yml`）每小時巡 `sources.json` 的公開來源，來源有變動才更新 `patrol-status.json`。
+- GitHub Actions 每小時巡邏 workflow 已備好（本機 `.github/workflows/hourly-patrol.yml`），但目前 GitHub integration 沒有 workflows 權限（推送 403），待授權後啟用；啟用後每小時巡 `sources.json` 公開來源，變動才更新 `patrol-status.json`。
 - 本頁開啟時每小時讀取巡邏紀錄顯示；手動按「更新情報」馬上檢查。
 - 需登入或地區封鎖的來源不硬抓，交辦安人工巡邏；新套組由安巡邏寫入或按「＋ 新增情報」加入，不假裝靜態頁抓得到。
 

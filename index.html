@@ -253,7 +253,7 @@ body{font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,san
     <div class="actions"><button class="btn small" id="geminiSave" type="button">儲存串接設定</button>
     <button class="chipbtn" id="pwaInstall" type="button">安裝到主畫面</button>
     <button class="chipbtn" id="shareTest" type="button">系統分享</button></div>
-    <p class="status" id="toolStatus" role="status">GitHub Actions 每小時巡追蹤來源並寫入 patrol-status.json，本頁每小時讀取；Gemini 有填 key 才真的呼叫，沒填不假裝 AI 寫過。</p>
+    <p class="status" id="toolStatus" role="status">本頁開啟時每小時檢查全部追蹤來源；GitHub Actions 每小時巡邏 workflow 已備好，待 GitHub 授權 workflows 權限後啟用（目前 integration 403）。Gemini 有填 key 才真的呼叫，沒填不假裝 AI 寫過。</p>
     <h4 class="settings-h">目前規則一覽</h4>
     <ul class="rules">
       <li>編輯與排程未存內容自動存草稿，背景自動抓取、重載都不洗掉，存檔成功才清草稿。</li>
@@ -290,7 +290,7 @@ body{font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,san
       <li>明細裡展開閱讀看內文、資訊欄與圖片庫；一鍵下載全部圖片逐張下、不做 zip，右邊修復圖片只重抓那一篇。</li>
       <li>編輯標題與內文未存會自動存草稿；排程 IG 發文先過 humanizer 檢查，確認後進「進入排程」。</li>
       <li>脆不自動發：按「複製給安發脆」貼回聊天通知安何時發，發完回排程預覽填連結標記已發文。</li>
-      <li>自動抓取每 1 小時一次（GitHub Actions 巡來源＋本頁讀取）；手動按「更新情報」馬上檢查。</li>
+      <li>自動抓取每 1 小時一次（本頁開啟時每小時檢查；GitHub Actions 巡邏待授權啟用）；手動按「更新情報」馬上檢查。</li>
       <li>設定裡管理協作 skill、來源、串接工具與紀錄；Gemini key 只存這台瀏覽器。</li>
     </ul>
   </div></div></div>
@@ -1781,11 +1781,11 @@ function patrolCheck(manual){
     if(status&&status.sources&&status.sources.length){
       var changed=status.sources.filter(function(s){return s.changed}).length;
       var ok=status.sources.filter(function(s){return s.ok}).length;
-      message="GitHub Actions 每小時巡邏紀錄："+ok+"/"+status.sources.length+" 個來源抓得到"
+      message="每小時巡邏紀錄："+ok+"/"+status.sources.length+" 個來源抓得到"
         +(changed?"，"+changed+" 個來源有變動（新套組等安巡邏寫入或按新增情報）":"，來源沒有新變動")
         +"（上次來源變動紀錄 "+fmtLocal(status.checkedAt)+"，每小時巡邏沒變動不重寫）";
     }else{
-      message="已檢查全部 "+active.length+" 個追蹤來源；靜態頁跨域解析不到內容，GitHub Actions 每小時巡邏紀錄還沒產生時不假裝抓到新套組。";
+      message="已檢查全部 "+active.length+" 個追蹤來源；靜態頁跨域解析不到內容，每小時巡邏紀錄還沒產生時不假裝抓到新套組。";
     }
     state.patrolLog.unshift({at:state.settings.lastPatrol,message:message});
     state.patrolLog=state.patrolLog.slice(0,24);
