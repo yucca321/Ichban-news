@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:,">
-<title>玩具抽賞情報誌 HTML5 原型</title>
+<title>MU一番賞動漫情報誌</title>
 <style>
 :root{--ivory:#fdfaf3;--ink:#33302a;--muted:#7a7263;--rose:#2e5fa3;--rose-deep:#1d4478;--rose-soft:#dbe7f6;--card:#fffdf7;--line:#e7dcc4;--chip:#eef3fb;--ok:#2e7d4f;--warn:#b3261e;--shadow:0 6px 22px rgba(90,70,30,.12)}
 @media (prefers-color-scheme:dark){:root{--ivory:#171a22;--ink:#ece5d4;--muted:#a79f8d;--rose:#8db4e8;--rose-deep:#bcd4f5;--rose-soft:#27354d;--card:#202633;--line:#39415a;--chip:#27354d;--shadow:0 6px 22px rgba(0,0,0,.4)}}
@@ -120,26 +120,180 @@ body.modal-open{overflow:hidden}
 .lb-cap{text-align:center;font-weight:700;margin:12px 0 4px}
 .lb-nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:10px}
 .hidden{display:none!important}
+
+/* MU一番賞動漫情報誌 同步主房間設計（2026-12-30）：婚紗白＋藍玫瑰 */
+:root{--ivory:#fffbf7;--ink:#1e2a3a;--muted:#54657c;--rose:#315e9e;--rose-deep:#1f3a5f;--rose-soft:#dce8f5;--card:#ffffff;--line:#d9e2ee;--chip:#f1f5fa;--ok:#1e7a4c;--warn:#b3261e;--masthead:#2a6fbe;--stamp:#c0392b}
+@media (prefers-color-scheme:dark){:root{--ivory:#121922;--ink:#edf2f9;--muted:#a9bacd;--rose:#4577ac;--rose-deep:#dce8f5;--rose-soft:#24344a;--card:#1b2534;--line:#33445c;--chip:#222f42;--masthead:#4a86c5}}
+body{font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif}
+.masthead{text-align:left;display:flex;align-items:flex-start;gap:.75rem;flex-wrap:wrap;border-top:0}
+.masthead .dept{font-size:12px;color:var(--muted);letter-spacing:.08em}
+.masthead h1{font-size:clamp(19px,5vw,30px);font-weight:800;color:var(--masthead);letter-spacing:.01em;white-space:nowrap}
+.masthead .sub{color:var(--muted);font-size:13px;letter-spacing:0;margin:.2rem 0 0}
+.head-actions{margin-left:auto;display:flex;gap:.5rem;align-items:center}
+.status-row{display:flex;gap:.5rem;flex-wrap:wrap;margin:.75rem 0 .25rem}
+.status-row button{min-height:2.5rem;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:.45rem .9rem;font:inherit;font-size:14px;cursor:pointer}
+.status-row button[aria-pressed="true"]{background:var(--rose);color:#fff;border-color:var(--rose);font-weight:700}
+.status-row .add-btn{border-style:dashed;color:var(--rose);font-weight:700;background:transparent}
+.tabs{justify-content:flex-start}
+.tab,.chipbtn,.btn{min-height:2.5rem}
+.magname{font-size:12px;color:var(--muted);margin:0}
+.titlebtn{display:block;width:100%;text-align:left;background:none;border:0;padding:.25rem 0;font:inherit;font-size:17px;font-weight:700;color:var(--ink);cursor:pointer;line-height:1.45;min-height:2.5rem}
+.hookline{color:var(--muted);font-size:14px;margin:.25rem 0}
+.metalike{color:var(--muted);font-size:13px;margin:.25rem 0}
+.tag{display:inline-flex;align-items:center;border-radius:999px;padding:.15rem .6rem;font-size:12px;background:var(--chip);color:var(--muted)}
+.tag.ok{background:#e3f2e8;color:#1e7a4c}.tag.mid{background:var(--rose-soft);color:var(--rose)}.tag.warn{background:#fbe9e7;color:var(--stamp)}
+.settings-h{margin:1.1rem 0 .4rem;font-size:16px}
+.rules{margin:.25rem 0;padding-left:1.2rem;line-height:1.7;font-size:14px}
+.check-panel{border:1px solid var(--line);border-radius:12px;padding:.75rem;background:var(--chip);margin:.75rem 0;font-size:14px}
+.checkline{display:flex;gap:.5rem;align-items:center}
+.chipbtn.danger{color:var(--stamp)}
+.form-grid{display:grid;gap:.6rem}
+.form-grid label,.modal-body>label{display:grid;gap:.25rem;font-size:14px}
+.form-grid input,.form-grid textarea,.modal-body>label textarea{width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:10px;padding:.55rem .7rem;font:inherit;background:var(--card);color:var(--ink);min-height:2.75rem}
 </style>
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#7aa2d6">
+<meta name="theme-color" content="#2a6fbe">
+<meta name="description" content="MU一番賞動漫情報誌：待審／進入排程／已發文、排程發文預覽、每小時自動抓取、複製 IG／脆文案。">
 <link rel="apple-touch-icon" href="icon-192.png">
 </head>
 <body>
 <div class="wrap">
 <header class="masthead">
-<div class="rose-mark" aria-hidden="true">❦</div>
-<h1>玩具抽賞情報誌</h1>
-<p>2026-12-25 查證・官方宣傳首圖</p>
-</header>
-<nav class="tabs" id="tabs" aria-label="品牌篩選"></nav>
-<div class="toolbar">
-<button class="btn small" id="btnRefresh" type="button">↻ 更新</button>
-<button class="btn ghost small" id="btnAdd" type="button">＋ 新增情報</button>
-<button class="btn ghost small" id="btnSources" type="button">來源管理</button>
+<div>
+<div class="dept">一番賞排程發文部門</div>
+<h1>MU一番賞動漫情報誌</h1>
+<p class="sub">官方宣傳首圖・每 1 小時自動抓取</p>
 </div>
+<div class="head-actions">
+<button class="btn small" id="btnRefresh" type="button">更新情報</button>
+<button class="btn ghost small" id="btnSettings" type="button" aria-label="設定">⚙ 設定</button>
+</div>
+</header>
+<div class="status-row" id="statusRow" role="group" aria-label="分類">
+<button class="add-btn" id="btnAdd" type="button">＋ 新增情報</button>
+<button type="button" data-status="pending" aria-pressed="true">● 待審</button>
+<button type="button" data-status="ready" aria-pressed="false">▦ 進入排程</button>
+<button type="button" data-status="done" aria-pressed="false">✓ 已發文</button>
+</div>
+<nav class="tabs" id="tabs" aria-label="品牌篩選"></nav>
 <main class="grid" id="grid"></main>
 <p class="preview-note" id="emptyNote" hidden>這個品牌目前沒有收錄的套組，按「＋ 新增情報」可以自己加一篇。</p>
+
+<div class="modal-backdrop hidden" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+  <div class="modal-sheet"><div class="modal-head"><h2 id="detailTitle">明細</h2><button class="modal-close" type="button" data-close aria-label="關閉明細">×</button></div>
+  <div class="modal-body" id="detailBody"></div></div></div>
+
+<div class="modal-backdrop hidden" id="editModal" role="dialog" aria-modal="true" aria-labelledby="editHeading">
+  <div class="modal-sheet"><div class="modal-head"><h2 id="editHeading">✏️ 編輯標題與內文</h2><button class="modal-close" type="button" data-close aria-label="關閉編輯">×</button></div>
+  <div class="modal-body">
+    <div class="form-grid">
+      <label>類型<input id="eType" placeholder="例：一番賞／線上抽賞／活動"></label>
+      <label>封面小字名<input id="eJp" placeholder="原名或系列名"></label>
+      <label>IG 標題（封面文字也是這句）<input id="eTitle"></label>
+      <label>脆主題（IP 名稱，只填主題欄）<input id="eTopic" placeholder="例：航海王"></label>
+      <label>脆標題（鉤子，不重複主題）<textarea id="eHook" rows="3"></textarea></label>
+      <label>內文（IG 與脆共用）<textarea id="eBody" rows="7"></textarea></label>
+      <label>Hashtags<input id="eTags" placeholder="#一番賞 #動漫情報"></label>
+    </div>
+    <p class="status" id="editStatus" role="status"></p>
+    <div class="actions"><button class="btn" id="eSave" type="button">存檔</button>
+    <button class="chipbtn" id="eDiscard" type="button">放棄草稿</button>
+    <button class="chipbtn" data-close type="button">先關閉（草稿保留）</button></div>
+  </div></div></div>
+
+<div class="modal-backdrop hidden" id="scheduleModal" role="dialog" aria-modal="true" aria-labelledby="scheduleHeading">
+  <div class="modal-sheet"><div class="modal-head"><h2 id="scheduleHeading">📅 排程 IG 發文</h2><button class="modal-close" type="button" data-close aria-label="關閉排程預覽">×</button></div>
+  <div class="modal-body">
+    <p class="preview-note" id="scheduleTarget"></p>
+    <div class="form-grid">
+      <label>IG 發佈時間（台北時間）<input id="scWhen" type="datetime-local"></label>
+      <label>脆主題（IP 名稱標記）<input id="scTopic" placeholder="例：航海王"></label>
+      <label>脆貼文連結（發完填）<input id="scThreadsUrl" placeholder="https://www.threads.com/@…/post/…"></label>
+    </div>
+    <div id="scHumanizer" class="check-panel"></div>
+    <div id="scPreview"></div>
+    <div class="actions"><button class="btn" id="scConfirm" type="button">確認排程 IG</button>
+    <button class="chipbtn" id="scCopyIg" type="button">複製 IG</button>
+    <button class="chipbtn" id="scCopyThreads" type="button">複製給安發脆</button></div>
+    <div class="actions"><button class="chipbtn" id="scCancel" type="button">取消排程，回到待審</button>
+    <button class="chipbtn" id="scMarkDone" type="button">標記已發文</button>
+    <button class="chipbtn" data-close type="button">先關閉</button></div>
+  </div></div></div>
+
+<div class="modal-backdrop hidden" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsHeading">
+  <div class="modal-sheet"><div class="modal-head"><h2 id="settingsHeading">⚙️ 設定</h2><button class="modal-close" type="button" data-close aria-label="關閉設定">×</button></div>
+  <div class="modal-body">
+    <p class="status" id="settingsSummary" role="status"></p>
+    <h4 class="settings-h">常用控制</h4>
+    <div class="actions">
+      <button class="chipbtn" id="setAdd" type="button">＋ 新增情報</button>
+      <button class="chipbtn" id="setNotes" type="button">交代安紀錄</button>
+      <button class="chipbtn" id="btnSources" type="button">來源管理</button>
+      <button class="chipbtn" id="setRepairAll" type="button">修復全部圖片</button>
+      <button class="chipbtn" id="setHelp" type="button">使用說明</button>
+    </div>
+    <h4 class="settings-h">協作 skill 明細（可自行增加）</h4>
+    <p class="preview-note">原本藏在情報誌工作流裡的協作技能全部攤開：啟用中的會帶進撰文提示與檢查，停用的不帶入；穆穆新增的照寫的用途用。</p>
+    <div id="skillList" class="source-list"></div>
+    <div class="form-grid">
+      <label>Skill 名稱<input id="skillName" placeholder="例：my-skill"></label>
+      <label>用在哪一步<input id="skillStage" placeholder="總流程／巡邏找情報／撰文／校對檢查…"></label>
+      <label>用途備註<textarea id="skillNote" rows="2"></textarea></label>
+    </div>
+    <div class="actions"><button class="btn small" id="skillAdd" type="button">＋ 增加協作 skill</button>
+    <button class="chipbtn" id="skillRestore" type="button">補回內建 skill</button></div>
+    <h4 class="settings-h">情報來源一覽</h4>
+    <p class="source-meta" id="sourceOverview"></p>
+    <h4 class="settings-h">串接工具</h4>
+    <div class="form-grid">
+      <label class="checkline"><input id="hourlyToggle" type="checkbox"> 自動抓取：每 1 小時巡一次全部追蹤中來源</label>
+      <label>Gemini API key（只存這台瀏覽器，不上傳）<input id="geminiKey" type="password" autocomplete="off" placeholder="沒填就用本機檢查與模板"></label>
+      <label>Gemini model<input id="geminiModel"></label>
+    </div>
+    <div class="actions"><button class="btn small" id="geminiSave" type="button">儲存串接設定</button>
+    <button class="chipbtn" id="pwaInstall" type="button">安裝到主畫面</button>
+    <button class="chipbtn" id="shareTest" type="button">系統分享</button></div>
+    <p class="status" id="toolStatus" role="status">GitHub Actions 每小時巡追蹤來源並寫入 patrol-status.json，本頁每小時讀取；Gemini 有填 key 才真的呼叫，沒填不假裝 AI 寫過。</p>
+    <h4 class="settings-h">目前規則一覽</h4>
+    <ul class="rules">
+      <li>編輯與排程未存內容自動存草稿，背景自動抓取、重載都不洗掉，存檔成功才清草稿。</li>
+      <li>自動抓取情報每 1 小時巡一次全部追蹤中來源；沒新變動安靜不重寫，有新才進待審。</li>
+      <li>分類只有待審／進入排程／已發文；新增情報在待審左邊，每一篇修復圖片在一鍵下載右邊，一次只重抓那一篇。</li>
+      <li>公開文案不寫抽獎、不寫單抽價；價格只放資訊欄。脆主題是 IP 名稱標記，只填主題欄，內文不重複。</li>
+      <li>封面優先官方宣傳主圖全圖不裁切，寬 ≥1080 優先；穆穆手改欄位不被自動巡邏覆蓋。</li>
+      <li>每篇進排程前強制 humanizer-zh-tw 檢查，未過不進排程，每次登記台帳。</li>
+      <li>靜態 HTML5 不能自己登入 IG 自動發文：排程到期提醒＋複製 IG／複製給安發脆；主房間排程到期直接發、FB 由 IG 同步。</li>
+      <li>來源被擋、需登入、要 VPN 屬於交辦安，不是錯誤；真的看到內容才算巡過。</li>
+    </ul>
+    <h4 class="settings-h">紀錄</h4>
+    <p class="preview-note">humanizer 台帳（最近 12 筆）</p><div id="ledgerList"></div>
+    <p class="preview-note">自動抓取紀錄（最近 8 筆）</p><div id="patrolLog"></div>
+    <h4 class="settings-h">刪除的情報</h4>
+    <div id="deletedList"></div>
+  </div></div></div>
+
+<div class="modal-backdrop hidden" id="notesModal" role="dialog" aria-modal="true" aria-labelledby="notesHeading">
+  <div class="modal-sheet"><div class="modal-head"><h2 id="notesHeading">交代安紀錄</h2><button class="modal-close" type="button" data-close aria-label="關閉交代安紀錄">×</button></div>
+  <div class="modal-body">
+    <p class="preview-note">想到什麼先寫下來存成紀錄，再複製貼回原生聊天給安；存了不代表已送出，貼過去才算交代。</p>
+    <label>新的交代<textarea id="noteText" rows="4" placeholder="一句話、連結或截圖說明都可以"></textarea></label>
+    <div class="actions"><button class="btn small" id="noteAdd" type="button">存成紀錄</button>
+    <button class="chipbtn" id="noteCopyAll" type="button">複製全部待交代給安</button></div>
+    <div id="noteList" class="source-list"></div>
+  </div></div></div>
+
+<div class="modal-backdrop hidden" id="helpModal" role="dialog" aria-modal="true" aria-labelledby="helpHeading">
+  <div class="modal-sheet"><div class="modal-head"><h2 id="helpHeading">使用說明</h2><button class="modal-close" type="button" data-close aria-label="關閉使用說明">×</button></div>
+  <div class="modal-body">
+    <ul class="rules">
+      <li>上方先分待審／進入排程／已發文，品牌是次要篩選；點標題看明細，關閉回原位置。</li>
+      <li>明細裡展開閱讀看內文、資訊欄與圖片庫；一鍵下載全部圖片逐張下、不做 zip，右邊修復圖片只重抓那一篇。</li>
+      <li>編輯標題與內文未存會自動存草稿；排程 IG 發文先過 humanizer 檢查，確認後進「進入排程」。</li>
+      <li>脆不自動發：按「複製給安發脆」貼回聊天通知安何時發，發完回排程預覽填連結標記已發文。</li>
+      <li>自動抓取每 1 小時一次（GitHub Actions 巡來源＋本頁讀取）；手動按「更新情報」馬上檢查。</li>
+      <li>設定裡管理協作 skill、來源、串接工具與紀錄；Gemini key 只存這台瀏覽器。</li>
+    </ul>
+  </div></div></div>
 
 <div class="modal-backdrop hidden" id="addModal" role="dialog" aria-modal="true" aria-labelledby="addModalTitle">
 <div class="modal-sheet">
@@ -212,7 +366,7 @@ body.modal-open{overflow:hidden}
 <label class="fl" for="sCategory">種類（自己手寫）</label>
 <input type="text" id="sCategory" placeholder="例：線上抽賞、實體抽賞、展覽情報">
 <label class="fl" for="sFreq">預計巡邏頻率</label>
-<select id="sFreq"><option>每 6 小時</option><option>每天</option><option>每 2 天</option><option>手動巡邏</option></select>
+<select id="sFreq"><option>每 1 小時</option><option>每 6 小時</option><option>每天</option><option>每 2 天</option><option>手動巡邏</option></select>
 <label class="fl" for="sTier">來源位置</label>
 <select id="sTier"><option value="active">追蹤中（會巡邏）</option><option value="candidate">候補（保留，不巡邏）</option></select>
 </div>
@@ -721,15 +875,7 @@ function downloadCover(d){
   img.src=d.img;
 }
 document.getElementById("btnAdd").addEventListener("click",function(e){openModal("addModal",e.currentTarget)});
-document.getElementById("btnRefresh").addEventListener("click",function(){
-  var btn=this,active=(typeof SOURCES!=="undefined"?SOURCES:[]).filter(function(x){return x.tier!=="candidate"});
-  if(!active.length){toast("目前沒有追蹤中的來源");return}
-  btn.disabled=true;btn.textContent="↻ 搜尋中…";
-  Promise.allSettled(active.map(function(x){return fetch(x.url,{mode:"no-cors",cache:"no-store"})})).then(function(){
-    btn.disabled=false;btn.textContent="↻ 更新";render();
-    toast("已搜尋全部 "+active.length+" 個追蹤來源");
-  });
-});
+document.getElementById("btnRefresh").addEventListener("click",function(){if(window.__muPatrolCheck)window.__muPatrolCheck(true);});
 document.getElementById("fSubmit").addEventListener("click",function(){
   var type=document.getElementById("fType").value.trim()||"我的情報";
   var title=document.getElementById("fTitle").value.trim();
@@ -746,12 +892,12 @@ document.getElementById("fSubmit").addEventListener("click",function(){
     var gallery=[{src:imgSrc,cap:"封面圖",orig:imgSrc}].concat((contentImgs||[]).map(function(src,i){return{src:src,cap:"內容圖 "+(i+1),orig:src}}));
     DATA.unshift({id:"mine-"+Date.now(),brand:"我的新增",type:type,jp:sub,img:imgSrc,title:title,hook:hook,gallery:gallery,
       store:when,online:"",price:price||"（待補）",body:body,srcName:"",srcUrl:""});
-    curBrand="我的新增";renderTabs();render();
+    curBrand="全部";renderTabs();if(window.__muSetStatus)window.__muSetStatus("pending");render();if(window.__muPersistAdded)window.__muPersistAdded();
     closeModal("addModal");
     ["fType","fTitle","fSub","fWhen","fPrice","fPoints"].forEach(function(id){document.getElementById(id).value=""});
     document.getElementById("fImg").value="";document.getElementById("fImgs").value="";
     window.scrollTo(0,0);
-    toast("套版完成，排進情報誌了");
+    toast("套版完成，進待審了");
   }
   function readAll(files,done){
     if(!files.length){done([]);return}
@@ -774,7 +920,7 @@ function sanitizeSource(r,idx){
   return {id:String(r.id||("source-restored-"+idx+"-"+Date.now())),
     name:String(r.name||r.title||new URL(url).hostname),url:url,
     category:String(r.category||r.type||"未分類情報"),note:String(r.note||""),
-    frequency:["每 6 小時","每天","每 2 天","手動巡邏"].indexOf(r.frequency)>-1?r.frequency:"每 6 小時",
+    frequency:["每 1 小時","每 6 小時","每天","每 2 天","手動巡邏"].indexOf(r.frequency)>-1?r.frequency:"每 1 小時",
     tier:tier,enabled:tier==="active",status:String(r.status||"待首次巡邏")};
 }
 function loadSavedSources(){
@@ -810,7 +956,7 @@ function seedSources(){
     seen[d.brand]=true;
     out.push({id:"seed-"+d.id,name:d.brand+"・"+d.srcName,url:d.srcUrl,category:d.brand,
       note:"原型已查證的來源頁；正式巡邏可編輯成品牌新品列表頁。",
-      frequency:d.brand==="DMM"?"手動巡邏":"每 6 小時",tier:"active",enabled:true,status:"原型已查證（2026-12-25）"});
+      frequency:"每 1 小時",tier:"active",enabled:true,status:"原型已查證（2026-12-25）"});
   });
   return out;
 }
@@ -866,7 +1012,7 @@ function renderSources(){
 function resetSourceForm(){
   editingSourceId=null;
   ["sUrl","sName","sCategory","sNote"].forEach(function(id){document.getElementById(id).value=""});
-  document.getElementById("sFreq").value="每 6 小時";
+  document.getElementById("sFreq").value="每 1 小時";
   document.getElementById("sTier").value="active";
   document.getElementById("sSubmit").textContent="加入來源清單";
   document.getElementById("sourcesModalTitle").textContent="情報來源管理";
@@ -952,7 +1098,7 @@ function handleSourceClick(e){
     document.getElementById("sName").value=s.name;
     document.getElementById("sCategory").value=s.category;
     document.getElementById("sNote").value=s.note||"";
-    document.getElementById("sFreq").value=["每 6 小時","每天","每 2 天","手動巡邏"].indexOf(s.frequency)>-1?s.frequency:"每 6 小時";
+    document.getElementById("sFreq").value=["每 1 小時","每 6 小時","每天","每 2 天","手動巡邏"].indexOf(s.frequency)>-1?s.frequency:"每 1 小時";
     document.getElementById("sTier").value=s.tier==="candidate"?"candidate":"active";
     document.getElementById("sSubmit").textContent="儲存來源修改";
     document.getElementById("sCancelEdit").classList.remove("hidden");
@@ -1005,7 +1151,7 @@ document.getElementById("sImport").addEventListener("change",function(e){
         SOURCES.push({id:"source-import-"+Date.now()+"-"+added,
           name:String(r.name||r.title||new URL(url).hostname),url:url,
           category:String(r.category||r.type||"未分類情報"),note:String(r.note||""),
-          frequency:["每 6 小時","每天","每 2 天","手動巡邏"].indexOf(r.frequency)>-1?r.frequency:"每 6 小時",
+          frequency:["每 1 小時","每 6 小時","每天","每 2 天","手動巡邏"].indexOf(r.frequency)>-1?r.frequency:"每 1 小時",
           tier:(r.tier==="candidate"||r.enabled===false)?"candidate":"active",
           enabled:!(r.tier==="candidate"||r.enabled===false),
           status:String(r.status||"匯入後待首次巡邏")});
@@ -1031,6 +1177,658 @@ if(sourceRestored){
 }
 renderTabs();render();
 </script>
+<script>
+/* MU一番賞動漫情報誌 HTML5 同步版（2026-12-30）：跟主房間
+   同一套設計與功能——待審／進入排程／已發文、點標題看明細、
+   新增情報在待審左邊、每一篇一鍵下載右邊修復圖片、設定
+   控制中心（協作 skill 可自行增加、來源、規則、串接工具、
+   紀錄）、編輯草稿自動保留、排程預覽＋humanizer 檢查。
+   靜態頁限制誠實標示：不能自己登入 IG/脆自動發文，排程
+   到期提醒＋複製給安／系統分享；自動抓取每 1 小時由
+   GitHub Actions 巡來源寫 patrol-status.json，本頁每小時
+   讀取顯示，跨域解析不到的新套組不假裝抓到。 */
+(function(){
+"use strict";
+var LS_KEY="mu-ichiban-html5-v1";
+var state={overrides:{},added:[],skills:null,notes:[],ledger:[],patrolLog:[],
+  settings:{geminiKey:"",geminiModel:"gemini-2.5-flash",hourly:true,lastPatrol:""}};
+try{var raw=localStorage.getItem(LS_KEY);if(raw){var parsed=JSON.parse(raw);
+  for(var k in state){if(parsed[k]!==undefined)state[k]=parsed[k];}
+  state.settings=Object.assign({geminiKey:"",geminiModel:"gemini-2.5-flash",hourly:true,lastPatrol:""},parsed.settings||{});
+}}catch(e){}
+function saveState(){try{localStorage.setItem(LS_KEY,JSON.stringify(state));return true}catch(e){return false}}
+var CORE_SKILLS=[
+["ichiban-magazine-workflow","總流程","情報誌端到端工作流：巡邏、篩選、抓圖、撰文、檢查、排程每一步閘門照順序跑。"],
+["scrapling-public-patrol","巡邏找情報","逐站真的去看公開頁面、抽欄位、比對已看指紋，只拉新筆。"],
+["x-public-intel","巡邏找情報","各站官方 X 唯讀巡看，只讀不互動。"],
+["ig-full-image","抓圖修圖","IG 全圖不裁切，驗寬 ≥1080，換掉 640 裁切預覽。"],
+["ichiban_kuji_online_queue","巡邏找情報","ONLINE 開抽時間換台北時間、排隊與配率規則。"],
+["keenable-search","篩選熱度","台灣熱度公開查詢，證據附資訊欄。"],
+["last30days-trend-patrol","篩選熱度","近 30 天熱度評分，先讀高流量原文學節奏。"],
+["marketing-copywriting","撰文","初稿、標題與鉤子。"],
+["marketing-ad-creative","撰文","引流角度與鉤子變體，幽默帶梗不硬銷。"],
+["marketing-social","撰文","IG／脆分版寫法與社群節奏。"],
+["hala-customer-chat","撰文","同好口吻，像收藏者本人碎念聊天。"],
+["marketing-copy-editing","校對檢查","交稿前七遍校對：清楚、像真人、具體事實、AI 感掃除。"],
+["humanizer-zh-tw","校對檢查","去 AI 味閘門，未過不進排程，每次檢查登記台帳。"],
+["awesome-gpt-image-2","封面美工","封面氛圍參考，不生成假獎品圖，封面一律官方真圖。"],
+["ui-motion-polish","封面美工","卡片與彈窗動效檢查，操作不跳頁。"]
+].map(function(r,i){return{id:"core-"+i,name:r[0],stage:r[1],note:r[2],enabled:true,core:true}});
+if(!state.skills)state.skills=CORE_SKILLS.slice();
+
+/* ---- 資料套用本機狀態 ---- */
+state.added.forEach(function(item){
+  if(item&&item.id&&!DATA.some(function(d){return d.id===item.id}))DATA.unshift(item);
+});
+DATA.forEach(function(d){
+  d.status=d.status||"pending";
+  d.topic=d.topic||d.brand||"";
+  d.hashtags=d.hashtags||"";
+  d.scheduleAt=d.scheduleAt||"";
+  d.threadsStatus=d.threadsStatus||"pending";
+  d.threadsUrl=d.threadsUrl||"";
+  var o=state.overrides[d.id];
+  if(o){for(var k in o)d[k]=o[k];}
+});
+function persistItem(d){
+  state.overrides[d.id]={status:d.status,title:d.title,hook:d.hook,body:d.body,
+    topic:d.topic,hashtags:d.hashtags,type:d.type,jp:d.jp,scheduleAt:d.scheduleAt,
+    threadsStatus:d.threadsStatus,threadsUrl:d.threadsUrl,deleted:!!d.deleted,img:d.img};
+  if(String(d.id).indexOf("mine-")===0){
+    var copy=Object.assign({},d);delete copy.deleted;
+    var idx=state.added.findIndex(function(x){return x.id===d.id});
+    if(idx>-1)state.added[idx]=copy;else state.added.unshift(copy);
+  }
+  saveState();
+}
+window.__muPersistAdded=function(){DATA.forEach(function(d){if(String(d.id).indexOf("mine-")===0)persistItem(d)});renderStatus();};
+var curStatus="pending";
+window.__muSetStatus=function(s){curStatus=s;renderStatus();};
+var STATUS_LABEL={pending:"待審",ready:"進入排程",done:"已發文"};
+function counts(){
+  var c={pending:0,ready:0,done:0};
+  DATA.forEach(function(d){if(!d.deleted&&c[d.status]!==undefined)c[d.status]++});
+  return c;
+}
+function renderStatus(){
+  var c=counts(),el=document.getElementById("statusRow");
+  if(!el)return;
+  el.querySelectorAll("[data-status]").forEach(function(b){
+    var s=b.dataset.status;
+    b.setAttribute("aria-pressed",String(s===curStatus));
+    b.textContent=(s==="pending"?"● ":s==="ready"?"▦ ":"✓ ")+STATUS_LABEL[s]+" "+c[s];
+  });
+}
+document.getElementById("statusRow").addEventListener("click",function(e){
+  var b=e.target.closest("[data-status]");if(!b)return;
+  curStatus=b.dataset.status;renderStatus();render();
+});
+
+/* ---- 卡片：跟主房間一樣只留封面、標題、色籤，點標題看明細 ---- */
+var origCardHTML=cardHTML;
+cardHTML=function(d){
+  var tl=timeLine(d);
+  return '<article class="card" data-id="'+d.id+'">'
+  +'<div class="cover"><img class="blur" src="'+esc(d.img)+'" alt=""><img class="main" src="'+esc(d.img)+'" alt="'+esc(d.title)+' 官方宣傳圖">'
+  +'<div class="shade"></div><span class="badge">'+esc(d.type||d.brand)+'</span>'
+  +'<button class="dl" type="button" data-act="download">下載封面</button>'
+  +'<div class="titlegroup"><div class="jp">「'+esc(d.jp)+'」</div><div class="rule"></div>'
+  +'<div class="big">'+esc(d.title)+'</div>'
+  +(tl?'<div class="times">'+esc(tl)+'</div>':"")
+  +'</div></div>'
+  +'<div class="body"><p class="magname">MU一番賞動漫情報誌</p>'
+  +'<button class="titlebtn" type="button" data-act="detail" aria-label="看明細：'+esc(d.title)+'">'+esc(d.title)+'</button>'
+  +'<p class="hookline">'+esc(String(d.hook||"").split("\n")[0])+'</p>'
+  +(tl?'<p class="metalike">'+esc(tl)+'</p>':"")
+  +(d.scheduleAt&&d.status==="ready"?'<p class="metalike">IG 排程：'+esc(fmtLocal(d.scheduleAt))+'</p>':"")
+  +'<div class="actions"><span class="tag '+(d.status==="done"?"ok":d.status==="ready"?"mid":"warn")+'">'+STATUS_LABEL[d.status]+'</span>'
+  +'<span class="tag mid">'+esc(d.type||d.brand)+'</span></div>'
+  +'<div class="detail hidden"></div>'
+  +'</div></article>';
+};
+render=function(){
+  var list=DATA.filter(function(d){
+    return !d.deleted&&d.status===curStatus&&(curBrand==="全部"||d.brand===curBrand);
+  });
+  grid.innerHTML=list.map(cardHTML).join("");
+  var empty=document.getElementById("emptyNote");
+  empty.hidden=list.length>0;
+  empty.textContent="這個分類目前沒有情報。待審文改好排程會進「進入排程」，按「＋ 新增情報」可以自己加一篇。";
+  renderStatus();
+};
+function fmtLocal(iso){
+  if(!iso)return"";
+  var d=new Date(iso);if(isNaN(d))return iso;
+  return d.toLocaleString("zh-TW",{timeZone:"Asia/Taipei",month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit",hour12:false});
+}
+function igText(d){
+  var lines=[d.title,"",d.body];
+  if(d.store)lines.push("","實體販售："+d.store);
+  if(d.online)lines.push("線上開抽："+d.online);
+  if(d.hashtags)lines.push("",d.hashtags);
+  return lines.join("\n");
+}
+function threadsText(d){
+  var hook=String(d.hook||"").replace(new RegExp("#?"+(d.topic||"").replace(/[.*+?^${}()|[\]\\]/g,"\\$&"),"g"),"").trim();
+  return hook+"\n\n"+d.body;
+}
+function copyForAnThreads(d){
+  return ["安，穆穆在情報誌排好這篇，請照時間發脆：",
+    "標題："+d.title,
+    "脆主題（只填主題欄，內文不重複）："+(d.topic||"未填"),
+    "預定時間："+(d.scheduleAt?fmtLocal(d.scheduleAt)+"（台北時間）":"請等穆穆通知"),
+    "","脆主串：",threadsText(d),
+    "","規則：公開文案不寫抽獎、不寫單抽價；發完把連結給穆穆，他會回情報誌標記已發。"].join("\n");
+}
+
+/* ---- 明細彈窗 ---- */
+var detailId=null,detailOpen=false;
+function detailHTML(d){
+  var gal=galleryOf(d),tl=timeLine(d);
+  var info="";
+  if(d.type)info+="<tr><th>類型</th><td>"+esc(d.type)+"</td></tr>";
+  if(d.store)info+="<tr><th>實體販售</th><td>"+esc(d.store)+"</td></tr>";
+  if(d.online)info+="<tr><th>線上開抽</th><td>"+esc(d.online)+"</td></tr>";
+  if(d.price)info+="<tr><th>價格</th><td>"+esc(d.price)+"</td></tr>";
+  if(d.scheduleAt)info+="<tr><th>IG 排程</th><td>"+esc(fmtLocal(d.scheduleAt))+"（台北時間）</td></tr>";
+  var src=d.srcUrl?'<p class="src">查證來源：<a href="'+esc(d.srcUrl)+'" target="_blank" rel="noopener">'+esc(d.srcName||d.srcUrl)+"</a></p>":"";
+  var galHTML='<div class="gallery"><div class="gallery-head"><h4>圖片庫（'+gal.length+' 張）</h4></div>'
+    +'<div class="gallery-grid">'+gal.map(function(g,i){
+      return '<figure class="gitem"><button class="thumb" type="button" data-dact="lb" data-idx="'+i+'" aria-label="看大圖：'+esc(g.cap)+'"><img loading="lazy" src="'+esc(g.src)+'" alt="'+esc(d.title)+' '+esc(g.cap)+'"></button>'
+      +'<figcaption><span class="cap">'+esc(g.cap)+'</span><span class="gacts">'
+      +'<button class="chipbtn" type="button" data-dact="dlOne" data-idx="'+i+'">下載這張</button>'
+      +'<a class="chipbtn" href="'+esc(g.orig||g.src)+'" target="_blank" rel="noopener">開原圖</a>'
+      +'</span></figcaption></figure>'}).join("")+'</div></div>';
+  return '<div class="actions"><span class="tag '+(d.status==="done"?"ok":d.status==="ready"?"mid":"warn")+'">'+STATUS_LABEL[d.status]+'</span>'
+  +'<span class="preview-note">'+esc(d.jp||"")+'</span></div>'
+  +'<div class="actions"><button class="btn small" type="button" data-dact="download">下載封面</button>'
+  +'<button class="chipbtn" type="button" data-dact="share">分享文案</button></div>'
+  +'<p class="kicker ig">IG 標題</p><div class="igtitle">'+esc(d.title)+'</div>'
+  +'<p class="kicker th">脆主題（IP 名稱標記）</p><p class="hook">'+esc(d.topic||"（未定，排程時填）")+'</p>'
+  +'<p class="kicker th">脆標題（鉤子主串文字）</p><p class="hook">'+esc(d.hook)+'</p>'
+  +(tl?'<p class="metalike">'+esc(tl)+(d.price?" · "+esc(d.price):"")+'</p>':"")
+  +'<div class="actions"><button class="chipbtn" type="button" data-dact="toggle">'+(detailOpen?"收起":"展開閱讀")+'</button>'
+  +'<button class="chipbtn" type="button" data-dact="copy">複製 IG</button></div>'
+  +'<div class="actions"><button class="btn small" type="button" data-dact="dlAll">一鍵下載全部圖片（共 '+gal.length+' 張，一張一張下）</button>'
+  +'<button class="chipbtn" type="button" data-dact="repair">修復圖片</button></div>'
+  +'<p class="status" id="detailStatus" role="status"></p>'
+  +'<div class="actions"><button class="chipbtn" type="button" data-dact="edit">✏️ 編輯標題與內文</button>'
+  +'<button class="chipbtn" type="button" data-dact="rewrite">查證重寫</button></div>'
+  +'<div class="actions"><button class="btn" type="button" data-dact="schedule" style="flex:1">'
+  +(d.status==="ready"?"改 IG 排程時間":d.status==="done"?"回到待審，修正後重發":"排程 IG 發文")+'</button></div>'
+  +(d.status==="pending"?'<div class="actions" style="justify-content:flex-end"><button class="chipbtn danger" type="button" data-dact="delete">🗑 刪除這篇</button></div>':"")
+  +(detailOpen?'<div class="detail"><p>'+esc(d.body)+'</p><table class="info">'+info+'</table>'+src+galHTML+'</div>':"");
+}
+function openDetail(d,opener){
+  detailId=d.id;detailOpen=false;
+  document.getElementById("detailTitle").textContent=d.title;
+  document.getElementById("detailBody").innerHTML=detailHTML(d);
+  openModal("detailModal",opener);
+}
+function refreshDetail(){
+  var d=DATA.find(function(x){return x.id===detailId});if(!d)return;
+  document.getElementById("detailTitle").textContent=d.title;
+  document.getElementById("detailBody").innerHTML=detailHTML(d);
+}
+grid.addEventListener("click",function(e){
+  var btn=e.target.closest("[data-act='detail']");if(!btn)return;
+  var card=e.target.closest(".card");
+  var d=DATA.find(function(x){return x.id===card.dataset.id});
+  if(d)openDetail(d,btn);
+});
+document.getElementById("detailBody").addEventListener("click",function(e){
+  var btn=e.target.closest("[data-dact]");if(!btn)return;
+  var d=DATA.find(function(x){return x.id===detailId});if(!d)return;
+  var act=btn.dataset.dact;
+  if(act==="toggle"){detailOpen=!detailOpen;refreshDetail();}
+  else if(act==="copy"){copyText(igText(d),"IG 文案複製好了");}
+  else if(act==="download"){downloadCover(d);}
+  else if(act==="dlAll"){downloadAllGallery(d,btn);}
+  else if(act==="dlOne"){var i=parseInt(btn.dataset.idx,10)||0;downloadGalleryImage(d,galleryOf(d)[i],i);}
+  else if(act==="lb"){openLightbox(d,parseInt(btn.dataset.idx,10)||0,btn);}
+  else if(act==="rewrite"){openRewrite(d,btn);}
+  else if(act==="edit"){openEdit(d,btn);}
+  else if(act==="schedule"){
+    if(d.status==="done"){d.status="pending";d.scheduleAt="";persistItem(d);render();refreshDetail();toast("已回到待審，改好再排程重發");}
+    else openSchedule(d,btn);
+  }
+  else if(act==="delete"){
+    if(btn.dataset.confirm!=="1"){btn.dataset.confirm="1";btn.textContent="再按一次確認刪除";return;}
+    d.deleted=true;persistItem(d);closeModal("detailModal");render();
+    toast("刪除了，設定裡可以復原");
+  }
+  else if(act==="share"){shareText(d.title,igText(d));}
+  else if(act==="repair"){repairImages(d,btn);}
+});
+function shareText(title,text){
+  if(navigator.share){
+    navigator.share({title:title,text:text}).catch(function(){});
+  }else copyText(text,"這台裝置沒有系統分享，文案已複製，貼到 IG／脆就可以");
+}
+/* 修復圖片：只重抓這一篇的照片，逐張驗證載入，失敗誠實說＋複製給安 */
+function repairImages(d,btn){
+  var status=document.getElementById("detailStatus");
+  var gal=galleryOf(d);btn.disabled=true;btn.textContent="重抓中…";
+  if(status)status.textContent="只重新抓這一篇的 "+gal.length+" 張照片，其他篇不動…";
+  var checks=gal.map(function(g){
+    return new Promise(function(resolve){
+      if(String(g.src).indexOf("data:")===0){resolve(true);return;}
+      var img=new Image();
+      img.onload=function(){resolve(img.naturalWidth>=320)};
+      img.onerror=function(){resolve(false)};
+      img.src=g.src+(g.src.indexOf("?")>-1?"&":"?")+"mu-repair="+Date.now();
+    });
+  });
+  Promise.all(checks).then(function(results){
+    btn.disabled=false;btn.textContent="修復圖片";
+    var ok=results.filter(Boolean).length;
+    if(ok===results.length){
+      if(status)status.textContent="這篇 "+ok+" 張照片都重新抓到了，封面與圖片庫正常。";
+      toast("修復圖片完成");
+    }else{
+      var prompt="安，情報誌「"+d.title+"」有 "+(results.length-ok)+" 張圖片抓不到，請開瀏覽器真看官方頁補全圖（寬 ≥1080、官方宣傳首圖優先），不要拿裁切預覽充數。來源："+(d.srcUrl||"未填");
+      if(status)status.innerHTML="這篇有 "+(results.length-ok)+" 張還抓不到（靜態頁跨域限制），沒有假裝修好。 "
+        +'<button class="chipbtn" type="button" id="repairCopy">複製給安補圖</button>';
+      var cb=document.getElementById("repairCopy");
+      if(cb)cb.addEventListener("click",function(){copyText(prompt,"複製好了，貼回聊天給安就可以")});
+    }
+  });
+}
+
+/* ---- 編輯標題與內文（草稿自動保留） ---- */
+var editId=null;
+function editDraftKey(id){return "mu-html5-edit-draft:"+id}
+function openEdit(d,opener){
+  editId=d.id;
+  var draft=null;
+  try{draft=JSON.parse(localStorage.getItem(editDraftKey(d.id))||"null")}catch(e){}
+  var v=draft||{type:d.type||"",jp:d.jp||"",title:d.title,topic:d.topic||"",hook:d.hook,body:d.body,hashtags:d.hashtags||""};
+  document.getElementById("eType").value=v.type;
+  document.getElementById("eJp").value=v.jp;
+  document.getElementById("eTitle").value=v.title;
+  document.getElementById("eTopic").value=v.topic;
+  document.getElementById("eHook").value=v.hook;
+  document.getElementById("eBody").value=v.body;
+  document.getElementById("eTags").value=v.hashtags;
+  document.getElementById("editStatus").textContent=draft?"已還原還沒存檔的草稿，確認好再存檔喔。":"存檔馬上生效，封面文字與下載圖同步；未存內容會自動存草稿，中斷回來還在。";
+  openModal("editModal",opener);
+}
+["eType","eJp","eTitle","eTopic","eHook","eBody","eTags"].forEach(function(id){
+  document.getElementById(id).addEventListener("input",function(){
+    if(!editId)return;
+    try{localStorage.setItem(editDraftKey(editId),JSON.stringify({
+      type:document.getElementById("eType").value,jp:document.getElementById("eJp").value,
+      title:document.getElementById("eTitle").value,topic:document.getElementById("eTopic").value,
+      hook:document.getElementById("eHook").value,body:document.getElementById("eBody").value,
+      hashtags:document.getElementById("eTags").value}));}catch(e){}
+  });
+});
+document.getElementById("eSave").addEventListener("click",function(){
+  var d=DATA.find(function(x){return x.id===editId});if(!d)return;
+  var title=document.getElementById("eTitle").value.trim();
+  var hook=document.getElementById("eHook").value.trim();
+  var body=document.getElementById("eBody").value.trim();
+  if(!title||!hook||!body){toast("IG 標題、脆標題、內文都不能空白喔");return;}
+  d.type=document.getElementById("eType").value.trim();
+  d.jp=document.getElementById("eJp").value.trim();
+  d.title=title;d.topic=document.getElementById("eTopic").value.trim().replace(/^#+/,"");
+  d.hook=hook;d.body=body;d.hashtags=document.getElementById("eTags").value.trim();
+  persistItem(d);
+  try{localStorage.removeItem(editDraftKey(d.id))}catch(e){}
+  closeModal("editModal");render();refreshDetail();
+  toast("存下穆穆的版本了");
+});
+document.getElementById("eDiscard").addEventListener("click",function(){
+  if(editId){try{localStorage.removeItem(editDraftKey(editId))}catch(e){}}
+  closeModal("editModal");
+});
+
+/* ---- humanizer 檢查（本機規則，登記台帳） ---- */
+function humanizerCheck(d){
+  var findings=[];
+  var fields=[["IG 標題",d.title],["脆標題",d.hook],["內文",d.body]];
+  var rules=[
+    [/^大家[，,、\s]/,"「大家」開頭","換成像跟同好碎念的開頭"],
+    [/錢包(先)?(冷靜|按住|守住)|心理準備|小賞|籤數|抽獎|單抽|一抽\s*[¥$NT]/,"正面吸引／價格嚇人","公開文案不寫抽獎與單抽價，價格只放資訊欄"],
+    [/值得一提的是|總而言之|綜上所述|不容錯過|令人期待|引發熱議/,"AI 高頻詞","換成具體事實或自己的反應"],
+    [/首先.*其次.*最後/,"機械排比","拆成自然段落，不要排比流水帳"],
+    [/如有任何問題|歡迎洽詢|敬請期待/,"客服腔","像收藏者本人講話"]
+  ];
+  fields.forEach(function(f){
+    rules.forEach(function(r){
+      var m=String(f[1]||"").match(r[0]);
+      if(m)findings.push({field:f[0],rule:r[1],excerpt:m[0],suggestion:r[2]});
+    });
+  });
+  return{passed:findings.length===0,findings:findings};
+}
+function logLedger(d,result,event){
+  state.ledger.unshift({at:new Date().toISOString(),title:d.title,event:event,
+    passed:result.passed,findings:result.findings});
+  state.ledger=state.ledger.slice(0,60);saveState();
+}
+
+/* ---- 排程發文預覽 ---- */
+var scheduleId=null;
+function nextMorning8(){
+  var d=new Date();d.setHours(8,0,0,0);
+  if(d.getTime()<=Date.now())d.setDate(d.getDate()+1);
+  var pad=function(n){return String(n).padStart(2,"0")};
+  return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())+"T"+pad(d.getHours())+":"+pad(d.getMinutes());
+}
+function openSchedule(d,opener){
+  scheduleId=d.id;
+  document.getElementById("scheduleTarget").textContent=d.title;
+  var when=document.getElementById("scWhen");
+  when.value=d.scheduleAt?d.scheduleAt.slice(0,16):nextMorning8();
+  document.getElementById("scTopic").value=d.topic||"";
+  renderSchedulePreview(d);
+  openModal("scheduleModal",opener);
+}
+function renderSchedulePreview(d){
+  var check=humanizerCheck(d);
+  document.getElementById("scHumanizer").innerHTML=
+    "<strong>humanizer-zh-tw 發文前檢查："+(check.passed?"通過":"未過（"+check.findings.length+" 項），先不進排程")+"</strong>"
+    +(check.findings.length?'<ul>'+check.findings.map(function(f){
+      return "<li>"+esc(f.field)+"「"+esc(f.excerpt)+"」命中"+esc(f.rule)+"——"+esc(f.suggestion)+"</li>"}).join("")+"</ul>":"")
+    +'<p class="preview-note">逐項掃 IG 標題、脆標題、內文；排程時再檢查一次，通過與擋下都登記台帳。手改欄位只建議、不擅改。</p>';
+  document.getElementById("scPreview").innerHTML=
+    '<p class="kicker ig">IG 預覽（發佈時自動同步 FB）</p><p class="hook">'+esc(igText(d))+'</p>'
+    +'<p class="kicker th">脆複製預覽（不自動發；主題只填主題欄）</p>'
+    +'<p class="preview-note">脆主題：'+esc(document.getElementById("scTopic").value||"未填")+'</p>'
+    +'<p class="hook">'+esc(threadsText(d))+'</p>'
+    +'<p class="preview-note">靜態 HTML5 不能自己登入 IG 自動發文：排程先記在這台裝置，到期會提醒，穆穆按「複製 IG」或「複製給安發脆」貼出；主房間排程才是到期直接發。</p>';
+  document.getElementById("scConfirm").disabled=!check.passed;
+  document.getElementById("scConfirm").textContent=check.passed?"確認排程 IG":"humanizer 檢查未過，改好再排程";
+  return check;
+}
+document.getElementById("scTopic").addEventListener("input",function(){
+  var d=DATA.find(function(x){return x.id===scheduleId});if(d)renderSchedulePreview(d);
+});
+document.getElementById("scConfirm").addEventListener("click",function(){
+  var d=DATA.find(function(x){return x.id===scheduleId});if(!d)return;
+  var check=humanizerCheck(d);logLedger(d,check,"schedule");
+  if(!check.passed){toast("humanizer 檢查未過，先改好再排程");renderSchedulePreview(d);return;}
+  var when=document.getElementById("scWhen").value;
+  if(!when){toast("先選發佈時間喔");return;}
+  d.topic=document.getElementById("scTopic").value.trim().replace(/^#+/,"");
+  d.scheduleAt=new Date(when).toISOString();
+  d.status="ready";persistItem(d);
+  closeModal("scheduleModal");curStatus="ready";render();refreshDetail();
+  toast("排程好了："+fmtLocal(d.scheduleAt)+"，到期會提醒，脆按複製給安");
+});
+document.getElementById("scCancel").addEventListener("click",function(){
+  var d=DATA.find(function(x){return x.id===scheduleId});if(!d)return;
+  d.status="pending";d.scheduleAt="";persistItem(d);
+  closeModal("scheduleModal");curStatus="pending";render();refreshDetail();
+  toast("取消排程，回到待審");
+});
+document.getElementById("scCopyIg").addEventListener("click",function(){
+  var d=DATA.find(function(x){return x.id===scheduleId});if(d)copyText(igText(d),"IG 文案複製好了");
+});
+document.getElementById("scCopyThreads").addEventListener("click",function(){
+  var d=DATA.find(function(x){return x.id===scheduleId});if(!d)return;
+  d.topic=document.getElementById("scTopic").value.trim().replace(/^#+/,"");
+  d.threadsStatus="copied";persistItem(d);
+  copyText(copyForAnThreads(d),"複製好了，貼到聊天通知安發脆");
+});
+document.getElementById("scMarkDone").addEventListener("click",function(){
+  var d=DATA.find(function(x){return x.id===scheduleId});if(!d)return;
+  d.status="done";d.threadsStatus="done";
+  d.threadsUrl=document.getElementById("scThreadsUrl").value.trim();
+  persistItem(d);closeModal("scheduleModal");curStatus="done";render();refreshDetail();
+  toast("標記已發文了");
+});
+
+/* ---- 設定控制中心 ---- */
+function renderSettings(){
+  var c=counts();
+  var active=(typeof SOURCES!=="undefined"?SOURCES:[]).filter(function(s){return s.tier!=="candidate"});
+  var cand=(typeof SOURCES!=="undefined"?SOURCES:[]).filter(function(s){return s.tier==="candidate"});
+  document.getElementById("settingsSummary").textContent=
+    "目前待審 "+c.pending+"・進入排程 "+c.ready+"・已發文 "+c.done
+    +"・來源追蹤中 "+active.length+"／候補 "+cand.length
+    +"・協作 skill 啟用中 "+state.skills.filter(function(s){return s.enabled}).length+"/"+state.skills.length
+    +(state.settings.lastPatrol?"・上次自動抓取 "+fmtLocal(state.settings.lastPatrol):"");
+  document.getElementById("skillList").innerHTML=state.skills.map(function(s,i){
+    return '<div class="source-item'+(s.enabled?"":" off")+'"><div class="source-head"><strong>'+esc(s.name)+'</strong>'
+    +'<span class="tag mid">'+esc(s.stage)+'</span><span class="tag '+(s.enabled?"ok":"warn")+'">'+(s.enabled?"啟用中":"停用")+'</span></div>'
+    +'<p class="source-meta">'+esc(s.note)+'</p><div class="actions">'
+    +'<button class="chipbtn" type="button" data-skill-act="toggle" data-idx="'+i+'">'+(s.enabled?"停用":"啟用")+'</button>'
+    +'<button class="chipbtn" type="button" data-skill-act="edit" data-idx="'+i+'">編輯</button>'
+    +'<button class="chipbtn" type="button" data-skill-act="delete" data-idx="'+i+'">刪除</button></div></div>';
+  }).join("");
+  document.getElementById("sourceOverview").textContent=
+    "追蹤中 "+active.length+" 個（每小時自動抓取會巡它們）、候補 "+cand.length+" 個（保留資料不巡邏）。\n"
+    +(active.map(function(s){return s.name}).join("、")||"目前沒有追蹤中的來源。");
+  document.getElementById("ledgerList").innerHTML=state.ledger.length
+    ?state.ledger.slice(0,12).map(function(e){
+      return '<p class="source-meta">'+(e.passed?"通過":"未過擋下")+"・"+esc(e.title)+"・"+fmtLocal(e.at)
+      +(e.findings&&e.findings.length?"<br>"+e.findings.map(function(f){return esc(f.field)+esc(f.rule)+"「"+esc(f.excerpt)+"」"}).join("、"):"")+"</p>"}).join("")
+    :'<p class="preview-note">還沒有登記紀錄。下一次排程檢查，證據就會出現在這裡。</p>';
+  document.getElementById("patrolLog").innerHTML=state.patrolLog.length
+    ?state.patrolLog.slice(0,8).map(function(e){return '<p class="source-meta">'+fmtLocal(e.at)+"・"+esc(e.message)+"</p>"}).join("")
+    :'<p class="preview-note">還沒有自動抓取紀錄，按「更新情報」或等下一小時。</p>';
+  var deleted=DATA.filter(function(d){return d.deleted});
+  document.getElementById("deletedList").innerHTML=deleted.length
+    ?deleted.map(function(d){return '<div class="actions"><span style="flex:1">'+esc(d.title)+'</span>'
+      +'<button class="chipbtn" type="button" data-restore="'+esc(d.id)+'">復原到待審</button></div>'}).join("")
+    :'<p class="preview-note">沒有刪除的情報。</p>';
+  document.getElementById("geminiKey").value=state.settings.geminiKey||"";
+  document.getElementById("geminiModel").value=state.settings.geminiModel||"gemini-2.5-flash";
+  document.getElementById("hourlyToggle").checked=state.settings.hourly!==false;
+}
+document.getElementById("btnSettings").addEventListener("click",function(e){
+  renderSettings();openModal("settingsModal",e.currentTarget);
+});
+document.getElementById("skillList").addEventListener("click",function(e){
+  var btn=e.target.closest("[data-skill-act]");if(!btn)return;
+  var i=parseInt(btn.dataset.idx,10),s=state.skills[i];if(!s)return;
+  if(btn.dataset.skillAct==="toggle"){s.enabled=!s.enabled;}
+  else if(btn.dataset.skillAct==="delete"){
+    if(btn.dataset.confirm!=="1"){btn.dataset.confirm="1";btn.textContent="再按一次確認刪除";return;}
+    state.skills.splice(i,1);
+  }else if(btn.dataset.skillAct==="edit"){
+    document.getElementById("skillName").value=s.name;
+    document.getElementById("skillStage").value=s.stage;
+    document.getElementById("skillNote").value=s.note;
+    document.getElementById("skillAdd").dataset.editIdx=String(i);
+    document.getElementById("skillAdd").textContent="儲存 skill 修改";
+    return;
+  }
+  saveState();renderSettings();
+});
+document.getElementById("skillAdd").addEventListener("click",function(){
+  var name=document.getElementById("skillName").value.trim();
+  if(!name){toast("先填 skill 名稱喔");return;}
+  var item={name:name,stage:document.getElementById("skillStage").value.trim()||"其他",
+    note:document.getElementById("skillNote").value.trim(),enabled:true};
+  var idx=this.dataset.editIdx;
+  if(idx!==undefined&&idx!==""&&state.skills[parseInt(idx,10)]){
+    Object.assign(state.skills[parseInt(idx,10)],item);
+    this.dataset.editIdx="";this.textContent="＋ 增加協作 skill";
+    toast("skill 改好了，啟用中的會帶進撰文與檢查");
+  }else{
+    item.id="user-"+Date.now();state.skills.push(item);
+    toast("skill 加好了，啟用中的會帶進撰文與檢查");
+  }
+  ["skillName","skillStage","skillNote"].forEach(function(id){document.getElementById(id).value=""});
+  saveState();renderSettings();
+});
+document.getElementById("skillRestore").addEventListener("click",function(){
+  var added=0;
+  CORE_SKILLS.forEach(function(core){
+    if(!state.skills.some(function(s){return s.name===core.name})){state.skills.push(Object.assign({},core));added++;}
+  });
+  saveState();renderSettings();toast(added?"補回 "+added+" 支內建 skill":"內建 skill 都在清單裡");
+});
+document.getElementById("deletedList").addEventListener("click",function(e){
+  var btn=e.target.closest("[data-restore]");if(!btn)return;
+  var d=DATA.find(function(x){return x.id===btn.dataset.restore});if(!d)return;
+  d.deleted=false;d.status="pending";persistItem(d);render();renderSettings();toast("復原到待審了");
+});
+document.getElementById("setAdd").addEventListener("click",function(e){closeModal("settingsModal");openModal("addModal",e.currentTarget);});
+document.getElementById("setNotes").addEventListener("click",function(e){closeModal("settingsModal");renderNotes();openModal("notesModal",e.currentTarget);});
+document.getElementById("setHelp").addEventListener("click",function(e){closeModal("settingsModal");openModal("helpModal",e.currentTarget);});
+document.getElementById("setRepairAll").addEventListener("click",function(){
+  var btn=this;btn.disabled=true;btn.textContent="修復中…";
+  var items=DATA.filter(function(d){return !d.deleted});
+  var i=0,okCount=0;
+  function next(){
+    if(i>=items.length){btn.disabled=false;btn.textContent="修復全部圖片";
+      toast("全部圖片檢查完了："+okCount+"/"+items.length+" 篇照片正常");return;}
+    var d=items[i++];
+    var gal=galleryOf(d);
+    Promise.all(gal.map(function(g){
+      return new Promise(function(resolve){
+        if(String(g.src).indexOf("data:")===0){resolve(true);return;}
+        var img=new Image();img.onload=function(){resolve(true)};img.onerror=function(){resolve(false)};
+        img.src=g.src+(g.src.indexOf("?")>-1?"&":"?")+"mu-repair="+Date.now();
+      });
+    })).then(function(r){if(r.every(Boolean))okCount++;next();});
+  }
+  next();
+});
+
+/* ---- 交代安紀錄 ---- */
+function renderNotes(){
+  var list=document.getElementById("noteList");
+  list.innerHTML=state.notes.length?state.notes.map(function(n,i){
+    return '<div class="source-item"><p class="source-meta">'+esc(n.text)+'</p>'
+    +'<p class="preview-note">'+fmtLocal(n.at)+(n.copied?"・已複製":"・待交代")+'</p>'
+    +'<div class="actions"><button class="chipbtn" type="button" data-note-act="copy" data-idx="'+i+'">複製給安</button>'
+    +'<button class="chipbtn" type="button" data-note-act="delete" data-idx="'+i+'">刪除</button></div></div>';
+  }).join(""):'<p class="preview-note">還沒有交代紀錄，打一句或貼連結存下來，再複製貼給安。</p>';
+}
+document.getElementById("noteAdd").addEventListener("click",function(){
+  var text=document.getElementById("noteText").value.trim();
+  if(!text){toast("先打一句交代再存喔");return;}
+  state.notes.unshift({text:text,at:new Date().toISOString(),copied:false});
+  document.getElementById("noteText").value="";
+  saveState();renderNotes();toast("存成紀錄了");
+});
+document.getElementById("noteList").addEventListener("click",function(e){
+  var btn=e.target.closest("[data-note-act]");if(!btn)return;
+  var i=parseInt(btn.dataset.idx,10),n=state.notes[i];if(!n)return;
+  if(btn.dataset.noteAct==="copy"){
+    copyText("安，穆穆在情報誌「交代安紀錄」寫的交代：\n"+n.text+"\n（MU一番賞動漫情報誌 HTML5）","複製好了，貼到原生聊天給安");
+    n.copied=true;
+  }else state.notes.splice(i,1);
+  saveState();renderNotes();
+});
+document.getElementById("noteCopyAll").addEventListener("click",function(){
+  var pending=state.notes.filter(function(n){return !n.copied});
+  if(!pending.length){toast("目前沒有待交代，不用複製喔");return;}
+  copyText("安，穆穆在情報誌一次交代 "+pending.length+" 筆：\n\n"
+    +pending.map(function(n,i){return (i+1)+". "+n.text}).join("\n\n"),
+    "複製好了 "+pending.length+" 筆，一次貼給安");
+  pending.forEach(function(n){n.copied=true});saveState();renderNotes();
+});
+
+/* ---- 串接工具：Gemini（key 只存本機）／分享／PWA ---- */
+document.getElementById("geminiSave").addEventListener("click",function(){
+  state.settings.geminiKey=document.getElementById("geminiKey").value.trim();
+  state.settings.geminiModel=document.getElementById("geminiModel").value.trim()||"gemini-2.5-flash";
+  saveState();
+  document.getElementById("toolStatus").textContent=state.settings.geminiKey
+    ?"Gemini 已串接：key 只存在這台瀏覽器本機，查證重寫／寫手重擬會用它；沒填就用本機檢查與模板，不假裝 AI 寫過。"
+    :"Gemini key 已清除，改用本機檢查與模板。";
+  toast("串接設定存好了");
+});
+function geminiRewrite(prompt){
+  var key=state.settings.geminiKey;
+  if(!key)return Promise.resolve(null);
+  var model=state.settings.geminiModel||"gemini-2.5-flash";
+  var skills=state.skills.filter(function(s){return s.enabled}).map(function(s){return s.name}).join("、");
+  return fetch("https://generativelanguage.googleapis.com/v1beta/models/"+encodeURIComponent(model)+":generateContent?key="+encodeURIComponent(key),{
+    method:"POST",headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({contents:[{parts:[{text:"你是一番賞情報誌寫手。啟用中的協作 skill："+skills+"。公開文案不寫抽獎、不寫單抽價，價格只放資訊欄；繁體中文、像收藏者本人碎念，不要 AI 感。\n"+prompt}]}]})
+  }).then(function(r){if(!r.ok)throw new Error("Gemini "+r.status);return r.json()})
+  .then(function(j){
+    var parts=j&&j.candidates&&j.candidates[0]&&j.candidates[0].content&&j.candidates[0].content.parts;
+    return parts?parts.map(function(p){return p.text||""}).join("").trim():null;
+  });
+}
+window.__muGeminiRewrite=geminiRewrite;
+var deferredInstall=null;
+window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();deferredInstall=e;});
+document.getElementById("pwaInstall").addEventListener("click",function(){
+  if(deferredInstall){deferredInstall.prompt();deferredInstall=null;}
+  else toast("用瀏覽器選單「加入主畫面」就能當 App 用喔");
+});
+document.getElementById("shareTest").addEventListener("click",function(){
+  shareText("MU一番賞動漫情報誌","MU一番賞動漫情報誌："+location.href);
+});
+document.getElementById("hourlyToggle").addEventListener("change",function(){
+  state.settings.hourly=this.checked;saveState();
+  toast(this.checked?"自動抓取開：每 1 小時巡一次":"自動抓取關：只手動更新");
+});
+
+/* ---- 每小時自動抓取 ---- */
+function patrolCheck(manual){
+  var btn=document.getElementById("btnRefresh");
+  if(btn){btn.disabled=true;btn.textContent="更新中…";}
+  var active=(typeof SOURCES!=="undefined"?SOURCES:[]).filter(function(s){return s.tier!=="candidate"});
+  var statusFetch=fetch("patrol-status.json?mu="+Date.now(),{cache:"no-store"})
+    .then(function(r){return r.ok?r.json():null}).catch(function(){return null});
+  var sourceFetch=Promise.allSettled(active.map(function(s){
+    return fetch(s.url,{mode:"no-cors",cache:"no-store"});
+  }));
+  return Promise.all([statusFetch,sourceFetch]).then(function(results){
+    var status=results[0];
+    state.settings.lastPatrol=new Date().toISOString();
+    var message;
+    if(status&&status.sources&&status.sources.length){
+      var changed=status.sources.filter(function(s){return s.changed}).length;
+      var ok=status.sources.filter(function(s){return s.ok}).length;
+      message="GitHub Actions 每小時巡邏紀錄："+ok+"/"+status.sources.length+" 個來源抓得到"
+        +(changed?"，"+changed+" 個來源有變動（新套組等安巡邏寫入或按新增情報）":"，來源沒有新變動")
+        +"（上次來源變動紀錄 "+fmtLocal(status.checkedAt)+"，每小時巡邏沒變動不重寫）";
+    }else{
+      message="已檢查全部 "+active.length+" 個追蹤來源；靜態頁跨域解析不到內容，GitHub Actions 每小時巡邏紀錄還沒產生時不假裝抓到新套組。";
+    }
+    state.patrolLog.unshift({at:state.settings.lastPatrol,message:message});
+    state.patrolLog=state.patrolLog.slice(0,24);
+    saveState();render();renderSettings();
+    if(btn){btn.disabled=false;btn.textContent="更新情報";}
+    if(manual)toast(message);
+    checkDueSchedules();
+    return message;
+  });
+}
+window.__muPatrolCheck=patrolCheck;
+function checkDueSchedules(){
+  var due=DATA.filter(function(d){
+    return !d.deleted&&d.status==="ready"&&d.scheduleAt&&new Date(d.scheduleAt).getTime()<=Date.now();
+  });
+  if(due.length)toast("有 "+due.length+" 篇排程到時了：「"+due[0].title+"」點開明細複製 IG／複製給安發脆");
+}
+setInterval(function(){
+  if(state.settings.hourly!==false)patrolCheck(false);
+},60*60*1000);
+document.addEventListener("visibilitychange",function(){
+  if(document.hidden||state.settings.hourly===false)return;
+  var last=state.settings.lastPatrol?new Date(state.settings.lastPatrol).getTime():0;
+  if(Date.now()-last>60*60*1000)patrolCheck(false);
+});
+
+/* 查證重寫後把改動存回本機（標題／內文／封面） */
+document.getElementById("rewriteModal").addEventListener("click",function(){
+  setTimeout(function(){
+    var d=DATA.find(function(x){return x.id===rewriteId});
+    if(d){persistItem(d);render();refreshDetail();}
+  },800);
+});
+
+/* 初始化 */
+renderStatus();render();checkDueSchedules();
+if(state.settings.hourly!==false){
+  var lastPatrol=state.settings.lastPatrol?new Date(state.settings.lastPatrol).getTime():0;
+  if(Date.now()-lastPatrol>60*60*1000)patrolCheck(false);
+}
+})();
+</script>
+
 <script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("pwabuilder-sw.js").catch(function(e){console.warn("SW",e)})})}</script>
 </body>
 </html>

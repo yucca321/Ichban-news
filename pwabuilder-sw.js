@@ -1,5 +1,5 @@
-// 玩具抽賞情報誌 Service Worker：離線 fallback
-const CACHE = "ichban-news-v1";
+// MU一番賞動漫情報誌 Service Worker：離線 fallback
+const CACHE = "ichban-news-v2";
 const offlineFallbackPage = "offline.html";
 
 self.addEventListener("message", (event) => {
