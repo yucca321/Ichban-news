@@ -4,7 +4,7 @@
 
 ## 自動抓取（每 1 小時）
 
-- GitHub Actions 每小時巡邏 workflow 已備好（本機 `.github/workflows/hourly-patrol.yml`），穆穆已於 2026-12-30 授權，但 Muse 的 GitHub App 仍沒有 workflows 寫入權限（推送回 403 `Resource not accessible by integration`），尚未啟用。穆穆需到 GitHub Settings → Applications → Installed GitHub Apps → Meta Muse AI → Configure 接受權限更新（若有）並確認 Ichban-news 已勾選；若沒有 workflows 選項，請在 repo 按 Add file → Create new file，檔名 `.github/workflows/hourly-patrol.yml`，貼上安給的內容 Commit，再到 Actions 分頁 Run workflow 跑第一次。啟用後每小時巡 `sources.json` 公開來源，變動才更新 `patrol-status.json`。
+- 鬧鐘已改用 Cloudflare Workers Cron（worker `mu-cron-alarm`，每小時 17 分準時用 workflow_dispatch 叫 GitHub 的 `hourly-patrol.yml`；GitHub 自己的 schedule 會延遲甚至被丟掉，不再當鬧鐘）。還差穆穆親手兩步才會真的自動跑：①在 repo 按 Add file → Create new file，檔名 `.github/workflows/hourly-patrol.yml`，貼上安給的內容 Commit（Muse 的 GitHub App 沒有 workflows 寫入權限、推送回 403 `Resource not accessible by integration`，這步安代不了）；②在 Cloudflare 的 `mu-cron-alarm` → Settings → Variables and Secrets 新增 secret `GITHUB_TOKEN`，值用 GitHub fine-grained token（只勾 Ichban-news 與 Marian-stock-gardon、Actions 讀寫權限），token 不要貼在聊天裡。兩步做完到 Actions 分頁 Run workflow 跑第一次，之後每小時 17 分巡 `sources.json` 公開來源，變動才更新 `patrol-status.json`。
 - 本頁開啟時每小時讀取巡邏紀錄顯示；手動按「更新情報」馬上檢查。
 - 需登入或地區封鎖的來源不硬抓，交辦安人工巡邏；新套組由安巡邏寫入或按「＋ 新增情報」加入，不假裝靜態頁抓得到。
 

@@ -253,7 +253,7 @@ body{font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,san
     <div class="actions"><button class="btn small" id="geminiSave" type="button">儲存串接設定</button>
     <button class="chipbtn" id="pwaInstall" type="button">安裝到主畫面</button>
     <button class="chipbtn" id="shareTest" type="button">系統分享</button></div>
-    <p class="status" id="toolStatus" role="status">本頁開啟時每小時檢查全部追蹤來源；GitHub Actions 每小時巡邏 workflow 已備好，穆穆已授權，但 Muse 的 GitHub App 還沒有 workflows 寫入權限（2026-12-30 推送仍回 403），所以頁面關閉時還不會自動巡。請穆穆到 GitHub 的 Settings → Applications → Installed GitHub Apps → Meta Muse AI → Configure，接受權限更新（若有）並確認 Ichban-news 已勾選；若那裡沒有 workflows 選項，請在 Ichban-news repo 按 Add file → Create new file，檔名填 .github/workflows/hourly-patrol.yml，貼上安給的內容後 Commit，再到 Actions 分頁按 Run workflow 跑第一次。Gemini 有填 key 才真的呼叫，沒填不假裝 AI 寫過。</p>
+    <p class="status" id="toolStatus" role="status">本頁開啟時每小時檢查全部追蹤來源；每小時巡邏的鬧鐘已改用 Cloudflare Workers Cron（mu-cron-alarm，每小時 17 分準時叫 GitHub 的 hourly-patrol.yml 巡來源，比 GitHub 自己的排程穩）。還差穆穆親手兩步才會真的自動跑：①在 Ichban-news repo 按 Add file → Create new file，檔名填 .github/workflows/hourly-patrol.yml，貼上安給的內容後 Commit（Muse 的 GitHub App 沒有 workflows 寫入權限、推送回 403，這步安代不了）；②在 Cloudflare 的 mu-cron-alarm → Settings → Variables and Secrets 新增 secret GITHUB_TOKEN，值用 GitHub fine-grained token（只勾 Ichban-news 與 Marian-stock-gardon 兩個 repo、Actions 讀寫權限），token 不要貼在聊天裡。兩步做完後到 Actions 分頁按 Run workflow 跑第一次，之後每小時 17 分 Cloudflare 自動叫巡邏。在此之前頁面關閉時還不會自動巡，主房間每小時自動抓取照常。Gemini 有填 key 才真的呼叫，沒填不假裝 AI 寫過。</p>
     <h4 class="settings-h">目前規則一覽</h4>
     <ul class="rules">
       <li>編輯與排程未存內容自動存草稿，背景自動抓取、重載都不洗掉，存檔成功才清草稿。</li>
@@ -290,7 +290,7 @@ body{font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,san
       <li>明細裡展開閱讀看內文、資訊欄與圖片庫；一鍵下載全部圖片逐張下、不做 zip，右邊修復圖片只重抓那一篇。</li>
       <li>編輯標題與內文未存會自動存草稿；排程 IG 發文先過 humanizer 檢查，確認後進「進入排程」。</li>
       <li>脆不自動發：按「複製給安發脆」貼回聊天通知安何時發，發完回排程預覽填連結標記已發文。</li>
-      <li>自動抓取每 1 小時一次（本頁開啟時每小時檢查；GitHub Actions 巡邏已備好、穆穆已授權，但 GitHub App workflows 權限未開，推送仍 403，啟用步驟見上方串接工具說明）；手動按「更新情報」馬上檢查。</li>
+      <li>自動抓取每 1 小時一次（本頁開啟時每小時檢查；Cloudflare 鬧鐘 mu-cron-alarm 已設好每小時 17 分叫巡邏，還差穆穆親手建 workflow 檔與在 Cloudflare 加 GITHUB_TOKEN secret，步驟見上方串接工具說明）；手動按「更新情報」馬上檢查。</li>
       <li>設定裡管理協作 skill、來源、串接工具與紀錄；Gemini key 只存這台瀏覽器。</li>
     </ul>
   </div></div></div>
@@ -1129,7 +1129,7 @@ document.getElementById("sExport").addEventListener("click",function(){
   var blob=new Blob([sourceJSON()],{type:"application/json"});
   var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="sources.json";a.click();
   setTimeout(function(){URL.revokeObjectURL(a.href)},4000);
-  document.getElementById("sourceStatus").textContent="sources.json 下載好了。正式版把它放進 repo，GitHub Actions 排程就會讀這份清單；也能交給 Muse 情報誌共用。";
+  document.getElementById("sourceStatus").textContent="sources.json 下載好了。正式版把它放進 repo，Cloudflare 鬧鐘每小時 17 分叫 GitHub Actions 讀這份清單巡邏；也能交給 Muse 情報誌共用。";
   toast("來源清單匯出了");
 });
 document.getElementById("sCopy").addEventListener("click",function(){
@@ -1185,7 +1185,7 @@ renderTabs();render();
    紀錄）、編輯草稿自動保留、排程預覽＋humanizer 檢查。
    靜態頁限制誠實標示：不能自己登入 IG/脆自動發文，排程
    到期提醒＋複製給安／系統分享；自動抓取每 1 小時由
-   GitHub Actions 巡來源寫 patrol-status.json，本頁每小時
+   Cloudflare 鬧鐘叫 GitHub Actions 巡來源寫 patrol-status.json，本頁每小時
    讀取顯示，跨域解析不到的新套組不假裝抓到。 */
 (function(){
 "use strict";
