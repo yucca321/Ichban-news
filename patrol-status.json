@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-30T10:17:50.628984+00:00",
+  "checkedAt": "2026-12-30T11:17:49.889000+00:00",
   "note": "Cloudflare 鬧鐘每小時 17 分叫 GitHub Actions 自動抓取：ok=抓得到公開頁，changed=內容跟上次不同（新套組等安巡邏寫入情報誌）。需登入或地區封鎖的來源不硬抓。",
   "sources": [
     {
@@ -7,7 +7,7 @@
       "url": "https://1kuji.com/",
       "ok": true,
       "status": 200,
-      "hash": "13d3a13c9570c2d9",
+      "hash": "784ed5764d41ec4d",
       "changed": true
     },
     {
@@ -23,7 +23,7 @@
       "url": "https://www.instagram.com/_u/ichibankuji",
       "ok": true,
       "status": 200,
-      "hash": "6a05dfddd07894e8",
+      "hash": "db58ed69fc749bb4",
       "changed": true
     },
     {
@@ -31,7 +31,7 @@
       "url": "https://www.instagram.com/ichibankuji",
       "ok": true,
       "status": 200,
-      "hash": "812845b966800068",
+      "hash": "ecec1d9a7dde55a4",
       "changed": true
     },
     {
@@ -75,7 +75,7 @@
       "url": "https://www.threads.com/search?q=%E4%B8%80%E7%95%AA%E8%B3%9E",
       "ok": true,
       "status": 200,
-      "hash": "6f6190a46ddcb620",
+      "hash": "b43754031b6fe902",
       "changed": true
     },
     {
@@ -92,7 +92,7 @@
       "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item",
       "ok": true,
       "status": 200,
-      "hash": "31250ed1b49b4824",
+      "hash": "f5ee92081de2a3af",
       "changed": true
     },
     {
@@ -132,7 +132,7 @@
       "url": "https://webpon.net/gacha",
       "ok": true,
       "status": 200,
-      "hash": "4c0a9471de98b618",
+      "hash": "9ea21d9891832883",
       "changed": true
     },
     {
@@ -164,7 +164,7 @@
       "url": "https://amnibus.com/drawdraw",
       "ok": true,
       "status": 200,
-      "hash": "73dad8f4703d3eb6",
+      "hash": "15120c4c5a9e6ff2",
       "changed": true
     },
     {
@@ -268,7 +268,7 @@
       "url": "https://famkuji.jp/",
       "ok": true,
       "status": 200,
-      "hash": "4f64dfef9464a201",
+      "hash": "6bf571f21647cbcd",
       "changed": true
     },
     {
@@ -316,7 +316,7 @@
       "url": "https://www.instagram.com/doradora7syuu",
       "ok": true,
       "status": 200,
-      "hash": "e260874dddae079e",
+      "hash": "ba0c8488c2b88176",
       "changed": true
     },
     {
@@ -324,7 +324,7 @@
       "url": "https://www.instagram.com/ichibankuji",
       "ok": true,
       "status": 200,
-      "hash": "499b960b68d46f33",
+      "hash": "f5185680eca5191e",
       "changed": true
     }
   ]
