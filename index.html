@@ -215,6 +215,33 @@ button:not(:disabled):active,.chipbtn:active,.tab:active{transform:scale(.97);tr
 .save-sheet-item img,.save-sheet-item video{display:block;max-width:100%;max-height:52dvh;margin:0 auto;border-radius:10px;background:#fff}
 .save-sheet-meta{font-size:13px;color:var(--muted);margin:8px 0 0;overflow-wrap:anywhere}
 @media(prefers-reduced-motion:reduce){.card,.bottomnav button,.bottomnav button::after,button,.chipbtn,.tab,.toast{transition:none}.card:hover,button:not(:disabled):active,.chipbtn:active,.tab:active{transform:none}.mag-number-digit{animation:none}.modal-sheet{animation:none}}
+
+/* 今日 UI 真套用（2026-12-30，與小房間同步）：design-workflow-six＋八庫原生等效 */
+:root{--rose-400:#5b8fd0;--rose-600:#274c82;--rose-800:#16294a;--mitsuri:#f28bb4;--bamboo:#4e7a51;--ease-out:cubic-bezier(.22,1,.36,1);--ease-spring:cubic-bezier(.34,1.4,.64,1)}
+body{background:radial-gradient(60rem 34rem at 110% -10%,rgba(242,139,180,.16),transparent 60%),radial-gradient(52rem 30rem at -15% 8%,rgba(141,180,226,.22),transparent 60%),var(--ivory);background-attachment:fixed}
+.masthead{border:1px solid rgba(255,255,255,.35);border-radius:1.4rem;color:#fff;padding:18px 12px 14px;box-shadow:0 14px 36px rgba(22,41,74,.28),inset 0 1px 0 rgba(255,255,255,.45);background:radial-gradient(120% 140% at 8% 0%,rgba(141,180,226,.55),transparent 55%),radial-gradient(100% 120% at 95% 10%,rgba(242,139,180,.38),transparent 55%),radial-gradient(90% 110% at 55% 110%,rgba(78,122,81,.30),transparent 60%),linear-gradient(135deg,var(--rose-800),var(--rose-600) 55%,#315e9e);background-size:180% 180%;animation:meshDrift 16s ease-in-out infinite alternate}
+.masthead p,.masthead .rose-mark{color:#dce8f5}
+@keyframes meshDrift{from{background-position:0% 20%}to{background-position:90% 80%}}
+.tabs{padding:.35rem;border-radius:999px;background:rgba(255,255,255,.72);border:1px solid rgba(255,255,255,.65);box-shadow:0 8px 28px rgba(31,58,95,.10);backdrop-filter:blur(14px) saturate(1.25)}
+.tab[aria-pressed="true"]{background:linear-gradient(120deg,var(--rose-600),var(--rose-400));border-color:transparent;box-shadow:0 6px 16px rgba(49,94,158,.32);animation:segPop 320ms var(--ease-spring)}
+@keyframes segPop{0%{transform:scale(.92)}60%{transform:scale(1.05)}100%{transform:scale(1)}}
+.card{border-radius:1.15rem;box-shadow:0 1px 4px rgba(30,42,58,.08),0 10px 24px rgba(31,58,95,.08);animation:blurFade 520ms var(--ease-out) both}
+@keyframes blurFade{from{opacity:0;transform:translateY(16px) scale(.985);filter:blur(7px)}to{opacity:1;transform:none;filter:blur(0)}}
+.btn,.chipbtn{transition:transform 120ms var(--ease-out),box-shadow 220ms var(--ease-out)}
+.btn{background:linear-gradient(120deg,var(--rose-600),var(--rose-400));border-color:transparent;box-shadow:0 7px 18px rgba(49,94,158,.34)}
+button:active{transform:scale(.97)}
+.bottomnav{left:.65rem!important;right:.65rem!important;bottom:calc(.65rem + env(safe-area-inset-bottom,0px))!important;border-radius:1.4rem!important;border:1px solid rgba(255,255,255,.65)!important;box-shadow:0 16px 40px rgba(22,41,74,.22)!important;backdrop-filter:blur(18px) saturate(1.35)}
+.bottomnav button{border-radius:1.05rem}
+.bottomnav button[aria-pressed="true"]{background:linear-gradient(135deg,var(--rose-600),var(--rose-400))!important;color:#fff!important;box-shadow:0 8px 20px rgba(49,94,158,.38);animation:segPop 320ms var(--ease-spring)}
+@media (prefers-reduced-motion:reduce){.masthead,.card,.tab[aria-pressed="true"],.bottomnav button[aria-pressed="true"]{animation:none}}
+/* 刊頭縮小一半＋統計膠囊可點（穆穆 2026-12-30，與小房間同步真庫版面） */
+.masthead{padding:10px 12px 8px;border-radius:1.15rem}
+.masthead h1{font-size:17px;margin:0;white-space:nowrap}
+.masthead .dept,.masthead .sub{display:none}
+.masthead-stats{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;width:100%}
+.masthead-stats button{display:inline-flex;align-items:center;gap:.3rem;border-radius:999px;padding:.14rem .55rem;font-size:11.5px;font-weight:900;color:#fff;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(8px);cursor:pointer;white-space:nowrap;min-height:36px}
+.masthead-stats button:active{transform:scale(.96)}
+.masthead-stats button[aria-pressed="true"]{background:rgba(255,255,255,.94);color:#1f3a5f;border-color:#fff;box-shadow:0 5px 14px rgba(14,27,51,.3)}
 </style>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#2a6fbe">
@@ -225,13 +252,18 @@ button:not(:disabled):active,.chipbtn:active,.tab:active{transform:scale(.97);tr
 <div class="wrap">
 <header class="masthead">
 <div>
-<div class="dept">一番賞排程發文部門</div>
 <h1>MU一番賞動漫情報誌</h1>
-<p class="sub">官方宣傳首圖・完整句文案・每 1 小時自動抓取</p>
 </div>
 <div class="head-actions">
 <button class="btn small" id="btnRefresh" type="button">更新情報</button>
 <button class="btn ghost small" id="btnSettings" type="button" aria-label="設定">⚙ 設定</button>
+<button class="btn ghost small" id="btnHelp" type="button" aria-label="使用說明">？</button>
+</div>
+<div class="masthead-stats" id="mastheadStats" role="group" aria-label="刊頭統計篩選">
+<button type="button" data-mstat="pending" aria-pressed="true">● 待審</button>
+<button type="button" data-mstat="ready" aria-pressed="false">▦ 進入排程</button>
+<button type="button" data-mstat="done" aria-pressed="false">✓ 已發文</button>
+<button type="button" id="mastheadSources">來源追蹤中</button>
 </div>
 </header>
 <div class="status-row" id="statusRow" role="group" aria-label="分類">
@@ -1634,11 +1666,34 @@ function renderStatus(){
     b.innerHTML=(s==="pending"?"● ":s==="ready"?"▦ ":"✓ ")+STATUS_LABEL[s]+" "+rollingNumber(c[s],animate);
   });
   prevCounts=c;
+  var ms=document.getElementById("mastheadStats");
+  if(ms){
+    ms.querySelectorAll("[data-mstat]").forEach(function(b){
+      var st=b.dataset.mstat;
+      b.setAttribute("aria-pressed",String(st===curStatus));
+      b.innerHTML=(st==="pending"?"● ":st==="ready"?"▦ ":"✓ ")+STATUS_LABEL[st]+" "+c[st];
+    });
+    var srcBtn=document.getElementById("mastheadSources");
+    if(srcBtn&&typeof SOURCES!=="undefined"){
+      srcBtn.textContent="來源追蹤中 "+SOURCES.filter(function(x){return x.tier!=="candidate"}).length;
+    }
+  }
 }
 document.getElementById("statusRow").addEventListener("click",function(e){
   var b=e.target.closest("[data-status]");if(!b)return;
   curStatus=b.dataset.status;renderStatus();render();
 });
+document.getElementById("mastheadStats").addEventListener("click",function(e){
+  if(e.target.closest("#mastheadSources")){
+    if(typeof renderSources==="function")renderSources();
+    openModal("sourcesModal",e.target.closest("#mastheadSources"));
+    return;
+  }
+  var b=e.target.closest("[data-mstat]");if(!b)return;
+  if(typeof switchView==="function")switchView("magazine");
+  curStatus=b.dataset.mstat;renderStatus();render();
+});
+document.getElementById("btnHelp").addEventListener("click",function(e){openModal("helpModal",e.currentTarget);});
 
 /* ---- 卡片：跟主房間一樣只留封面、標題、色籤，點標題看明細 ---- */
 var origCardHTML=cardHTML;
