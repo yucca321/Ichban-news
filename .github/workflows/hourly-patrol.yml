@@ -1,0 +1,97 @@
+name: 每小時自動抓取情報來源
+
+on:
+  # 鬧鐘由 Cloudflare Workers Cron（mu-cron-alarm，每小時 17 分）負責，
+  # 它用 workflow_dispatch 叫這支；GitHub 自己的 schedule 會延遲甚至被丟掉，
+  # 所以這裡不設 schedule，避免同一小時跑兩次。
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: hourly-patrol
+  cancel-in-progress: false
+
+jobs:
+  patrol:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: 巡邏公開來源，記錄變動
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, urllib.request, urllib.error
+          from datetime import datetime, timezone
+
+          with open("sources.json", encoding="utf-8") as f:
+              sources = json.load(f)["sources"]
+          try:
+              with open("patrol-status.json", encoding="utf-8") as f:
+                  previous = {s["url"]: s for s in json.load(f).get("sources", [])}
+          except Exception:
+              previous = {}
+
+          results = []
+          for src in sources:
+              url = src["url"]
+              entry = {"name": src["name"], "url": url, "ok": False,
+                       "status": None, "hash": None, "changed": False}
+              try:
+                  req = urllib.request.Request(url, headers={
+                      "User-Agent": "MU-Ichiban-Magazine-Patrol/1.0 (+https://yucca321.github.io/Ichban-news/)"})
+                  with urllib.request.urlopen(req, timeout=30) as resp:
+                      body = resp.read(2_000_000)
+                      entry["status"] = resp.status
+                      entry["ok"] = 200 <= resp.status < 400
+                      entry["hash"] = hashlib.sha256(body).hexdigest()[:16]
+              except urllib.error.HTTPError as e:
+                  entry["status"] = e.code
+              except Exception as e:
+                  entry["error"] = type(e).__name__
+              old = previous.get(url)
+              entry["changed"] = bool(old and old.get("hash") and entry["hash"]
+                                      and old["hash"] != entry["hash"])
+              results.append(entry)
+
+          status = {
+              "checkedAt": datetime.now(timezone.utc).isoformat(),
+              "note": "Cloudflare 鬧鐘每小時 17 分叫 GitHub Actions 自動抓取：ok=抓得到公開頁，changed=內容跟上次不同（新套組等安巡邏寫入情報誌）。需登入或地區封鎖的來源不硬抓。",
+              "sources": results,
+          }
+          with open("patrol-status.json", "w", encoding="utf-8") as f:
+              json.dump(status, f, ensure_ascii=False, indent=2)
+              f.write("\n")
+          print(json.dumps(status, ensure_ascii=False))
+          PY
+      - name: 有變動才 commit（沒變動不製造紀錄）
+        run: |
+          if git diff --quiet -- patrol-status.json; then
+            echo "來源沒有變動，不 commit"
+            exit 0
+          fi
+          # 只比對 sources 內容：checkedAt 每小時都變，不算變動
+          python3 - <<'PY'
+          import json, subprocess, sys
+          try:
+              old = json.loads(subprocess.check_output(
+                  ["git", "show", "HEAD:patrol-status.json"], text=True))
+          except Exception:
+              old = {}
+          with open("patrol-status.json", encoding="utf-8") as f:
+              new = json.load(f)
+          def signature(doc):
+              return [(s.get("url"), s.get("ok"), s.get("status"), s.get("hash"))
+                      for s in doc.get("sources", [])]
+          sys.exit(0 if signature(old) != signature(new) else 3)
+          PY
+          if [ $? -eq 3 ]; then
+            echo "只有巡邏時間變了，來源內容沒變，不 commit"
+            git checkout -- patrol-status.json
+            exit 0
+          fi
+          git config user.name "mu-magazine-patrol"
+          git config user.email "patrol@users.noreply.github.com"
+          git add patrol-status.json
+          git commit -m "每小時自動抓取：來源狀態更新"
+          git push
