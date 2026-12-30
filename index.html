@@ -351,6 +351,16 @@ button:active{transform:scale(.97)}
 <button class="chipbtn" id="setRepairAll" type="button">修復全部圖片</button>
 <button class="chipbtn" id="setHelp" type="button">使用說明</button>
 </div>
+    <h4 class="settings-h">發文常駐段（連結＋QR 入群圖）</h4>
+    <p class="preview-note">每篇發文常駐這一段連結＋QRcode 入群圖：連結段自動附 IG 文案與脆串文文末，QR 圖排輪播最後一張，寫手每篇寫專屬引流句引人點連結／掃 QR 入群。只存這台瀏覽器，不寫進公開版。未設定前複製文會提醒補，系統不自己編連結、不生成假 QR。</p>
+    <div class="form-grid">
+      <label>常駐連結段（整段照貼進每篇文末）<textarea id="residentText" rows="3" placeholder="例：想一起看新套情報、揪團入群的同好點這裡：&#10;https://…"></textarea></label>
+      <label>QRcode 入群圖<input id="residentQrFile" type="file" accept="image/jpeg,image/png,image/webp"></label>
+    </div>
+    <div class="actions"><button class="btn small" id="residentSave" type="button">儲存常駐連結段</button>
+    <button class="chipbtn" id="residentQrClear" type="button">移除 QR 圖</button></div>
+    <p class="status" id="residentStatus" role="status"></p>
+    <img id="residentQrPreview" alt="常駐 QRcode 入群圖" style="display:none;width:96px;height:96px;object-fit:contain;border-radius:12px;background:#fff">
     <h4 class="settings-h">協作 skill 明細（可自行增加）</h4>
     <p class="preview-note">原本藏在情報誌工作流裡的協作技能全部攤開：啟用中的會帶進撰文提示與檢查，停用的不帶入；穆穆新增的照寫的用途用。</p>
     <div id="skillList" class="source-list"></div>
@@ -384,7 +394,8 @@ button:active{transform:scale(.97)}
       <li>文案先決定要寫 2、3、4 句，每句都要完整；換行只放在完整句之間或語意轉折，不把一句話硬拆成三四段。封面標題可分行，但合起來要是一個完整意思。</li>
 <li>每篇進排程前強制 humanizer-zh-tw 檢查，含句子完整性；未過不進排程，每次登記台帳。手改欄位只給建議、不擅改。</li>
 <li>引流去模板化：每篇輪換提問、場景、IP 梗、揪團、收藏痛點、回憶、預測、站隊、實用交換、私心表態等不同手法；重複引流句、同骨架超標會被 humanizer 擋下重寫。</li>
-<li>脆連結點擊原則（寫手撰文遵循，2026-12-31）：Threads 12/18 宣布「會不會點連結」提前算進推薦排序，有連結的文更容易被推，Insights 看得到連結點擊數——看點擊不只看瀏覽，瀏覽漂亮沒人點只是好看、沒讓人想行動。寫手下筆前先定點擊理由（點進去看全獎項／細節／時間），文案引人點連結行動、不騙點擊；每篇脆串文自動附真的可點的查證來源連結，首頁連結進群引流不能取代它，發完看 Insights 連結點擊逐期修正。</li>
+<li>脆連結點擊原則（寫手撰文遵循，2026-12-31）：Threads 12/18 宣布「會不會點連結」提前算進推薦排序，有連結的文更容易被推，Insights 看得到連結點擊數——看點擊不只看瀏覽，瀏覽漂亮沒人點只是好看、沒讓人想行動。寫手下筆前先定點擊理由（點進去看全獎項／細節／時間），文案引人點連結行動、不騙點擊；每篇脆串文自動附真的可點的查證來源連結，首頁連結進群引流不能取代它，發完看 Insights 連結點擊逐期修正。拐人點技巧全拿（好奇缺口／細節預告／選擇提問／預測押注／收藏場景／IP 梗／時間提醒／同好共鳴／實用交換／未完清單，每篇選 1–2 招兌現），每篇語法段落不同、不能 AI 感：開頭、句數、段落切法、點擊理由位置、收尾相鄰篇不重複同一套。</li>
+<li>發文常駐段（2026-12-31）：每篇常駐一段連結（設定「發文常駐段」填的常駐連結段，IG 文案與脆串文自動附文末）＋QRcode 入群圖（輪播最後一張）；寫手引流句每篇專屬引人點連結／掃 QR 入群。未設定時複製文提醒補，系統不自己編連結、不生成假 QR。</li>
       <li>派工去重：同來源、同交代、同排程只留最新一張；已排程同時間重按不重複排、不重複發。</li>
 <li>沒主圖不進待審：貼連結抓不到可用主圖、只有佔位圖／logo／IG 裁切預覽就擋下；自己新增也要上傳封面。</li>
 <li>合作夥伴可用貼連結新增與來源管理；公開頁不放私人交代、派工憑證、帳本、訂單或金鑰。</li>
@@ -423,7 +434,7 @@ button:active{transform:scale(.97)}
       <li>自動抓取每 1 小時一次（本頁開啟時每小時檢查；Cloudflare 鬧鐘 mu-cron-alarm 每小時 17 分叫 GitHub 巡邏，workflow 與 token 已完成）；手動按「更新情報」馬上抓小房間同步情報＋官方站即時新套組，沒有主圖的不收。</li>
       <li>新增情報可貼官方連結自動抓標題、主圖、日期與價格進待審；沒主圖會擋下，抓不到會老實說原因。</li>
 <li>底部可切情報誌、發文排程、交代安、派工分流；同來源、同交代、同排程自動去重。</li>
-<li>文案先定句數、每句完整，不把一句話硬拆成三四段；引流每篇換不同手法，重複句會被擋下。脆有連結更易推、看點擊不只瀏覽：每篇脆串文自動附可點的查證來源連結，文案要給點擊理由引人點連結。設定裡管理協作 skill、來源、串接工具與紀錄，Gemini key 只存這台瀏覽器。</li>
+<li>文案先定句數、每句完整，不把一句話硬拆成三四段；引流每篇換不同手法，重複句會被擋下。脆有連結更易推、看點擊不只瀏覽：每篇脆串文自動附可點的查證來源連結，文案要給點擊理由引人點連結，拐人技巧全拿、每篇語法段落不同不 AI 感；每篇常駐連結段＋QR 入群圖（設定填一次）。設定裡管理協作 skill、來源、串接工具與紀錄，Gemini key 只存這台瀏覽器。</li>
     </ul>
   </div></div></div>
 
@@ -1524,10 +1535,10 @@ renderTabs();render();
 "use strict";
 var LS_KEY="mu-ichiban-html5-v1";
 var state={overrides:{},added:[],fetched:[],skills:null,notes:[],ledger:[],patrolLog:[],
-  settings:{geminiKey:"",geminiModel:"gemini-2.5-flash",hourly:true,lastPatrol:""}};
+  settings:{geminiKey:"",geminiModel:"gemini-2.5-flash",hourly:true,lastPatrol:"",residentText:"",residentQr:"",residentQrName:""}};
 try{var raw=localStorage.getItem(LS_KEY);if(raw){var parsed=JSON.parse(raw);
   for(var k in state){if(parsed[k]!==undefined)state[k]=parsed[k];}
-  state.settings=Object.assign({geminiKey:"",geminiModel:"gemini-2.5-flash",hourly:true,lastPatrol:""},parsed.settings||{});
+  state.settings=Object.assign({geminiKey:"",geminiModel:"gemini-2.5-flash",hourly:true,lastPatrol:"",residentText:"",residentQr:"",residentQrName:""},parsed.settings||{});
 }}catch(e){}
 function saveState(){try{localStorage.setItem(LS_KEY,JSON.stringify(state));return true}catch(e){return false}}
 var CORE_SKILLS=[
@@ -1538,7 +1549,7 @@ var CORE_SKILLS=[
 ["ichiban_kuji_online_queue","巡邏找情報","ONLINE 開抽時間換台北時間、排隊與配率規則。"],
 ["keenable-search","篩選熱度","台灣熱度公開查詢，證據附資訊欄。"],
 ["last30days-trend-patrol","篩選熱度","近 30 天熱度評分，先讀高流量原文學節奏。"],
-["marketing-copywriting","撰文","先依素材決定要寫 2、3、4 句、每句任務與本篇引流手法；每句完整，引流不套千篇一律模板。脆連結點擊原則（2026-12-31）：有連結更易推、看點擊不只瀏覽，下筆前先定點擊理由，文案引人點連結行動。"],
+["marketing-copywriting","撰文","先依素材決定要寫 2、3、4 句、每句任務與本篇引流手法；每句完整，引流不套千篇一律模板。脆連結點擊原則（2026-12-31）：有連結更易推、看點擊不只瀏覽，下筆前先定點擊理由，拐人技巧全拿（好奇缺口／細節預告／選擇提問／預測押注／收藏場景／IP 梗／時間提醒／同好共鳴／實用交換／未完清單，每篇選 1–2 招兌現），每篇語法段落不同、不能 AI 感；常駐連結段＋QR 入群圖每篇帶，引流句引人點／掃。"],
 ["marketing-ad-creative","撰文","每篇輪換提問、場景、IP 梗、揪團、收藏痛點等引流手法，依角色／獎品／日期寫專屬一句；不硬銷、不切碎。"],
 ["marketing-social","撰文","決定 IG／脆分段與引流位置；換行只放在完整句之間或語意轉折，不每篇同收尾。脆串文附真的可點的查證來源連結（系統自動附），鉤子／內文末給專屬點擊理由；IG 提個人檔案連結一句。"],
 ["hala-customer-chat","撰文","把引流句接成真的邀請或提問，像收藏者本人碎念聊天，不用固定口號。"],
@@ -1568,6 +1579,9 @@ if(xs&&xc&&xs.note==="各站官方 X 唯讀巡看，只讀不互動。")xs.note=
 if(!state.skillPackV4){var oldNotesV4={"marketing-copywriting":"先依素材決定要寫 2、3、4 句、每句任務與本篇引流手法；每句完整，引流不套千篇一律模板。","marketing-social":"決定 IG／脆分段與引流位置；換行只放在完整句之間或語意轉折，不每篇同收尾。"};
 Object.keys(oldNotesV4).forEach(function(n){var sk=state.skills.find(function(x){return x.name===n});var core=CORE_SKILLS.find(function(c){return c.name===n});if(sk&&core&&sk.note===oldNotesV4[n])sk.note=core.note;});
 state.skillPackV4=true;saveState();}
+if(!state.skillPackV5){var oldNotesV5={"marketing-copywriting":"先依素材決定要寫 2、3、4 句、每句任務與本篇引流手法；每句完整，引流不套千篇一律模板。脆連結點擊原則（2026-12-31）：有連結更易推、看點擊不只瀏覽，下筆前先定點擊理由，文案引人點連結行動。"};
+Object.keys(oldNotesV5).forEach(function(name){var cur=state.skills.find(function(x){return x.name===name});var core=CORE_SKILLS.find(function(c){return c.name===name});if(cur&&core&&cur.note===oldNotesV5[name])cur.note=core.note;});
+state.skillPackV5=true;saveState();}
 function recordSkillUse(names,event){names.forEach(function(n){var sk=state.skills.find(function(x){return x.name===n});if(!sk||!sk.enabled)return;
 var u=state.skillUsage[n]||{count:0,lastEvent:"",lastAt:""};u.count++;u.lastEvent=event;u.lastAt=new Date().toISOString();state.skillUsage[n]=u;});saveState();}
 state.linkFailures=state.linkFailures||[];
@@ -1737,10 +1751,15 @@ function fmtLocal(iso){
   var d=new Date(iso);if(isNaN(d))return iso;
   return d.toLocaleString("zh-TW",{timeZone:"Asia/Taipei",month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit",hour12:false});
 }
+function residentText(){return String((state.settings&&state.settings.residentText)||"").trim();}
 function igText(d){
   var lines=[d.title,"",d.body];
   if(d.store)lines.push("","實體販售："+d.store);
   if(d.online)lines.push("線上開抽："+d.online);
+  /* 發文常駐段（2026-12-31）：常駐連結段附文末 hashtags 前，
+     QR 入群圖排輪播最後一張（複製清單明寫）；未設定不編連結。 */
+  var rt=residentText();
+  if(rt&&d.body.indexOf(rt)<0)lines.push("",rt);
   if(d.hashtags)lines.push("",d.hashtags);
   return lines.join("\n");
 }
@@ -1748,9 +1767,11 @@ function threadsText(d){
   var hook=String(d.hook||"").replace(new RegExp("#?"+(d.topic||"").replace(/[.*+?^${}()|[\]\\]/g,"\\$&"),"g"),"").trim();
   var text=hook+"\n\n"+d.body;
   /* 脆連結點擊原則（2026-12-31）：有連結更易推、看點擊不只瀏覽，
-     串文自動附真的可點的查證來源連結＋一句點擊理由，已帶同一條不重複。 */
+     串文自動附真的可點的查證來源連結＋來源標籤（不套固定點擊引導句，專屬點擊理由由寫手寫），已帶同一條不重複。 */
   var src=String(d.srcUrl||"").trim();
-  if(/^https?:\/\//i.test(src)&&text.indexOf(src)<0)text+="\n\n全獎項跟細節我放這裡，想看的點進去：\n"+src;
+  if(/^https?:\/\//i.test(src)&&text.indexOf(src)<0)text+="\n\n"+(String(d.srcName||"").trim()||"查證來源")+"：\n"+src;
+  var rt=residentText();
+  if(rt&&text.indexOf(rt)<0)text+="\n\n"+rt;
   return text;
 }
 function copyForAnThreads(d){
@@ -1759,7 +1780,8 @@ function copyForAnThreads(d){
     "脆主題（只填主題欄，內文不重複）："+(d.topic||"未填"),
     "預定時間："+(d.scheduleAt?fmtLocal(d.scheduleAt)+"（台北時間）":"請等穆穆通知"),
     "","脆主串：",threadsText(d),
-    "","規則：公開文案不寫抽獎、不寫單抽價；串文最後的查證來源連結照貼不要刪（有連結更易推、看點擊不只瀏覽）；發完把連結與 Insights 連結點擊數給穆穆，他會回情報誌標記已發。"].join("\n");
+    (state.settings&&state.settings.residentQr?"圖影最後一張：QRcode 入群圖（常駐，設定裡的入群圖，照附不要漏）":"QR 入群圖還沒在設定上傳，這篇先提醒穆穆補常駐段。"),
+    "","規則：公開文案不寫抽獎、不寫單抽價；串文的查證來源連結與常駐連結段照貼不要刪、QRcode 入群圖照附最後一張（有連結更易推、看點擊不只瀏覽）；發完把連結與 Insights 連結點擊數給穆穆，他會回情報誌標記已發。"].join("\n");
 }
 
 /* ---- 明細彈窗 ---- */
@@ -2104,10 +2126,37 @@ if(dispatchEl&&typeof dispatchItems==="function"){
 var di=dispatchItems();
 dispatchEl.innerHTML=di.length?di.slice(0,8).map(function(x){return '<p class="source-meta">'+esc(x.kindLabel)+"・"+esc(x.title)+"・"+esc(x.status)+"</p>"}).join(""):'<p class="preview-note">目前沒有待處理派工；同來源、同交代、同排程會自動去重。</p>';
 }
-document.getElementById("geminiKey").value=state.settings.geminiKey||"";
+document.getElementById("residentText").value=state.settings.residentText||"";
+  var rq=document.getElementById("residentQrPreview");
+  if(state.settings.residentQr){rq.src=state.settings.residentQr;rq.style.display="block";
+    document.getElementById("residentStatus").textContent="QR 入群圖已設定"+(state.settings.residentQrName?"（"+state.settings.residentQrName+"）":"")+"，每篇排輪播最後一張。"+(state.settings.residentText?"":" 常駐連結段還沒填。");}
+  else{rq.removeAttribute("src");rq.style.display="none";
+    document.getElementById("residentStatus").textContent="QR 入群圖未設定：上傳後每篇自動帶。"+(state.settings.residentText?"":" 常駐連結段也還沒填。");}
+  document.getElementById("geminiKey").value=state.settings.geminiKey||"";
   document.getElementById("geminiModel").value=state.settings.geminiModel||"gemini-2.5-flash";
   document.getElementById("hourlyToggle").checked=state.settings.hourly!==false;
 }
+document.getElementById("residentSave").addEventListener("click",function(){
+  state.settings.residentText=document.getElementById("residentText").value.trim();
+  saveState();renderSettings();
+  toast(state.settings.residentText?"常駐連結段存好了，每篇 IG／脆自動帶":"常駐連結段清空了");
+});
+document.getElementById("residentQrFile").addEventListener("change",function(){
+  var file=this.files&&this.files[0];this.value="";if(!file)return;
+  if(file.size>1500000){toast("QR 圖太大了，換一張小一點的清楚 QR 圖");return;}
+  var reader=new FileReader();
+  reader.onload=function(){
+    state.settings.residentQr=String(reader.result||"");
+    state.settings.residentQrName=file.name;
+    if(saveState()){renderSettings();toast("QR 入群圖存好了，每篇排輪播最後一張");}
+    else toast("這台瀏覽器存不下 QR 圖，換小一點的圖再試");
+  };
+  reader.readAsDataURL(file);
+});
+document.getElementById("residentQrClear").addEventListener("click",function(){
+  state.settings.residentQr="";state.settings.residentQrName="";
+  saveState();renderSettings();toast("常駐 QR 入群圖移除了");
+});
 document.getElementById("btnSettings").addEventListener("click",function(e){
   renderSettings();openModal("settingsModal",e.currentTarget);
 });
@@ -2244,7 +2293,7 @@ function geminiRewrite(prompt){
   var skills=state.skills.filter(function(s){return s.enabled}).map(function(s){return s.name}).join("、");
   return fetch("https://generativelanguage.googleapis.com/v1beta/models/"+encodeURIComponent(model)+":generateContent?key="+encodeURIComponent(key),{
     method:"POST",headers:{"Content-Type":"application/json"},
-    body:JSON.stringify({contents:[{parts:[{text:"你是一番賞情報誌寫手。啟用中的協作 skill："+skills+"。寫作協作順序：marketing-copywriting 先決定要寫 2、3、4 句並替每句定任務；marketing-ad-creative 只給角度；marketing-social 決定分段；hala-customer-chat 接口氣；marketing-copy-editing 逐句檢查；humanizer-zh-tw 最後擋硬拆段落與重複引流。引流每篇先選不同手法（提問選擇／收藏場景／IP 梗／揪團等待／收藏痛點／回憶共鳴／預測押注／角色站隊／實用交換／私心表態），依角色、獎品、日期寫專屬一句，不可千篇一律或只換 IP 名。想要三句就寫三個完整句，兩句、四句也一樣，不把一句話切割成三四截；換行只放在完整句之間或語意轉折，內文通常 1–2 段。脆連結點擊原則（2026-12-31）：Threads 有連結更易推、看點擊不只瀏覽，下筆前先定點擊理由（點進去看全獎項／細節／時間，連結那頭真的有的），鉤子或內文末用一句專屬引流句引人點連結行動、不騙點擊；串文會自動附查證來源連結，首頁連結進群引流不能取代它。公開文案不寫抽獎、不寫單抽價，價格只放資訊欄；繁體中文、像收藏者本人碎念，不要 AI 感。\n"+prompt}]}]})
+    body:JSON.stringify({contents:[{parts:[{text:"你是一番賞情報誌寫手。啟用中的協作 skill："+skills+"。寫作協作順序：marketing-copywriting 先決定要寫 2、3、4 句並替每句定任務；marketing-ad-creative 只給角度；marketing-social 決定分段；hala-customer-chat 接口氣；marketing-copy-editing 逐句檢查；humanizer-zh-tw 最後擋硬拆段落與重複引流。引流每篇先選不同手法（提問選擇／收藏場景／IP 梗／揪團等待／收藏痛點／回憶共鳴／預測押注／角色站隊／實用交換／私心表態），依角色、獎品、日期寫專屬一句，不可千篇一律或只換 IP 名。想要三句就寫三個完整句，兩句、四句也一樣，不把一句話切割成三四截；換行只放在完整句之間或語意轉折，內文通常 1–2 段。脆連結點擊原則（2026-12-31）：Threads 有連結更易推、看點擊不只瀏覽，下筆前先定點擊理由（點進去看全獎項／細節／時間，連結那頭真的有的），鉤子或內文末用一句專屬引流句引人點連結行動、不騙點擊；串文會自動附查證來源連結，首頁連結進群引流不能取代它。拐人點技巧全拿（好奇缺口／細節預告／選擇提問／預測押注／收藏場景／IP 梗／時間提醒／同好共鳴／實用交換／未完清單，每篇選 1–2 招、連結那頭兌現），每篇語法段落不同、不能 AI 感：開頭、句數、段落切法、點擊理由位置、收尾跟相鄰篇不重複同一套。發文常駐連結段＋QR 入群圖由系統自動帶，引流句引人點常駐連結／掃 QR 入群。公開文案不寫抽獎、不寫單抽價，價格只放資訊欄；繁體中文、像收藏者本人碎念，不要 AI 感。\n"+prompt}]}]})
   }).then(function(r){if(!r.ok)throw new Error("Gemini "+r.status);return r.json()})
   .then(function(j){
     var parts=j&&j.candidates&&j.candidates[0]&&j.candidates[0].content&&j.candidates[0].content.parts;
