@@ -1,1 +1,62 @@
-{"checkedAt":null,"note":"尚未巡邏：GitHub Actions 每小時自動抓取第一次跑完後，這裡會記錄每個來源抓不抓得到、有沒有變動。","sources":[]}
+{
+  "checkedAt": "2026-12-30T03:17:27.290152+00:00",
+  "note": "Cloudflare 鬧鐘每小時 17 分叫 GitHub Actions 自動抓取：ok=抓得到公開頁，changed=內容跟上次不同（新套組等安巡邏寫入情報誌）。需登入或地區封鎖的來源不硬抓。",
+  "sources": [
+    {
+      "name": "一番くじ官方站",
+      "url": "https://1kuji.com/",
+      "ok": true,
+      "status": 200,
+      "hash": "178c22a5bac0e2fb",
+      "changed": false
+    },
+    {
+      "name": "一番くじ・孤獨搖滾",
+      "url": "https://1kuji.com/products/bocchitherock5",
+      "ok": true,
+      "status": 200,
+      "hash": "a7d85495b0ecea60",
+      "changed": false
+    },
+    {
+      "name": "一番くじ・藥師少女的獨語",
+      "url": "https://1kuji.com/products/kusuriya2",
+      "ok": true,
+      "status": 200,
+      "hash": "47dd7a293c0cb4e6",
+      "changed": false
+    },
+    {
+      "name": "SEGA Plaza・排球少年",
+      "url": "https://segaplaza.jp/lp/haikyu_kuji_2/",
+      "ok": true,
+      "status": 200,
+      "hash": "76ec19ad50e4b8a7",
+      "changed": false
+    },
+    {
+      "name": "Aniplex 線上抽賞・魔法少女小圓",
+      "url": "https://kuji.aniplex.co.jp/store/lottery/madoka-wr",
+      "ok": true,
+      "status": 200,
+      "hash": "83311c6f7092bd6b",
+      "changed": false
+    },
+    {
+      "name": "PR TIMES 官方新聞稿",
+      "url": "https://prtimes.jp/main/html/rd/p/000005150.000002581.html",
+      "ok": true,
+      "status": 200,
+      "hash": "905f46bf33c16565",
+      "changed": false
+    },
+    {
+      "name": "Impress Watch 美食新聞",
+      "url": "https://gourmet.watch.impress.co.jp/docs/news/2163884.html",
+      "ok": true,
+      "status": 200,
+      "hash": "4a55432bbddf143e",
+      "changed": false
+    }
+  ]
+}
