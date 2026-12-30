@@ -184,6 +184,37 @@ body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
 .control-grid.chipbtn{justify-content:center;min-height:44px}
 button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--focus,#315e9e);outline-offset:2px}
 @media(prefers-reduced-motion:reduce){.bottomnav button{transition:none}}
+
+/* ── 美工改善同步小房間（2026-12-30）：design-workflow-six／
+   ui-impeccable-taste／ui-motion-polish／no-slop-ui／
+   no-slop-design／hallmark／kami／awesome-design-md。
+   統一緩動與時長、玻璃刊頭導覽卡、彈性按鈕、數字滾動；
+   婚紗白＋藍玫瑰語意色不變，玻璃用 backdrop-filter 輕量等效。 */
+:root{--ease-out:cubic-bezier(0.22,1,0.36,1);--ease-in-out:cubic-bezier(0.65,0,0.35,1);--ease-spring:cubic-bezier(0.34,1.4,0.64,1);--dur-press:120ms;--dur-card:220ms;--dur-page:280ms;--glass-bg:rgb(255 255 255/.78);--glass-border:rgb(255 255 255/.65);--glass-shadow:0 8px 28px rgb(31 58 95/.10),inset 0 1px 0 rgb(255 255 255/.7);--card-shadow:0 1px 4px rgb(30 42 58/.08),0 10px 24px rgb(31 58 95/.06);--card-shadow-hover:0 2px 6px rgb(30 42 58/.10),0 16px 34px rgb(31 58 95/.12)}
+@media (prefers-color-scheme:dark){:root{--glass-bg:rgb(27 37 52/.78);--glass-border:rgb(169 186 205/.22);--glass-shadow:0 8px 28px rgb(0 0 0/.35),inset 0 1px 0 rgb(237 242 249/.08);--card-shadow:0 1px 4px rgb(0 0 0/.30),0 10px 24px rgb(0 0 0/.22);--card-shadow-hover:0 2px 6px rgb(0 0 0/.35),0 16px 34px rgb(0 0 0/.30)}}
+.masthead{position:sticky;top:8px;z-index:40;margin-top:8px;padding:12px 14px;border:1px solid var(--glass-border);border-radius:16px;background:var(--glass-bg);-webkit-backdrop-filter:blur(14px) saturate(1.25);backdrop-filter:blur(14px) saturate(1.25);box-shadow:var(--glass-shadow)}
+.bottomnav{background:var(--glass-bg);-webkit-backdrop-filter:blur(16px) saturate(1.3);backdrop-filter:blur(16px) saturate(1.3)}
+.bottomnav button{transition:color var(--dur-card) var(--ease-out),background-color var(--dur-card) var(--ease-out)}
+.bottomnav button::after{content:"";position:absolute;inset-inline:18%;top:0;height:3px;border-radius:0 0 999px 999px;background:var(--rose);transform:scaleX(0);transform-origin:center;transition:transform var(--dur-page) var(--ease-out)}
+.bottomnav button[aria-pressed="true"]::after{transform:scaleX(1)}
+.card{border-radius:16px;box-shadow:var(--card-shadow);transition:transform var(--dur-card) var(--ease-out),box-shadow var(--dur-card) var(--ease-out)}
+@media(hover:hover) and (pointer:fine){.card:hover{transform:translateY(-2px);box-shadow:var(--card-shadow-hover)}}
+.work-card,.panel,.source-item,.check-panel,.method-box{box-shadow:var(--card-shadow)}
+section.block{box-shadow:var(--card-shadow)}
+button,.chipbtn,.tab,.file-label{transition:transform var(--dur-press) var(--ease-out),opacity var(--dur-press) var(--ease-out),background-color var(--dur-card) var(--ease-out),border-color var(--dur-card) var(--ease-out),color var(--dur-card) var(--ease-out),box-shadow var(--dur-card) var(--ease-out)}
+button:not(:disabled):active,.chipbtn:active,.tab:active{transform:scale(.97);transition-duration:80ms}
+.status-row button[aria-pressed="true"],.tab[aria-pressed="true"]{box-shadow:0 4px 14px rgb(49 94 158/.35)}
+.cover .badge{background:var(--glass-bg);color:var(--rose-deep);-webkit-backdrop-filter:blur(10px) saturate(1.2);backdrop-filter:blur(10px) saturate(1.2);border:1px solid var(--glass-border)}
+.mag-number{display:inline-flex;overflow:hidden;font-variant-numeric:tabular-nums;line-height:1.15;vertical-align:baseline}
+.mag-number-digit{display:inline-block;animation:mag-digit-roll 420ms var(--ease-out) both}
+@keyframes mag-digit-roll{from{transform:translateY(.9em);opacity:0}to{transform:translateY(0);opacity:1}}
+.toast{transition:opacity var(--dur-card) var(--ease-out),transform var(--dur-card) var(--ease-spring)}
+.toast.show{transform:translateX(-50%) scale(1.02)}
+.modal-sheet{animation:sheetUp var(--dur-card) var(--ease-out)}
+.save-sheet-item{border:1px solid var(--line);border-radius:14px;padding:12px;margin:12px 0;background:var(--card);box-shadow:var(--card-shadow)}
+.save-sheet-item img,.save-sheet-item video{display:block;max-width:100%;max-height:52dvh;margin:0 auto;border-radius:10px;background:#fff}
+.save-sheet-meta{font-size:13px;color:var(--muted);margin:8px 0 0;overflow-wrap:anywhere}
+@media(prefers-reduced-motion:reduce){.card,.bottomnav button,.bottomnav button::after,button,.chipbtn,.tab,.toast{transition:none}.card:hover,button:not(:disabled):active,.chipbtn:active,.tab:active{transform:none}.mag-number-digit{animation:none}.modal-sheet{animation:none}}
 </style>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#2a6fbe">
@@ -316,6 +347,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
       <li>分類只有待審／進入排程／已發文；新增情報在待審左邊，每一篇修復圖片在一鍵下載右邊，一次只重抓那一篇。</li>
       <li>公開文案不寫抽獎、不寫單抽價；價格只放資訊欄。脆主題是 IP 名稱標記，只填主題欄，內文不重複。</li>
       <li>封面優先官方宣傳主圖全圖不裁切，寬 ≥1080 優先；穆穆手改欄位不被自動巡邏覆蓋。</li>
+      <li>圖影收集規範（主抓一源、跨來源收齊）：主抓一個來源發現這套後，不只用那一個來源的圖影交稿，再去相關官方來源把所有不重複的圖片與影片收集成同一篇——官方商品頁第一優先，其次官方 X、官方 IG，專屬報導與整理站只補官方還沒有的；其他品牌同理去該品牌官方頁／官方社群補齊。去重三層：同圖不同尺寸參數／CDN 網址只留一張、同一獎項只留第一張代表圖（每個不同獎項至少一張）、同一支影片靠編號／網址去重。封面＋內圖共最多 20 張，官方影片另外收集最多 6 支；抓不到的來源誠實標交辦安／待補，不假裝收齊。</li>
       <li>文案先決定要寫 2、3、4 句，每句都要完整；換行只放在完整句之間或語意轉折，不把一句話硬拆成三四段。封面標題可分行，但合起來要是一個完整意思。</li>
 <li>每篇進排程前強制 humanizer-zh-tw 檢查，含句子完整性；未過不進排程，每次登記台帳。手改欄位只給建議、不擅改。</li>
 <li>引流去模板化：每篇輪換提問、場景、IP 梗、揪團、收藏痛點、回憶、預測、站隊、實用交換、私心表態等不同手法；重複引流句、同骨架超標會被 humanizer 擋下重寫。</li>
@@ -325,6 +357,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
       <li>靜態 HTML5 不能自己登入 IG 自動發文：排程到期提醒＋複製 IG／複製給安發脆；主房間排程到期直接發、FB 由 IG 同步。</li>
       <li>來源被擋、需登入、要 VPN 屬於交辦安，不是錯誤；真的看到內容才算巡過。</li>
     </ul>
+    <h4 class="settings-h">圖影收集證據（照已存圖影算）</h4>
+    <p class="source-meta" id="collectionEvidence">開啟設定時計算最近一篇收集到的圖片、影片與來源。</p>
     <h4 class="settings-h">紀錄</h4>
     <p class="preview-note">humanizer 台帳（最近 12 筆）</p><div id="ledgerList"></div>
     <p class="preview-note">自動抓取紀錄（最近 8 筆）</p><div id="patrolLog"></div>
@@ -348,7 +382,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
   <div class="modal-body">
     <ul class="rules">
       <li>上方先分待審／進入排程／已發文，品牌是次要篩選；點標題看明細，關閉回原位置。</li>
-      <li>明細裡展開閱讀看內文、資訊欄與圖片庫；一鍵下載全部圖片逐張下、不做 zip，右邊修復圖片只重抓那一篇。</li>
+      <li>明細裡展開閱讀看內文、資訊欄、圖片庫與真影片檔；「下載成品封面（含標題文字）」下的是燒好標題的發文主圖，一鍵下載全部第 1 張就是成品封面、後面接內圖，影片有「下載影片 MP4」；手機先開系統存檔選單存相簿／檔案，開不了就跳存檔畫面長按儲存或直接下載，不做 zip。右邊修復圖片只重抓那一篇。</li>
+      <li>圖影收集照規範走：主抓一個來源發現套組後，再去官方商品頁、官方 X、官方 IG 等相關官方來源收集所有不重複圖片影片成同一篇（封面＋內圖 ≤20 張、官方影片 ≤6 支）。</li>
       <li>編輯標題與內文未存會自動存草稿；排程 IG 發文先過 humanizer 檢查，確認後進「進入排程」。</li>
       <li>脆不自動發：按「複製給安發脆」貼回聊天通知安何時發，發完回排程預覽填連結標記已發文。</li>
       <li>自動抓取每 1 小時一次（本頁開啟時每小時檢查；Cloudflare 鬧鐘 mu-cron-alarm 每小時 17 分叫 GitHub 巡邏，workflow 與 token 已完成）；手動按「更新情報」馬上抓小房間同步情報＋官方站即時新套組，沒有主圖的不收。</li>
@@ -650,7 +685,8 @@ function videoHTML(d){
   return '<div class="gallery"><div class="gallery-head"><h4>真影片檔（'+d.videos.length+' 支）</h4></div>'
   +d.videos.map(function(v){return '<figure class="gitem"><video controls playsinline preload="metadata" style="width:100%;max-height:520px;background:#000;border-radius:12px" src="'+esc(v.src)+'"'+(v.thumb?' poster="'+esc(v.thumb)+'"':"")+'></video>'
   +'<figcaption><span class="cap">'+esc((v.width?v.width+"×"+v.height+"・":"")+(v.durationSec?v.durationSec+" 秒・":"")+v.resolver+(v.official?"・官方認證":""))+'</span><span class="gacts">'
-  +'<a class="chipbtn" href="'+esc(v.src)+'" target="_blank" rel="noopener">開影片檔</a>'
+  +'<button class="chipbtn" type="button" data-dl-video data-id="'+esc(d.id)+'" data-idx="'+d.videos.indexOf(v)+'">下載影片 MP4</button>'
+  +'<a class="chipbtn" href="'+esc(v.src)+'" target="_blank" rel="noopener">開影片檔（直連）</a>'
   +(d.srcUrl?'<a class="chipbtn" href="'+esc(d.srcUrl)+'" target="_blank" rel="noopener">原貼文</a>':"")
   +'</span></figcaption></figure>'}).join("")
   +'<p class="source-meta">影片縮圖不是影片檔、不當封面；發文預設附原連結來源，轉載前確認官方宣傳素材授權。</p></div>';
@@ -675,7 +711,7 @@ function cardHTML(d){
   +'<div class="cover"><img class="blur" src="'+esc(d.img)+'" alt=""><img class="main" src="'+esc(d.img)+'" alt="'+esc(d.title)+' 官方宣傳圖">'
   +'<div class="shade"></div><span class="badge">'+esc(d.type||d.brand)+'</span>'
   +(d.videos&&d.videos.length?'<span class="badge" style="left:auto;right:12px">▶ 真影片 '+d.videos.length+' 支</span>':"")
-  +'<button class="dl" type="button" data-act="download">下載封面</button>'
+  +'<button class="dl" type="button" data-act="download">下載成品封面（含標題文字）</button>'
   +'<div class="titlegroup"><div class="jp">「'+esc(d.jp)+'」</div><div class="rule"></div>'
   +'<div class="big">'+esc(d.title)+"！</div>"
   +(tl?'<div class="times">'+esc(tl)+"</div>":"")
@@ -888,13 +924,88 @@ function saveBlob(blob,name){
   var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;a.click();
   setTimeout(function(){URL.revokeObjectURL(a.href)},4000);
 }
+/* 存檔到手機（同步小房間 2026-12-30 修復）：只用 <a download>
+   在手機 app 內瀏覽器會被默默擋掉。三段式：手機先開系統
+   存檔選單（Web Share 多檔，選儲存到相簿／檔案）；桌機逐檔
+   下載；手機分享不可用或被取消，就跳存檔畫面攤開成品圖／
+   影片，長按儲存／直接下載／開新頁，附檔名大小格式，
+   絕不默默失敗。影片檔名一律乾淨的 .mp4＋正確 mime。 */
+function isMobileDevice(){
+  if(/Android|iPhone|iPad|iPod/i.test(navigator.userAgent))return true;
+  return navigator.maxTouchPoints>0&&window.matchMedia("(pointer: coarse)").matches&&window.innerWidth<900;
+}
+function anchorDownload(blob,name){
+  var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){URL.revokeObjectURL(a.href)},60000);
+}
+function shareSaveFiles(files){
+  try{
+    var list=files.map(function(f){return new File([f.blob],f.name,{type:f.blob.type||"application/octet-stream"})});
+    if(typeof navigator.share!=="function"||typeof navigator.canShare!=="function"||!navigator.canShare({files:list}))return Promise.resolve(false);
+    return navigator.share({files:list}).then(function(){return true}).catch(function(){return false});
+  }catch(e){return Promise.resolve(false)}
+}
+function fmtSize(n){if(n>=1048576)return (n/1048576).toFixed(1)+" MB";if(n>=1024)return Math.round(n/1024)+" KB";return n+" B"}
+function openSaveSheet(files){
+  var old=document.getElementById("saveSheetBackdrop");if(old)old.remove();
+  var bd=document.createElement("div");bd.className="modal-backdrop";bd.id="saveSheetBackdrop";bd.style.zIndex="120";
+  bd.setAttribute("role","dialog");bd.setAttribute("aria-modal","true");bd.setAttribute("aria-label","存檔到手機");
+  var items=files.map(function(f,i){
+    var url=URL.createObjectURL(f.blob);f._url=url;
+    var isVideo=/^video\//.test(f.blob.type)||/\.mp4$/i.test(f.name);
+    var media=isVideo
+      ?'<video controls playsinline preload="metadata" src="'+url+'"></video>'
+      :'<img src="'+url+'" alt="'+esc(f.label||f.name)+'">';
+    return '<div class="save-sheet-item">'+media
+      +'<p class="save-sheet-meta">'+esc(f.label||"")+"<br>"+esc(f.name)+"・"+fmtSize(f.blob.size)+"・"+esc(f.blob.type||"檔案")+'</p>'
+      +'<div class="actions"><button class="btn small" type="button" data-save-one="'+i+'">存到手機</button>'
+      +'<a class="chipbtn" href="'+url+'" download="'+esc(f.name)+'">直接下載</a>'
+      +'<a class="chipbtn" href="'+url+'" target="_blank" rel="noopener">'+(isVideo?"開啟影片":"開啟圖片")+'</a></div></div>';
+  }).join("");
+  bd.innerHTML='<div class="modal-sheet"><div class="modal-head"><div><h2>存檔到手機</h2>'
+    +'<p class="modal-sub">長按圖片選「儲存圖片／下載圖片」就存進相簿；也可以按「存到手機」開系統選單，或「直接下載」。影片按「存到手機」或「開啟影片」到新頁用瀏覽器選單下載。</p></div>'
+    +'<button class="modal-close" type="button" data-save-close aria-label="關閉存檔畫面">×</button></div>'
+    +'<div class="modal-body">'+items
+    +'<div class="actions"><button class="btn" type="button" data-save-close style="flex:1">存好了，關閉</button></div></div></div>';
+  document.body.appendChild(bd);document.body.classList.add("modal-open");
+  bd.addEventListener("click",function(e){
+    if(e.target===bd||e.target.closest("[data-save-close]")){
+      files.forEach(function(f){if(f._url)URL.revokeObjectURL(f._url)});
+      bd.remove();document.body.classList.remove("modal-open");return;
+    }
+    var one=e.target.closest("[data-save-one]");
+    if(one){var f=files[parseInt(one.dataset.saveOne,10)];
+      shareSaveFiles([f]).then(function(ok){if(!ok)toast("這台裝置開不了系統存檔選單，請按「直接下載」，圖片也可以長按儲存")});}
+  });
+}
+function saveFiles(files){
+  if(!files.length)return Promise.resolve("fallback");
+  if(isMobileDevice()){
+    return shareSaveFiles(files).then(function(ok){
+      if(ok)return "shared";openSaveSheet(files);return "fallback";
+    });
+  }
+  files.forEach(function(f,i){setTimeout(function(){anchorDownload(f.blob,f.name)},i*450)});
+  return Promise.resolve("downloaded");
+}
+function safeFilePart(t,fb){
+  var v=String(t||"").replace(/[\\/:*?"<>|#%&{}$!'@+=`~]/g," ").replace(/\s+/g," ").trim().slice(0,40);
+  return v||fb;
+}
 function downloadGalleryImage(d,g,idx,opts){
   if(!g)return Promise.resolve(false);
   opts=opts||{};
   var url=g.orig||g.src;
   var name=galleryFilename(d,g,idx);
   return fetch(url).then(function(r){if(!r.ok)throw new Error(r.status);return r.blob()})
-    .then(function(b){saveBlob(b,name);if(!opts.quiet)toast("下載好了："+g.cap);return true})
+    .then(function(b){
+      if(opts.collect){opts.collect.push({blob:b,name:name,label:g.cap});return true}
+      return saveFiles([{blob:b,name:name,label:g.cap}]).then(function(out){
+        if(!opts.quiet)toast(out==="shared"?"存檔選單開好了，選「儲存到相簿」或「儲存到檔案」":"下載好了："+g.cap);
+        return true;
+      });
+    })
     .catch(function(){
       if(opts.openOnFail!==false){
         window.open(url,"_blank","noopener");
@@ -903,22 +1014,54 @@ function downloadGalleryImage(d,g,idx,opts){
       return false;
     });
 }
-function downloadAllGallery(d,btn){
-  var gal=galleryOf(d),i=0,ok=0;
-  if(btn){btn.disabled=true;btn.textContent="下載中 0／"+gal.length}
-  function step(){
-    if(i>=gal.length){
-      if(btn){btn.disabled=false;btn.textContent="一鍵全部下載"}
-      toast("圖片庫下載完成："+ok+"／"+gal.length+" 張"+(ok<gal.length?"，其餘被跨域限制擋下，請用每張的「開原圖」長按或右鍵另存":""));
-      return;
-    }
-    downloadGalleryImage(d,gal[i],i,{quiet:true,openOnFail:false}).then(function(r){
-      if(r)ok++;i++;
-      if(btn)btn.textContent="下載中 "+i+"／"+gal.length;
-      setTimeout(step,420);
+function downloadVideo(d,v,idx){
+  if(!v||!v.src)return;
+  var name=safeFilePart(d.jp||d.title,"一番賞情報")+"-影片"+(idx+1)+".mp4";
+  toast("影片下載中…");
+  fetch(v.src).then(function(r){if(!r.ok)throw new Error(r.status);return r.blob()})
+    .then(function(b){
+      var blob=b.type==="video/mp4"?b:new Blob([b],{type:"video/mp4"});
+      return saveFiles([{blob:blob,name:name,label:"真影片檔 "+(idx+1)}]);
+    })
+    .then(function(out){toast(out==="shared"?"存檔選單開好了，選「儲存到相簿」或「儲存到檔案」，檔名 "+name:"影片做好了："+name)})
+    .catch(function(){
+      window.open(v.src,"_blank","noopener");
+      toast("影片被跨域限制擋下，已改開 MP4 直連，請用瀏覽器選單下載，檔名建議 "+name);
     });
-  }
-  step();
+}
+document.addEventListener("click",function(e){
+  var btn=e.target.closest("[data-dl-video]");if(!btn)return;
+  var d=DATA.find(function(x){return x.id===btn.dataset.id});if(!d)return;
+  var idx=parseInt(btn.dataset.idx,10)||0;
+  downloadVideo(d,(d.videos||[])[idx],idx);
+});
+function downloadAllGallery(d,btn){
+  var gal=galleryOf(d);
+  var origLabel=btn?btn.textContent:"";
+  if(btn){btn.disabled=true;btn.textContent="製作中 0／"+(gal.length+1)}
+  var files=[],failed=0;
+  makeCoverBlob(d).then(function(cover){
+    files.push({blob:cover,name:safeFilePart(d.jp||d.title,"一番賞情報")+"-01-封面標題版.png",label:"成品封面（含標題文字）"});
+  }).catch(function(){failed++}).then(function(){
+    var chain=Promise.resolve();
+    gal.forEach(function(g,i){
+      chain=chain.then(function(){
+        return downloadGalleryImage(d,g,i,{quiet:true,openOnFail:false,collect:files}).then(function(r){
+          if(!r)failed++;
+          if(btn)btn.textContent="製作中 "+(files.length)+"／"+(gal.length+1);
+        });
+      });
+    });
+    return chain;
+  }).then(function(){
+    if(btn){btn.disabled=false;btn.textContent=origLabel||"一鍵全部下載"}
+    if(!files.length){toast("全部被跨域限制擋下，請用每張的「開原圖」長按另存");return}
+    return saveFiles(files).then(function(out){
+      toast(out==="shared"
+        ?"存檔選單開好了，共 "+files.length+" 個檔案（第 1 張是含標題文字的成品封面），選「儲存到相簿」或「儲存到檔案」一次存好"+(failed?"，有 "+failed+" 個沒抓到，單張下載還在":"")
+        :"全部 "+files.length+" 個檔案做好了，第 1 張是含標題文字的成品封面"+(failed?"，有 "+failed+" 個沒抓到，單張下載還在":""));
+    });
+  });
 }
 var lbData=null,lbIdx=0;
 function renderLightbox(){
@@ -939,38 +1082,60 @@ document.addEventListener("keydown",function(e){
   if(e.key==="ArrowLeft")document.getElementById("lbPrev").click();
   if(e.key==="ArrowRight")document.getElementById("lbNext").click();
 });
+function makeCoverBlob(d){
+  return new Promise(function(resolve,reject){
+    var fontsReady=(document.fonts&&document.fonts.ready)?Promise.race([document.fonts.ready,new Promise(function(r){setTimeout(r,800)})]):Promise.resolve();
+    function draw(img){
+      var W=1080,H=1440,c=document.createElement("canvas");c.width=W;c.height=H;
+      var x=c.getContext("2d");
+      x.fillStyle="#1a2030";x.fillRect(0,0,W,H);
+      if(img){
+        var s2=Math.max(W/img.width,H/img.height);
+        x.save();try{x.filter="blur(40px) brightness(0.72)"}catch(e){}
+        x.drawImage(img,(W-img.width*s2)/2,(H-img.height*s2)/2,img.width*s2,img.height*s2);x.restore();
+        var mw=W,mh=img.height*(W/img.width);if(mh>H*0.56){mh=H*0.56;mw=img.width*(mh/img.height)}
+        x.drawImage(img,(W-mw)/2,H*0.07+(H*0.56-mh)/2,mw,mh);
+      }
+      var g=x.createLinearGradient(0,H*0.52,0,H);
+      g.addColorStop(0,"rgba(10,14,24,0)");g.addColorStop(0.45,"rgba(10,14,24,0.55)");g.addColorStop(1,"rgba(10,14,24,0.85)");
+      x.fillStyle=g;x.fillRect(0,0,W,H);
+      x.textAlign="center";x.fillStyle="#fff";
+      var y=H*0.705;
+      x.font="30px 'Noto Sans TC',sans-serif";x.globalAlpha=.92;
+      y=wrapText(x,"「"+d.jp+"」",W/2,y,W*0.88,38)+20;
+      x.globalAlpha=1;x.fillStyle="#9fc0ea";x.fillRect(W/2-52,y-18,104,6);y+=26;
+      x.fillStyle="#fff";x.font="800 72px 'Noto Sans TC',sans-serif";
+      y=wrapText(x,d.title,W/2,y,W*0.88,92);
+      var tl=timeLine(d);
+      if(tl){x.font="34px 'Noto Sans TC',sans-serif";x.fillText(tl,W/2,y+16)}
+      try{
+        c.toBlob(function(b){if(b)resolve(b);else reject(new Error("toBlob"))},"image/png");
+      }catch(e){reject(e)}
+    }
+    fontsReady.then(function(){
+      var img=new Image();
+      img.crossOrigin="anonymous";
+      img.onload=function(){draw(img)};
+      img.onerror=function(){
+        var img2=new Image();
+        img2.onload=function(){
+          try{draw(img2)}catch(e){draw(null)}
+        };
+        img2.onerror=function(){draw(null)};
+        img2.src=d.img;
+      };
+      img.src=d.img;
+    });
+  });
+}
 function downloadCover(d){
-  var img=new Image();
-  img.onload=function(){
-    var W=1080,H=1440,c=document.createElement("canvas");c.width=W;c.height=H;
-    var x=c.getContext("2d");
-    x.fillStyle="#1a2030";x.fillRect(0,0,W,H);
-    var s=Math.max(W/img.width,H/img.height);
-    x.save();try{x.filter="blur(40px) brightness(0.72)"}catch(e){}
-    x.drawImage(img,(W-img.width*s)/2,(H-img.height*s)/2,img.width*s,img.height*s);x.restore();
-    var mw=W,mh=img.height*(W/img.width);if(mh>H*0.56){mh=H*0.56;mw=img.width*(mh/img.height)}
-    x.drawImage(img,(W-mw)/2,H*0.07+(H*0.56-mh)/2,mw,mh);
-    var g=x.createLinearGradient(0,H*0.52,0,H);
-    g.addColorStop(0,"rgba(10,14,24,0)");g.addColorStop(0.45,"rgba(10,14,24,0.55)");g.addColorStop(1,"rgba(10,14,24,0.85)");
-    x.fillStyle=g;x.fillRect(0,0,W,H);
-    x.textAlign="center";x.fillStyle="#fff";
-    var y=H*0.705;
-    x.font="30px 'Noto Serif TC',serif";x.globalAlpha=.92;
-    y=wrapText(x,"「"+d.jp+"」",W/2,y,W*0.88,38)+20;
-    x.globalAlpha=1;x.fillStyle="#9fc0ea";x.fillRect(W/2-52,y-18,104,6);y+=26;
-    x.fillStyle="#fff";x.font="800 72px 'Noto Serif TC',serif";
-    y=wrapText(x,d.title+"！",W/2,y,W*0.88,92);
-    var tl=timeLine(d);
-    if(tl){x.font="34px 'Noto Serif TC',serif";x.fillText(tl,W/2,y+16)}
-    c.toBlob(function(b){
-      var a=document.createElement("a");a.href=URL.createObjectURL(b);
-      a.download="cover-"+d.id+"-1080x1440.png";a.click();
-      setTimeout(function(){URL.revokeObjectURL(a.href)},4000);
-      toast("封面下載好了（1080×1440）");
-    },"image/png");
-  };
-  img.onerror=function(){toast("圖片載入失敗，請用查證重寫自己換圖")};
-  img.src=d.img;
+  toast("成品封面製作中…");
+  makeCoverBlob(d).then(function(b){
+    var name=safeFilePart(d.jp||d.title,"一番賞情報")+"-封面標題版-1080x1440.png";
+    return saveFiles([{blob:b,name:name,label:"成品封面（含標題文字）"}]).then(function(out){
+      toast(out==="shared"?"存檔選單開好了，選「儲存到相簿」或「儲存到檔案」，發文直接用它":"成品封面做好了（1080×1440，含標題文字）");
+    });
+  }).catch(function(){toast("成品封面沒做成功，再試一次；還是不行告訴安")});
 }
 document.getElementById("btnAdd").addEventListener("click",function(e){openModal("addModal",e.currentTarget)});
 document.getElementById("btnRefresh").addEventListener("click",function(){if(window.__muPatrolCheck)window.__muPatrolCheck(true);});
@@ -1332,7 +1497,7 @@ try{var raw=localStorage.getItem(LS_KEY);if(raw){var parsed=JSON.parse(raw);
 }}catch(e){}
 function saveState(){try{localStorage.setItem(LS_KEY,JSON.stringify(state));return true}catch(e){return false}}
 var CORE_SKILLS=[
-["ichiban-magazine-workflow","總流程","情報誌端到端工作流：巡邏、篩選、抓圖、撰文、檢查、排程每一步閘門照順序跑。"],
+["ichiban-magazine-workflow","總流程","情報誌端到端工作流：巡邏、篩選、抓圖、撰文、檢查、排程每一步閘門照順序跑，缺一不交稿。圖影收集：主抓一源後跨官方商品頁／官方 X／官方 IG 收齊不重複圖影（網址指紋去重、同獎只留第一張、封面＋內圖≤20、官方影片另收≤6）。"],
 ["scrapling-public-patrol","巡邏找情報","逐站真的去看公開頁面、抽欄位、比對已看指紋，只拉新筆。"],
 ["x-public-intel","巡邏找情報","X 公開情報唯讀：巡邏官方公開帳號抓圖與真影片；貼 X 連結經 Worker 走 FxTwitter 公開 JSON→官方嵌入補位→逐變體真檔驗證，抓不到派安 yt-dlp 公開模式；縮圖不當封面、只讀不互動。"],
 ["ig-full-image","抓圖修圖","IG 全圖不裁切，驗寬 ≥1080，換掉 640 裁切預覽。"],
@@ -1360,12 +1525,18 @@ var OLD_SKILL_NOTES={"marketing-copywriting":"先依素材決定要寫 2、3、4
 state.skills.forEach(function(skill){var core=CORE_SKILLS.find(function(c){return c.name===skill.name});if(core&&skill.note===OLD_SKILL_NOTES[skill.name])skill.note=core.note;});
 state.dispatchDone=state.dispatchDone||{};
 state.skillUsage=state.skillUsage||{};
+if(!state.skillPackV3){var wf=state.skills.find(function(x){return x.name==="ichiban-magazine-workflow"});var wfc=CORE_SKILLS.find(function(c){return c.name==="ichiban-magazine-workflow"});
+if(wf&&wfc&&wf.note==="情報誌端到端工作流：巡邏、篩選、抓圖、撰文、檢查、排程每一步閘門照順序跑。")wf.note=wfc.note;
+state.skillPackV3=true;saveState();}
 if(!state.skillPackV2){CORE_SKILLS.forEach(function(core){if(!state.skills.some(function(x){return x.name===core.name}))state.skills.push(Object.assign({},core));});
 var xs=state.skills.find(function(x){return x.name==="x-public-intel"});var xc=CORE_SKILLS.find(function(x){return x.name==="x-public-intel"});
 if(xs&&xc&&xs.note==="各站官方 X 唯讀巡看，只讀不互動。")xs.note=xc.note;state.skillPackV2=true;saveState();}
 function recordSkillUse(names,event){names.forEach(function(n){var sk=state.skills.find(function(x){return x.name===n});if(!sk||!sk.enabled)return;
 var u=state.skillUsage[n]||{count:0,lastEvent:"",lastAt:""};u.count++;u.lastEvent=event;u.lastAt=new Date().toISOString();state.skillUsage[n]=u;});saveState();}
 state.linkFailures=state.linkFailures||[];
+if(!state.artSyncV1){["design-workflow-six","ui-impeccable-taste","ui-motion-polish","no-slop-ui","no-slop-design","hallmark-brand-pages","kami-layout","awesome-design-md"].forEach(function(n){recordSkillUse([n],"美工改善同步小房間：玻璃刊頭導覽卡、彈性按鈕、數字滾動、統一緩動");});
+recordSkillUse(["ichiban-magazine-workflow"],"圖影收集規範明示：主抓一源、跨官方來源收齊不重複圖影成一篇");
+state.artSyncV1=true;saveState();}
 
 /* ---- 資料套用本機狀態 ---- */
 state.added.forEach(function(item){
@@ -1384,6 +1555,47 @@ DATA.forEach(function(d){
   var o=state.overrides[d.id];
   if(o){for(var k in o)d[k]=o[k];}
 });
+/* 圖影收集規範（2026-12-30 同步小房間）：主抓一源後跨官方
+   來源收齊成一篇；HTML5 顯示前照網址指紋去重（同圖不同
+   尺寸參數／CDN 只留一張、同支影片只留一支），封面＋內圖
+   ≤20、官方影片 ≤6，證據照已存圖影算給穆穆看。 */
+function mediaFingerprint(url){
+  var u=String(url||"");
+  if(u.indexOf("data:")===0)return "data:"+u.length+":"+u.slice(0,64);
+  try{
+    var parsed=new URL(u,location.href);
+    ["w","h","width","height","name","format","quality","q","resize","fit","s","t","tag"].forEach(function(k){parsed.searchParams.delete(k)});
+    return parsed.origin+parsed.pathname+"?"+parsed.searchParams.toString();
+  }catch(e){return u.split("?")[0]}
+}
+function dedupeMedia(d){
+  var seen={},gal=[];
+  galleryOf(d).forEach(function(g){
+    var key=mediaFingerprint(g.orig||g.src);
+    if(seen[key])return;seen[key]=1;gal.push(g);
+  });
+  d.gallery=gal.slice(0,20);
+  var vseen={},vids=[];
+  (d.videos||[]).forEach(function(v){
+    var key=mediaFingerprint(v.src);
+    if(vseen[key])return;vseen[key]=1;vids.push(v);
+  });
+  d.videos=vids.slice(0,6);
+}
+DATA.forEach(dedupeMedia);
+function fillCollectionEvidence(){
+  var el=document.getElementById("collectionEvidence");if(!el)return;
+  var alive=DATA.filter(function(d){return !d.deleted});
+  var withMedia=alive.filter(function(d){return galleryOf(d).length>1||(d.videos&&d.videos.length)});
+  var best=withMedia.slice().sort(function(a,b){
+    return (galleryOf(b).length+(b.videos||[]).length)-(galleryOf(a).length+(a.videos||[]).length);
+  })[0];
+  var totalVideos=alive.reduce(function(n,d){return n+(d.videos||[]).length},0);
+  el.textContent="規範：主抓一個來源發現套組後，再去官方商品頁、官方 X、官方 IG 等相關官方來源收集所有不重複圖片影片成同一篇（封面＋內圖 ≤20 張、官方影片 ≤6 支、網址指紋去重）。"
+    +(best?"最近收集最多的一篇「"+best.title+"」：圖片 "+galleryOf(best).length+" 張、真影片 "+(best.videos||[]).length+" 支，來源 "+(best.srcName||best.brand||"官方來源")+"。"
+      :"目前還沒有多圖篇。")
+    +"全誌 "+alive.length+" 篇共真影片 "+totalVideos+" 支；抓不到的來源標交辦安／待補，不假裝收齊。";
+}
 function persistItem(d){
   state.overrides[d.id]={status:d.status,title:d.title,hook:d.hook,body:d.body,
     topic:d.topic,hashtags:d.hashtags,type:d.type,jp:d.jp,scheduleAt:d.scheduleAt,
@@ -1404,14 +1616,24 @@ function counts(){
   DATA.forEach(function(d){if(!d.deleted&&c[d.status]!==undefined)c[d.status]++});
   return c;
 }
+var prevCounts=null;
+function rollingNumber(n,animate){
+  var text=String(n);
+  if(!animate)return esc(text);
+  return '<span class="mag-number" role="img" aria-label="'+text+'">'+text.split("").map(function(ch,i){
+    return '<span class="mag-number-digit" style="animation-delay:'+(i*40)+'ms">'+esc(ch)+'</span>';
+  }).join("")+'</span>';
+}
 function renderStatus(){
   var c=counts(),el=document.getElementById("statusRow");
   if(!el)return;
   el.querySelectorAll("[data-status]").forEach(function(b){
     var s=b.dataset.status;
     b.setAttribute("aria-pressed",String(s===curStatus));
-    b.textContent=(s==="pending"?"● ":s==="ready"?"▦ ":"✓ ")+STATUS_LABEL[s]+" "+c[s];
+    var animate=prevCounts!==null&&prevCounts[s]!==c[s];
+    b.innerHTML=(s==="pending"?"● ":s==="ready"?"▦ ":"✓ ")+STATUS_LABEL[s]+" "+rollingNumber(c[s],animate);
   });
+  prevCounts=c;
 }
 document.getElementById("statusRow").addEventListener("click",function(e){
   var b=e.target.closest("[data-status]");if(!b)return;
@@ -1425,7 +1647,7 @@ cardHTML=function(d){
   return '<article class="card" data-id="'+d.id+'">'
   +'<div class="cover"><img class="blur" src="'+esc(d.img)+'" alt=""><img class="main" src="'+esc(d.img)+'" alt="'+esc(d.title)+' 官方宣傳圖">'
   +'<div class="shade"></div><span class="badge">'+esc(d.type||d.brand)+'</span>'
-  +'<button class="dl" type="button" data-act="download">下載封面</button>'
+  +'<button class="dl" type="button" data-act="download">下載成品封面（含標題文字）</button>'
   +'<div class="titlegroup"><div class="jp">「'+esc(d.jp)+'」</div><div class="rule"></div>'
   +'<div class="big">'+esc(d.title)+'</div>'
   +(tl?'<div class="times">'+esc(tl)+'</div>':"")
@@ -1496,7 +1718,7 @@ function detailHTML(d){
       +'</span></figcaption></figure>'}).join("")+'</div></div>';
   return '<div class="actions"><span class="tag '+(d.status==="done"?"ok":d.status==="ready"?"mid":"warn")+'">'+STATUS_LABEL[d.status]+'</span>'
   +'<span class="preview-note">'+esc(d.jp||"")+'</span></div>'
-  +'<div class="actions"><button class="btn small" type="button" data-dact="download">下載封面</button>'
+  +'<div class="actions"><button class="btn small" type="button" data-dact="download">下載成品封面（含標題文字）</button>'
   +'<button class="chipbtn" type="button" data-dact="share">分享文案</button></div>'
   +'<p class="kicker ig">IG 標題</p><div class="igtitle">'+esc(d.title)+'</div>'
   +'<p class="kicker th">脆主題（IP 名稱標記）</p><p class="hook">'+esc(d.topic||"（未定，排程時填）")+'</p>'
@@ -1504,7 +1726,7 @@ function detailHTML(d){
   +(tl?'<p class="metalike">'+esc(tl)+(d.price?" · "+esc(d.price):"")+'</p>':"")
   +'<div class="actions"><button class="chipbtn" type="button" data-dact="toggle">'+(detailOpen?"收起":"展開閱讀")+'</button>'
   +'<button class="chipbtn" type="button" data-dact="copy">複製 IG</button></div>'
-  +'<div class="actions"><button class="btn small" type="button" data-dact="dlAll">一鍵下載全部圖片（共 '+gal.length+' 張，一張一張下）</button>'
+  +'<div class="actions"><button class="btn small" type="button" data-dact="dlAll">一鍵下載全部（成品封面＋共 '+gal.length+' 張圖）</button>'
   +'<button class="chipbtn" type="button" data-dact="repair">修復圖片</button></div>'
   +'<p class="status" id="detailStatus" role="status"></p>'
   +'<div class="actions"><button class="chipbtn" type="button" data-dact="edit">✏️ 編輯標題與內文</button>'
@@ -1512,7 +1734,7 @@ function detailHTML(d){
   +'<div class="actions"><button class="btn" type="button" data-dact="schedule" style="flex:1">'
   +(d.status==="ready"?"改 IG 排程時間":d.status==="done"?"回到待審，修正後重發":"排程 IG 發文")+'</button></div>'
   +(d.status==="pending"?'<div class="actions" style="justify-content:flex-end"><button class="chipbtn danger" type="button" data-dact="delete">🗑 刪除這篇</button></div>':"")
-  +(detailOpen?'<div class="detail"><p>'+esc(d.body)+'</p><table class="info">'+info+'</table>'+src+galHTML+'</div>':"");
+  +(detailOpen?'<div class="detail"><p>'+esc(d.body)+'</p><table class="info">'+info+'</table>'+src+videoHTML(d)+galHTML+'</div>':"");
 }
 function openDetail(d,opener){
   detailId=d.id;detailOpen=false;
@@ -1778,6 +2000,7 @@ document.getElementById("scMarkDone").addEventListener("click",function(){
 
 /* ---- 設定控制中心 ---- */
 function renderSettings(){
+  fillCollectionEvidence();
   var c=counts();
   var active=(typeof SOURCES!=="undefined"?SOURCES:[]).filter(function(s){return s.tier!=="candidate"});
   var cand=(typeof SOURCES!=="undefined"?SOURCES:[]).filter(function(s){return s.tier==="candidate"});
