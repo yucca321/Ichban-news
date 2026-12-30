@@ -384,6 +384,7 @@ button:active{transform:scale(.97)}
       <li>文案先決定要寫 2、3、4 句，每句都要完整；換行只放在完整句之間或語意轉折，不把一句話硬拆成三四段。封面標題可分行，但合起來要是一個完整意思。</li>
 <li>每篇進排程前強制 humanizer-zh-tw 檢查，含句子完整性；未過不進排程，每次登記台帳。手改欄位只給建議、不擅改。</li>
 <li>引流去模板化：每篇輪換提問、場景、IP 梗、揪團、收藏痛點、回憶、預測、站隊、實用交換、私心表態等不同手法；重複引流句、同骨架超標會被 humanizer 擋下重寫。</li>
+<li>脆連結點擊原則（寫手撰文遵循，2026-12-31）：Threads 12/18 宣布「會不會點連結」提前算進推薦排序，有連結的文更容易被推，Insights 看得到連結點擊數——看點擊不只看瀏覽，瀏覽漂亮沒人點只是好看、沒讓人想行動。寫手下筆前先定點擊理由（點進去看全獎項／細節／時間），文案引人點連結行動、不騙點擊；每篇脆串文自動附真的可點的查證來源連結，首頁連結進群引流不能取代它，發完看 Insights 連結點擊逐期修正。</li>
       <li>派工去重：同來源、同交代、同排程只留最新一張；已排程同時間重按不重複排、不重複發。</li>
 <li>沒主圖不進待審：貼連結抓不到可用主圖、只有佔位圖／logo／IG 裁切預覽就擋下；自己新增也要上傳封面。</li>
 <li>合作夥伴可用貼連結新增與來源管理；公開頁不放私人交代、派工憑證、帳本、訂單或金鑰。</li>
@@ -422,7 +423,7 @@ button:active{transform:scale(.97)}
       <li>自動抓取每 1 小時一次（本頁開啟時每小時檢查；Cloudflare 鬧鐘 mu-cron-alarm 每小時 17 分叫 GitHub 巡邏，workflow 與 token 已完成）；手動按「更新情報」馬上抓小房間同步情報＋官方站即時新套組，沒有主圖的不收。</li>
       <li>新增情報可貼官方連結自動抓標題、主圖、日期與價格進待審；沒主圖會擋下，抓不到會老實說原因。</li>
 <li>底部可切情報誌、發文排程、交代安、派工分流；同來源、同交代、同排程自動去重。</li>
-<li>文案先定句數、每句完整，不把一句話硬拆成三四段；引流每篇換不同手法，重複句會被擋下。設定裡管理協作 skill、來源、串接工具與紀錄，Gemini key 只存這台瀏覽器。</li>
+<li>文案先定句數、每句完整，不把一句話硬拆成三四段；引流每篇換不同手法，重複句會被擋下。脆有連結更易推、看點擊不只瀏覽：每篇脆串文自動附可點的查證來源連結，文案要給點擊理由引人點連結。設定裡管理協作 skill、來源、串接工具與紀錄，Gemini key 只存這台瀏覽器。</li>
     </ul>
   </div></div></div>
 
@@ -1537,9 +1538,9 @@ var CORE_SKILLS=[
 ["ichiban_kuji_online_queue","巡邏找情報","ONLINE 開抽時間換台北時間、排隊與配率規則。"],
 ["keenable-search","篩選熱度","台灣熱度公開查詢，證據附資訊欄。"],
 ["last30days-trend-patrol","篩選熱度","近 30 天熱度評分，先讀高流量原文學節奏。"],
-["marketing-copywriting","撰文","先依素材決定要寫 2、3、4 句、每句任務與本篇引流手法；每句完整，引流不套千篇一律模板。"],
+["marketing-copywriting","撰文","先依素材決定要寫 2、3、4 句、每句任務與本篇引流手法；每句完整，引流不套千篇一律模板。脆連結點擊原則（2026-12-31）：有連結更易推、看點擊不只瀏覽，下筆前先定點擊理由，文案引人點連結行動。"],
 ["marketing-ad-creative","撰文","每篇輪換提問、場景、IP 梗、揪團、收藏痛點等引流手法，依角色／獎品／日期寫專屬一句；不硬銷、不切碎。"],
-["marketing-social","撰文","決定 IG／脆分段與引流位置；換行只放在完整句之間或語意轉折，不每篇同收尾。"],
+["marketing-social","撰文","決定 IG／脆分段與引流位置；換行只放在完整句之間或語意轉折，不每篇同收尾。脆串文附真的可點的查證來源連結（系統自動附），鉤子／內文末給專屬點擊理由；IG 提個人檔案連結一句。"],
 ["hala-customer-chat","撰文","把引流句接成真的邀請或提問，像收藏者本人碎念聊天，不用固定口號。"],
 ["marketing-copy-editing","校對檢查","逐句檢查主詞、動作、收尾與分段，也查引流是否專屬這套、是否只換 IP 名。"],
 ["humanizer-zh-tw","校對檢查","去 AI 味＋句子完整性＋引流去模板化閘門，重複引流擋下重寫；未過不進排程，每次檢查登記台帳。"],
@@ -1564,6 +1565,9 @@ state.skillPackV3=true;saveState();}
 if(!state.skillPackV2){CORE_SKILLS.forEach(function(core){if(!state.skills.some(function(x){return x.name===core.name}))state.skills.push(Object.assign({},core));});
 var xs=state.skills.find(function(x){return x.name==="x-public-intel"});var xc=CORE_SKILLS.find(function(x){return x.name==="x-public-intel"});
 if(xs&&xc&&xs.note==="各站官方 X 唯讀巡看，只讀不互動。")xs.note=xc.note;state.skillPackV2=true;saveState();}
+if(!state.skillPackV4){var oldNotesV4={"marketing-copywriting":"先依素材決定要寫 2、3、4 句、每句任務與本篇引流手法；每句完整，引流不套千篇一律模板。","marketing-social":"決定 IG／脆分段與引流位置；換行只放在完整句之間或語意轉折，不每篇同收尾。"};
+Object.keys(oldNotesV4).forEach(function(n){var sk=state.skills.find(function(x){return x.name===n});var core=CORE_SKILLS.find(function(c){return c.name===n});if(sk&&core&&sk.note===oldNotesV4[n])sk.note=core.note;});
+state.skillPackV4=true;saveState();}
 function recordSkillUse(names,event){names.forEach(function(n){var sk=state.skills.find(function(x){return x.name===n});if(!sk||!sk.enabled)return;
 var u=state.skillUsage[n]||{count:0,lastEvent:"",lastAt:""};u.count++;u.lastEvent=event;u.lastAt=new Date().toISOString();state.skillUsage[n]=u;});saveState();}
 state.linkFailures=state.linkFailures||[];
@@ -1742,7 +1746,12 @@ function igText(d){
 }
 function threadsText(d){
   var hook=String(d.hook||"").replace(new RegExp("#?"+(d.topic||"").replace(/[.*+?^${}()|[\]\\]/g,"\\$&"),"g"),"").trim();
-  return hook+"\n\n"+d.body;
+  var text=hook+"\n\n"+d.body;
+  /* 脆連結點擊原則（2026-12-31）：有連結更易推、看點擊不只瀏覽，
+     串文自動附真的可點的查證來源連結＋一句點擊理由，已帶同一條不重複。 */
+  var src=String(d.srcUrl||"").trim();
+  if(/^https?:\/\//i.test(src)&&text.indexOf(src)<0)text+="\n\n全獎項跟細節我放這裡，想看的點進去：\n"+src;
+  return text;
 }
 function copyForAnThreads(d){
   return ["安，穆穆在情報誌排好這篇，請照時間發脆：",
@@ -1750,7 +1759,7 @@ function copyForAnThreads(d){
     "脆主題（只填主題欄，內文不重複）："+(d.topic||"未填"),
     "預定時間："+(d.scheduleAt?fmtLocal(d.scheduleAt)+"（台北時間）":"請等穆穆通知"),
     "","脆主串：",threadsText(d),
-    "","規則：公開文案不寫抽獎、不寫單抽價；發完把連結給穆穆，他會回情報誌標記已發。"].join("\n");
+    "","規則：公開文案不寫抽獎、不寫單抽價；串文最後的查證來源連結照貼不要刪（有連結更易推、看點擊不只瀏覽）；發完把連結與 Insights 連結點擊數給穆穆，他會回情報誌標記已發。"].join("\n");
 }
 
 /* ---- 明細彈窗 ---- */
@@ -2235,7 +2244,7 @@ function geminiRewrite(prompt){
   var skills=state.skills.filter(function(s){return s.enabled}).map(function(s){return s.name}).join("、");
   return fetch("https://generativelanguage.googleapis.com/v1beta/models/"+encodeURIComponent(model)+":generateContent?key="+encodeURIComponent(key),{
     method:"POST",headers:{"Content-Type":"application/json"},
-    body:JSON.stringify({contents:[{parts:[{text:"你是一番賞情報誌寫手。啟用中的協作 skill："+skills+"。寫作協作順序：marketing-copywriting 先決定要寫 2、3、4 句並替每句定任務；marketing-ad-creative 只給角度；marketing-social 決定分段；hala-customer-chat 接口氣；marketing-copy-editing 逐句檢查；humanizer-zh-tw 最後擋硬拆段落與重複引流。引流每篇先選不同手法（提問選擇／收藏場景／IP 梗／揪團等待／收藏痛點／回憶共鳴／預測押注／角色站隊／實用交換／私心表態），依角色、獎品、日期寫專屬一句，不可千篇一律或只換 IP 名。想要三句就寫三個完整句，兩句、四句也一樣，不把一句話切割成三四截；換行只放在完整句之間或語意轉折，內文通常 1–2 段。公開文案不寫抽獎、不寫單抽價，價格只放資訊欄；繁體中文、像收藏者本人碎念，不要 AI 感。\n"+prompt}]}]})
+    body:JSON.stringify({contents:[{parts:[{text:"你是一番賞情報誌寫手。啟用中的協作 skill："+skills+"。寫作協作順序：marketing-copywriting 先決定要寫 2、3、4 句並替每句定任務；marketing-ad-creative 只給角度；marketing-social 決定分段；hala-customer-chat 接口氣；marketing-copy-editing 逐句檢查；humanizer-zh-tw 最後擋硬拆段落與重複引流。引流每篇先選不同手法（提問選擇／收藏場景／IP 梗／揪團等待／收藏痛點／回憶共鳴／預測押注／角色站隊／實用交換／私心表態），依角色、獎品、日期寫專屬一句，不可千篇一律或只換 IP 名。想要三句就寫三個完整句，兩句、四句也一樣，不把一句話切割成三四截；換行只放在完整句之間或語意轉折，內文通常 1–2 段。脆連結點擊原則（2026-12-31）：Threads 有連結更易推、看點擊不只瀏覽，下筆前先定點擊理由（點進去看全獎項／細節／時間，連結那頭真的有的），鉤子或內文末用一句專屬引流句引人點連結行動、不騙點擊；串文會自動附查證來源連結，首頁連結進群引流不能取代它。公開文案不寫抽獎、不寫單抽價，價格只放資訊欄；繁體中文、像收藏者本人碎念，不要 AI 感。\n"+prompt}]}]})
   }).then(function(r){if(!r.ok)throw new Error("Gemini "+r.status);return r.json()})
   .then(function(j){
     var parts=j&&j.candidates&&j.candidates[0]&&j.candidates[0].content&&j.candidates[0].content.parts;
