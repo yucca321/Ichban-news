@@ -645,6 +645,16 @@ function sharedCopy(d){
   if(d.price)lines.push("價格："+d.price);
   return lines.join("\n");
 }
+function videoHTML(d){
+  if(!d.videos||!d.videos.length)return "";
+  return '<div class="gallery"><div class="gallery-head"><h4>真影片檔（'+d.videos.length+' 支）</h4></div>'
+  +d.videos.map(function(v){return '<figure class="gitem"><video controls playsinline preload="metadata" style="width:100%;max-height:520px;background:#000;border-radius:12px" src="'+esc(v.src)+'"'+(v.thumb?' poster="'+esc(v.thumb)+'"':"")+'></video>'
+  +'<figcaption><span class="cap">'+esc((v.width?v.width+"×"+v.height+"・":"")+(v.durationSec?v.durationSec+" 秒・":"")+v.resolver+(v.official?"・官方認證":""))+'</span><span class="gacts">'
+  +'<a class="chipbtn" href="'+esc(v.src)+'" target="_blank" rel="noopener">開影片檔</a>'
+  +(d.srcUrl?'<a class="chipbtn" href="'+esc(d.srcUrl)+'" target="_blank" rel="noopener">原貼文</a>':"")
+  +'</span></figcaption></figure>'}).join("")
+  +'<p class="source-meta">影片縮圖不是影片檔、不當封面；發文預設附原連結來源，轉載前確認官方宣傳素材授權。</p></div>';
+}
 function cardHTML(d){
   var tl=timeLine(d),info="";
   if(d.type)info+="<tr><th>類型</th><td>"+esc(d.type)+"</td></tr>";
@@ -664,6 +674,7 @@ function cardHTML(d){
   return '<article class="card" data-id="'+d.id+'">'
   +'<div class="cover"><img class="blur" src="'+esc(d.img)+'" alt=""><img class="main" src="'+esc(d.img)+'" alt="'+esc(d.title)+' 官方宣傳圖">'
   +'<div class="shade"></div><span class="badge">'+esc(d.type||d.brand)+'</span>'
+  +(d.videos&&d.videos.length?'<span class="badge" style="left:auto;right:12px">▶ 真影片 '+d.videos.length+' 支</span>':"")
   +'<button class="dl" type="button" data-act="download">下載封面</button>'
   +'<div class="titlegroup"><div class="jp">「'+esc(d.jp)+'」</div><div class="rule"></div>'
   +'<div class="big">'+esc(d.title)+"！</div>"
@@ -676,7 +687,7 @@ function cardHTML(d){
   +'<button class="chipbtn" type="button" data-act="copy">複製 IG／脆共用文案</button>'
   +'<button class="chipbtn" type="button" data-act="copyHook">複製脆鉤子</button>'
   +'<button class="chipbtn" type="button" data-act="rewrite">查證重寫</button></div>'
-  +'<div class="detail hidden"><p>'+esc(d.body)+'</p><table class="info">'+info+"</table>"+src+galHTML+"</div>"
+  +'<div class="detail hidden"><p>'+esc(d.body)+'</p><table class="info">'+info+"</table>"+src+videoHTML(d)+galHTML+"</div>"
   +"</div></article>";
 }
 function render(){
@@ -1323,7 +1334,7 @@ function saveState(){try{localStorage.setItem(LS_KEY,JSON.stringify(state));retu
 var CORE_SKILLS=[
 ["ichiban-magazine-workflow","總流程","情報誌端到端工作流：巡邏、篩選、抓圖、撰文、檢查、排程每一步閘門照順序跑。"],
 ["scrapling-public-patrol","巡邏找情報","逐站真的去看公開頁面、抽欄位、比對已看指紋，只拉新筆。"],
-["x-public-intel","巡邏找情報","各站官方 X 唯讀巡看，只讀不互動。"],
+["x-public-intel","巡邏找情報","X 公開情報唯讀：巡邏官方公開帳號抓圖與真影片；貼 X 連結經 Worker 走 FxTwitter 公開 JSON→官方嵌入補位→逐變體真檔驗證，抓不到派安 yt-dlp 公開模式；縮圖不當封面、只讀不互動。"],
 ["ig-full-image","抓圖修圖","IG 全圖不裁切，驗寬 ≥1080，換掉 640 裁切預覽。"],
 ["ichiban_kuji_online_queue","巡邏找情報","ONLINE 開抽時間換台北時間、排隊與配率規則。"],
 ["keenable-search","篩選熱度","台灣熱度公開查詢，證據附資訊欄。"],
@@ -1335,12 +1346,25 @@ var CORE_SKILLS=[
 ["marketing-copy-editing","校對檢查","逐句檢查主詞、動作、收尾與分段，也查引流是否專屬這套、是否只換 IP 名。"],
 ["humanizer-zh-tw","校對檢查","去 AI 味＋句子完整性＋引流去模板化閘門，重複引流擋下重寫；未過不進排程，每次檢查登記台帳。"],
 ["awesome-gpt-image-2","封面美工","封面氛圍參考，不生成假獎品圖，封面一律官方真圖。"],
-["ui-motion-polish","封面美工","卡片與彈窗動效檢查，操作不跳頁。"]
+["ui-motion-polish","封面美工","卡片與彈窗動效檢查，操作不跳頁。"],
+["design-workflow-six","字體編排","Taste 排版：字級階梯、行高、間距與標題層級照設計系統，不亂縮字。"],
+["kami-layout","字體編排","版面骨架與留白節奏，手機一屏先看到重點。"],
+["awesome-design-md","字體編排","DESIGN.md 設計 tokens 對照，改版照 tokens 走不換語意。"],
+["ui-impeccable-taste","封面美工","介面品味檢查：對齊、對比、觸控目標與吃字防護。"],
+["no-slop-design","封面美工","去模板感：不套千篇一律卡片與廉價漸層。"],
+["no-slop-ui","封面美工","UI 細節去 slop：徽章、按鈕、空狀態都 intentional。"],
+["hallmark-brand-pages","封面美工","品牌頁版式參考，刊頭與封面識別一致。"]
 ].map(function(r,i){return{id:"core-"+i,name:r[0],stage:r[1],note:r[2],enabled:true,core:true}});
 if(!state.skills)state.skills=CORE_SKILLS.slice();
 var OLD_SKILL_NOTES={"marketing-copywriting":"先依素材決定要寫 2、3、4 句，並替每一句定任務；想要三句就寫三個完整句，不把一句話切割。","marketing-ad-creative":"只給角度與鉤子變體，幽默帶梗不硬銷，不把完整句切碎。","marketing-social":"決定 IG／脆分段；換行只放在完整句之間或語意轉折。","hala-customer-chat":"把連接詞與口氣接順，像收藏者本人碎念聊天。","marketing-copy-editing":"逐句檢查主詞、動作、收尾與分段；清楚、像真人、具體事實、AI 感掃除。","humanizer-zh-tw":"去 AI 味＋句子完整性閘門，擋硬拆段落；未過不進排程，每次檢查登記台帳。","marketing-copywriting":"初稿、標題與鉤子。","marketing-ad-creative":"引流角度與鉤子變體，幽默帶梗不硬銷。","marketing-social":"IG／脆分版寫法與社群節奏。","hala-customer-chat":"同好口吻，像收藏者本人碎念聊天。","marketing-copy-editing":"交稿前七遍校對：清楚、像真人、具體事實、AI 感掃除。","humanizer-zh-tw":"去 AI 味閘門，未過不進排程，每次檢查登記台帳。"};
 state.skills.forEach(function(skill){var core=CORE_SKILLS.find(function(c){return c.name===skill.name});if(core&&skill.note===OLD_SKILL_NOTES[skill.name])skill.note=core.note;});
 state.dispatchDone=state.dispatchDone||{};
+state.skillUsage=state.skillUsage||{};
+if(!state.skillPackV2){CORE_SKILLS.forEach(function(core){if(!state.skills.some(function(x){return x.name===core.name}))state.skills.push(Object.assign({},core));});
+var xs=state.skills.find(function(x){return x.name==="x-public-intel"});var xc=CORE_SKILLS.find(function(x){return x.name==="x-public-intel"});
+if(xs&&xc&&xs.note==="各站官方 X 唯讀巡看，只讀不互動。")xs.note=xc.note;state.skillPackV2=true;saveState();}
+function recordSkillUse(names,event){names.forEach(function(n){var sk=state.skills.find(function(x){return x.name===n});if(!sk||!sk.enabled)return;
+var u=state.skillUsage[n]||{count:0,lastEvent:"",lastAt:""};u.count++;u.lastEvent=event;u.lastAt=new Date().toISOString();state.skillUsage[n]=u;});saveState();}
 state.linkFailures=state.linkFailures||[];
 
 /* ---- 資料套用本機狀態 ---- */
@@ -1766,7 +1790,7 @@ function renderSettings(){
   document.getElementById("skillList").innerHTML=state.skills.map(function(s,i){
     return '<div class="source-item'+(s.enabled?"":" off")+'"><div class="source-head"><strong>'+esc(s.name)+'</strong>'
     +'<span class="tag mid">'+esc(s.stage)+'</span><span class="tag '+(s.enabled?"ok":"warn")+'">'+(s.enabled?"啟用中":"停用")+'</span></div>'
-    +'<p class="source-meta">'+esc(s.note)+'</p><div class="actions">'
+    +'<p class="source-meta">'+esc(s.note)+'</p><p class="source-meta">使用證據：'+(function(){var u=(state.skillUsage||{})[s.name];var extra=s.name==="humanizer-zh-tw"?"（含台帳 "+state.ledger.length+" 筆）":"";return u&&u.count?("已使用 "+u.count+" 次"+extra+"・最近："+esc(u.lastEvent)):"還沒被流程用到"+extra;})()+'</p><div class="actions">'
     +'<button class="chipbtn" type="button" data-skill-act="toggle" data-idx="'+i+'">'+(s.enabled?"停用":"啟用")+'</button>'
     +'<button class="chipbtn" type="button" data-skill-act="edit" data-idx="'+i+'">編輯</button>'
     +'<button class="chipbtn" type="button" data-skill-act="delete" data-idx="'+i+'">刪除</button></div></div>';
@@ -2107,7 +2131,9 @@ return [main].concat(tail.length?[tail.join("")]:[]).concat(other.length?[other.
 function canonicalItemUrl(raw){
 try{
 var u=new URL(String(raw||""));
-["utm_source","utm_medium","utm_campaign","utm_term","utm_content","fbclid","gclid","igshid","share"].forEach(function(k){u.searchParams.delete(k)});
+["utm_source","utm_medium","utm_campaign","utm_term","utm_content","fbclid","gclid","igshid","share","s","t","ref","ref_src","R5","wN"].forEach(function(k){u.searchParams.delete(k)});
+var xm=u.pathname.match(/^\/(?:i\/status|([^/]+)\/status)\/(\d{5,})/);
+if(/(^|\.)(x\.com|twitter\.com)$/i.test(u.hostname)&&xm)return "https://x.com/"+(xm[1]||"i").toLowerCase()+"/status/"+xm[2];
 u.hash="";u.hostname=u.hostname.toLowerCase();
 return (u.origin+u.pathname.replace(/\/$/,"")+(u.search||"")).toLowerCase();
 }catch(e){return String(raw||"").trim().toLowerCase().replace(/\/$/,"");}
@@ -2238,7 +2264,7 @@ fetch(MU_WORKER+"/ichiban-link",{method:"POST",headers:{"Content-Type":"applicat
 .then(function(r){return r.json().then(function(data){return{status:r.status,data:data}}).catch(function(){return{status:r.status,data:{ok:false,message:"抓取服務回應看不懂，沒有寫入待審。"}}});})
 .then(function(result){
 var data=result.data||{};
-if(!data.ok||!data.image){
+if(!data.ok||(!data.image&&!(data.videos&&data.videos.length))){
 var msg=data.message||"這條連結抓不到可用主圖，照沒主圖閘門擋下、沒有寫入待審。";
 status.textContent=msg;rememberLinkFailure(url,msg);renderDispatchView();updateBottomNav();return;
 }
@@ -2256,14 +2282,18 @@ var item={id:"mine-link-"+Date.now(),brand:data.brand||"我的新增",type:data.
 img:data.image,title:title,hook:normalizeFragmentedHook(hook),body:normalizeFragmentedBody(bodyParts.join("")),
 store:data.store||"",online:data.online||"",price:data.price||"",srcName:data.sourceName||"官方連結",
 srcUrl:data.canonicalUrl||data.sourceUrl||url,gallery:(data.gallery&&data.gallery.length?data.gallery:[{src:data.image,cap:"官方主圖",orig:data.image}]),
+videos:data.videos||[],imageIsVideoThumb:!!data.imageIsVideoThumb,
 status:"pending",topic:"",hashtags:"#一番賞 #動漫情報",scheduleAt:"",threadsStatus:"pending",threadsUrl:"",
-infoLines:[{label:"官方連結",value:data.canonicalUrl||url},{label:"抓取時間",value:fmtLocal(data.fetchedAt||new Date().toISOString())}]};
+infoLines:[{label:"官方連結",value:data.canonicalUrl||url},{label:"抓取時間",value:fmtLocal(data.fetchedAt||new Date().toISOString())}]
+.concat((data.videos||[]).map(function(v){return{label:"真影片檔",value:(v.width?v.width+"×"+v.height+"・":"")+(v.durationSec?v.durationSec+" 秒・":"")+v.resolver+"・"+v.note+(v.official?"・官方認證":"")};}))
+.concat(data.imageIsVideoThumb?[{label:"封面",value:"純影片篇：卡片預覽是影片縮圖（不是影片檔），正式封面待代表幀或手動選圖"}]:[])};
 DATA.unshift(item);
 if(window.__muPersistAdded)window.__muPersistAdded();
 persistItem(item);clearLinkFailure(url);
 document.getElementById("linkPreviewImg").src=data.image;
 document.getElementById("linkPreviewTitle").textContent=title;
-document.getElementById("linkPreviewMeta").textContent=[dateText,data.price,data.sourceName].filter(Boolean).join("・")+"\n已寫入待審，請再核對標題、日期與圖片後排程。";
+document.getElementById("linkPreviewMeta").textContent=[dateText,data.price,data.sourceName,(data.videos&&data.videos.length?"真影片檔 "+data.videos.length+" 支":"")].filter(Boolean).join("・")+"\n已寫入待審，請再核對標題、日期、圖片與影片後排程。";
+recordSkillUse(/x\.com|twitter\.com/i.test(url)?["x-public-intel","ichiban-magazine-workflow","marketing-copywriting","marketing-social","marketing-copy-editing"]:["ichiban-magazine-workflow","marketing-copywriting","marketing-social","marketing-copy-editing"],"貼連結抓取寫入待審："+title);
 document.getElementById("linkPreview").classList.add("show");
 status.textContent=data.message||"官方連結抓好了，已寫入待審。";
 curStatus="pending";switchView("magazine");render();renderDispatchView();updateBottomNav();
