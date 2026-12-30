@@ -2,11 +2,16 @@
 
 一番賞排程發文部門的 HTML5 版，跟主房間同一套設計與功能：待審／進入排程／已發文分類、點標題看明細、新增情報、編輯標題與內文（草稿自動保留）、排程 IG 發文預覽＋humanizer 檢查、複製 IG／複製給安發脆、一鍵下載全部圖片、每一篇修復圖片、設定控制中心（協作 skill 可自行增加、來源管理、串接工具、紀錄）。
 
-## 自動抓取（每 1 小時）
+## 來源與情報同步（2026-12-30）
 
-- 鬧鐘已改用 Cloudflare Workers Cron（worker `mu-cron-alarm`，每小時 17 分準時用 workflow_dispatch 叫 GitHub 的 `hourly-patrol.yml`；GitHub 自己的 schedule 會延遲甚至被丟掉，不再當鬧鐘）。還差穆穆親手兩步才會真的自動跑：①在 repo 按 Add file → Create new file，檔名 `.github/workflows/hourly-patrol.yml`，貼上安給的內容 Commit（Muse 的 GitHub App 沒有 workflows 寫入權限、推送回 403 `Resource not accessible by integration`，這步安代不了）；②在 Cloudflare 的 `mu-cron-alarm` → Settings → Variables and Secrets 新增 secret `GITHUB_TOKEN`，值用 GitHub fine-grained token（只勾 Ichban-news 與 Marian-stock-gardon、Actions 讀寫權限），token 不要貼在聊天裡。兩步做完到 Actions 分頁 Run workflow 跑第一次，之後每小時 17 分巡 `sources.json` 公開來源，變動才更新 `patrol-status.json`。
-- 本頁開啟時每小時讀取巡邏紀錄顯示；手動按「更新情報」馬上檢查。
-- 需登入或地區封鎖的來源不硬抓，交辦安人工巡邏；新套組由安巡邏寫入或按「＋ 新增情報」加入，不假裝靜態頁抓得到。
+- 來源清單與小房間同步：`sources.json` 含全部 39 個來源（追蹤中 38＋候補 1），頁面開啟與按更新時自動合併進本機清單，穆穆自己新增／改過的不會被刪。分享型連結（IG/Threads share）公開版已正規化，不帶個人參數。
+- `items.json` 是小房間情報的公開同步版（待審／進入排程／已發文，只放有公開官方主圖的篇；18禁遮擋版原圖與無主圖篇不公開）。
+
+## 更新情報（真的抓）
+
+- 按「更新情報」會真的抓三路：①`items.json` 小房間同步情報；②Cloudflare worker `mu-cron-alarm` 的 `/ichiban-items` 即時掃 1kuji 官方未發售清單（當月＋未來 3 個月＋發售日未定），逐套抓官方主圖（top_banner）與價格；③`sources.json` 來源合併。沒有主圖、只有「企画進行中」佔位圖的套組照穆穆定案擋下不收，回報擋下幾套。抓到的情報存瀏覽器本機，重新整理還在；本機刪掉的篇不會被更新復活。
+- 每小時巡邏：Cloudflare Workers Cron（`mu-cron-alarm`，每小時 17 分）用 workflow_dispatch 叫 GitHub 的 `hourly-patrol.yml` 巡 `sources.json` 公開來源，變動才更新 `patrol-status.json`。workflow 檔與 Cloudflare 的 `GITHUB_TOKEN` secret 已由穆穆親手完成（2026-12-30），token 不進 repo、不貼聊天。
+- 靜態頁限制（誠實說明）：需登入或地區封鎖的來源（DMM、IG、X、animate 等）靜態頁與 worker 都抓不到，由小房間巡邏補齊後同步進 `items.json`；worker 即時抓只涵蓋公開官方頁，不假裝全來源都抓得到。
 
 ## 串接工具
 

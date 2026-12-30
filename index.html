@@ -253,7 +253,7 @@ body{font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,san
     <div class="actions"><button class="btn small" id="geminiSave" type="button">儲存串接設定</button>
     <button class="chipbtn" id="pwaInstall" type="button">安裝到主畫面</button>
     <button class="chipbtn" id="shareTest" type="button">系統分享</button></div>
-    <p class="status" id="toolStatus" role="status">本頁開啟時每小時檢查全部追蹤來源；每小時巡邏的鬧鐘已改用 Cloudflare Workers Cron（mu-cron-alarm，每小時 17 分準時叫 GitHub 的 hourly-patrol.yml 巡來源，比 GitHub 自己的排程穩）。還差穆穆親手兩步才會真的自動跑：①在 Ichban-news repo 按 Add file → Create new file，檔名填 .github/workflows/hourly-patrol.yml，貼上安給的內容後 Commit（Muse 的 GitHub App 沒有 workflows 寫入權限、推送回 403，這步安代不了）；②在 Cloudflare 的 mu-cron-alarm → Settings → Variables and Secrets 新增 secret GITHUB_TOKEN，值用 GitHub fine-grained token（只勾 Ichban-news 與 Marian-stock-gardon 兩個 repo、Actions 讀寫權限），token 不要貼在聊天裡。兩步做完後到 Actions 分頁按 Run workflow 跑第一次，之後每小時 17 分 Cloudflare 自動叫巡邏。在此之前頁面關閉時還不會自動巡，主房間每小時自動抓取照常。Gemini 有填 key 才真的呼叫，沒填不假裝 AI 寫過。</p>
+    <p class="status" id="toolStatus" role="status">來源已與小房間同步（追蹤中 38＋候補 1，開啟自動合併、穆穆新增的不會被刪）。按「更新情報」會真的抓：小房間同步的 items.json＋Cloudflare 鬧鐘（mu-cron-alarm）即時掃 1kuji 官方未發售清單，沒有主圖的套組照定案擋下不收；同時叫 GitHub hourly-patrol 巡來源寫紀錄（workflow 檔與 GITHUB_TOKEN 穆穆已親手完成，每小時 17 分自動巡）。需登入/地區封鎖的來源（DMM、IG、X 等）靜態頁抓不到，由小房間巡邏補齊，不假裝抓得到。Gemini 有填 key 才真的呼叫，沒填不假裝 AI 寫過。</p>
     <h4 class="settings-h">目前規則一覽</h4>
     <ul class="rules">
       <li>編輯與排程未存內容自動存草稿，背景自動抓取、重載都不洗掉，存檔成功才清草稿。</li>
@@ -290,7 +290,7 @@ body{font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,san
       <li>明細裡展開閱讀看內文、資訊欄與圖片庫；一鍵下載全部圖片逐張下、不做 zip，右邊修復圖片只重抓那一篇。</li>
       <li>編輯標題與內文未存會自動存草稿；排程 IG 發文先過 humanizer 檢查，確認後進「進入排程」。</li>
       <li>脆不自動發：按「複製給安發脆」貼回聊天通知安何時發，發完回排程預覽填連結標記已發文。</li>
-      <li>自動抓取每 1 小時一次（本頁開啟時每小時檢查；Cloudflare 鬧鐘 mu-cron-alarm 已設好每小時 17 分叫巡邏，還差穆穆親手建 workflow 檔與在 Cloudflare 加 GITHUB_TOKEN secret，步驟見上方串接工具說明）；手動按「更新情報」馬上檢查。</li>
+      <li>自動抓取每 1 小時一次（本頁開啟時每小時檢查；Cloudflare 鬧鐘 mu-cron-alarm 每小時 17 分叫 GitHub 巡邏，workflow 與 token 已完成）；手動按「更新情報」馬上抓小房間同步情報＋官方站即時新套組，沒有主圖的不收。</li>
       <li>設定裡管理協作 skill、來源、串接工具與紀錄；Gemini key 只存這台瀏覽器。</li>
     </ul>
   </div></div></div>
@@ -915,10 +915,10 @@ var sourceRestored=false;
 function sanitizeSource(r,idx){
   if(!r||typeof r!=="object")return null;
   var url=normalizeUrl(r.url);
-  if(!url)return null;
+  if(!url&&!r.name)return null;
   var tier=(r.tier==="candidate"||r.enabled===false)?"candidate":"active";
   return {id:String(r.id||("source-restored-"+idx+"-"+Date.now())),
-    name:String(r.name||r.title||new URL(url).hostname),url:url,
+    name:String(r.name||r.title||(url?new URL(url).hostname:"搜尋型來源")),url:url,channel:String(r.channel||""),
     category:String(r.category||r.type||"未分類情報"),note:String(r.note||""),
     frequency:["每 1 小時","每 6 小時","每天","每 2 天","手動巡邏"].indexOf(r.frequency)>-1?r.frequency:"每 1 小時",
     tier:tier,enabled:tier==="active",status:String(r.status||"待首次巡邏")};
@@ -933,7 +933,7 @@ function loadSavedSources(){
     var seen={},out=[];
     rows.forEach(function(r,i){
       var s=sanitizeSource(r,i);
-      if(s&&!seen[s.url]){seen[s.url]=true;out.push(s)}
+      if(s&&!seen[s.id]){seen[s.id]=true;out.push(s)}
     });
     sourceRestored=true;
     return out;
@@ -949,20 +949,27 @@ function saveSources(){
 function savedNote(){
   return sourceStorageOK?"已存進瀏覽器本機，重新整理後還在。":"瀏覽器本機儲存失敗（可能是無痕模式或空間不足），請先匯出 JSON 保存。";
 }
+/* 小房間來源同步（2026-12-30 穆穆點名來源沒增加）：內嵌小房間
+   全部來源（追蹤中 38＋候補 1），開啟與按更新時合併進本機清單，
+   穆穆自己新增/改過的不刪不覆蓋；sources.json 是同一份公開版。 */
+var ROOM_SOURCES=[{"id":"core-1kuji-products","name":"一番賞官方商品頁","url":"https://1kuji.com/","category":"官方核心・商品頁","channel":"1kuji.com/products/… 官方商品頁","note":"更新時直接瀏覽官網未發售清單逐項與上次快照比對，有新套組或日期變動才搜尋補資料並寫入，沒有新變動就不搜尋、不重寫。查新作、獎品內容、實體販售與線上開抽時間、價格與官方宣傳首圖；查證第一優先，封面圖以這裡為準。下方搜尋字只作有變動時補查的輔助。","frequency":"每 1 小時","tier":"active","enabled":true,"status":"與小房間同步（2026-12-30）"},{"id":"core-official-x","name":"官方 X @ichibanKUJI","url":"https://x.com/ichibanKUJI","category":"官方核心・社群","channel":"X @ichibanKUJI 官方時間軸（直接瀏覽逐篇比對，只讀不互動）","note":"更新時直接瀏覽官方時間軸逐篇與上次快照比對，有新貼文才寫入、沒有就不重寫，不靠搜尋引擎猜。新套組發表、搶先公開圖與全獎項公開常先出現在這裡；官方商品頁還沒開時以官方貼文當來源。下方搜尋字只作有變動時補查的輔助。","frequency":"每 1 小時","tier":"active","enabled":true,"status":"與小房間同步（2026-12-30）"},{"id":"core-official-ig","name":"官方 IG @ichibankuji","url":"https://www.instagram.com/ichibankuji","category":"官方核心・社群","channel":"Instagram @ichibankuji（穆穆授權 IG 唯讀巡邏＋搜尋）","note":"搶先圖、全獎項公開、新套組；只認 ichibankuji 本人貼文，PR/合作貼文不算官方；安用穆穆授權 IG 只讀不互動。IG 圖走全圖流程（ig-full-image）：連接器發現新貼文→hatch-zeitgeist thumbnail_url 取全圖→驗寬 ≥1080 才收，未登入 640×640 裁切預覽拒收；輪播內圖回官方商品頁／官方 X 補。","frequency":"每 1 小時","tier":"active","enabled":true,"status":"與小房間同步（2026-12-30）"},{"id":"core-official-poster","name":"官方宣傳海報追蹤","url":"","category":"官方核心・宣傳海報","channel":"官方 IG @ichibankuji／官方 X @ichibanKUJI／1kuji.com 官網宣傳海報與全陣容公開圖","note":"官方宣傳海報是重要情報：官方 IG/X/官網發布的宣傳海報與全陣容公開圖（全ラインナップ公開）巡邏優先抓，海報一出就收進情報誌、封面用海報整體圖看全陣容。範例（穆穆提供、安查證）：@doradora7syuu（しゅんドラン，粉絲約 14.3 萬）2026-12-18 東京喰種陣容公開貼文，讚 14,652、留言 34，海報整體圖＋日期價格簡潔文案流量高——封面海報圖本身就是鉤子。學路數不抄原文；事實回官方商品頁查證，轉發帳號不當官方事實。這位 IG 主的圖同走全圖流程（ig-full-image）：連接器發現→hatch-zeitgeist thumbnail_url 取全圖→驗寬 ≥1080 才收，640 裁切預覽拒收。","frequency":"每 1 小時","tier":"active","enabled":true,"status":"與小房間同步（2026-12-30）"},{"id":"core-title-search-zh","name":"標題搜尋（繁中優先）","url":"","category":"查證方法・中文名","channel":"標題關鍵字搜尋：繁體中文資料優先（玩具人等中文報導、中文維基、台灣慣用名）","note":"每套用官方原名與中文名搜繁中資料，校對角色/馬匹/作品的既定譯名、暱稱與背景典故（如時雨羽衣）；禁止直譯自創名。","frequency":"每 1 小時","tier":"active","enabled":true,"status":"與小房間同步（2026-12-30）"},{"id":"core-exhibition","name":"日本展覽展示・景品實拍","url":"","category":"展覽實拍","channel":"日本展覽/活動現場展示與景品實拍報導搜尋","note":"收日本展覽展示、景品實物實拍等相關報導；有整體合照/全景照片優先當封面，沒有才用名牌＋實體人物照。","frequency":"每 1 小時","tier":"active","enabled":true,"status":"與小房間同步（2026-12-30）"},{"id":"core-release-calendar","name":"發售日曆・ONLINE 開抽排程","url":"","category":"時間排程","channel":"店頭発売日／オンライン販売開始日曆與開抽排程搜尋","note":"查實體販售與線上開抽時間，判斷店頭或 ONLINE 哪邊還沒開始；整理站列表只作時間線索，不當官方來源與封面圖來源。","frequency":"每 1 小時","tier":"active","enabled":true,"status":"與小房間同步（2026-12-30）"},{"id":"core-social-viral","name":"脆／IG 爆文與演算法學習","url":"","category":"文案學習","channel":"Threads／Instagram 高流量貼文原文搜尋","note":"寫手下筆前先讀脆/IG 流量文原文，學鉤子路數與節奏並附證據；學句型不抄原句，看不到原文就明說尚未查證。","frequency":"每 1 小時","tier":"candidate","enabled":false,"status":"與小房間同步（2026-12-30）"},{"id":"core-threads-ichiban-posts","name":"Threads 一番賞發文搜尋","url":"","category":"脆發文・文案學習","channel":"Threads（脆）一番賞發文搜尋，關鍵字：一番賞／一番くじ","note":"脆上的一番賞發文納入搜尋範圍：找新套組討論、實抽反應與高流量寫法。範例（穆穆提供、安查證）：@waciwa_eguite（宗慶）2026-12-24 貼文，39 位粉絲拿到 66 個讚，輪播圖＋短句共鳴吐槽＋角色梗——小帳號靠粉絲真心話衝出粉絲數。學短鉤子與口吻，不抄原文；事實仍回官方查證，脆貼文不當官方事實。","frequency":"每 1 小時","tier":"active","enabled":true,"status":"與小房間同步（2026-12-30）"},{"id":"core-github-writing","name":"GitHub 去 AI 味文案工具","url":"","category":"文案工具","channel":"GitHub 文案技能搜尋","note":"只列評價明顯夠高的新工具供穆穆決定，已安裝的 humanizer 與 marketingskills 不重複推薦；不自動安裝。","frequency":"每 1 小時","tier":"active","enabled":true,"status":"與小房間同步（2026-12-30）"},{"id":"user-platform-gashapon-online","name":"ガシャポンオンライン（Bandai Namco 線上扭蛋）","url":"https://parks2.bandainamco-am.co.jp/gashapon.html","category":"線上扭蛋平台","channel":"官方網站（官方 X/IG 一併搜尋）","note":"穆穆2026-12-29指派。篩選：台日有人認識宣傳的IP、食物類不要家電類可、結束日距今5天以上才收；補入前先查台灣熱度（Threads/IG/社群/廠商廣告），有證據才收並附卡上，沒熱度不收；官方X/IG一併搜最新情報；JS頁瀏覽器逐頁真看，需VPN/登入/被擋誠實標通知穆穆不假裝看過。線上扭蛋預購店，多數無抽選結束日，有期間限定再照篩選收。","frequency":"每 1 小時","tier":"active","enabled":true,"status":"與小房間同步（2026-12-30）"},{"id":"user-platform-kujico","name":"くじコレ（kujico 線上くじ）","url":"https://kujico.jp/","category":"線上くじ平台","channel":"官方網站（官方 X/IG 一併搜尋）","note":"穆穆2026-12-29指派。篩選：台日有人認識宣傳的IP、食物類不要家電類可、結束日距今5天以上才收；補入前先查台灣熱度（Threads/IG/社群/廠商廣告），有證據才收並附卡上，沒熱度不收；官方X/IG一併搜最新情報；JS頁瀏覽器逐頁真看，需VPN/登入/被擋誠實標通知穆穆不假裝看過。清單頁可讀，逐套看結束日與台灣熱度再收。","frequency":"每 1 小時","tier":"active","enabled":true,"status":"與小房間同步（2026-12-30）"},{"id":"user-platform-kujibikido","name":"くじ引き堂（KADOKAWA 線上くじ）","url":"https://kujibikido.com/","category":"線上くじ平台","channel":"官方網站（官方 X/IG 一併搜尋）","note":"穆穆2026-12-29指派。篩選：台日有人認識宣傳的IP、食物類不要家電類可、結束日距今5天以上才收；補入前先查台灣熱度（Threads/IG/社群/廠商廣告），有證據才收並附卡上，沒熱度不收；官方X/IG一併搜最新情報；JS頁瀏覽器逐頁真看，需VPN/登入/被擋誠實標通知穆穆不假裝看過。清單頁可讀，詳情頁有完整獎項與期間。","frequency":"每 1 小時","tier":"active","enabled":true,"status":"與小房間同步（2026-12-30）"},{"id":"user-platform-marukuji","name":"まるくじ（線上くじ）","url":"https://marukuji.jp/","category":"線上くじ平台","channel":"官方網站（官方 X/IG 一併搜尋）","note":"穆穆2026-12-29指派。篩選：台日有人認識宣傳的IP、食物類不要家電類可、結束日距今5天以上才收；補入前先查台灣熱度（Threads/IG/社群/廠商廣告），有證據才收並附卡上，沒熱度不收；官方X/IG一併搜最新情報；JS頁瀏覽器逐頁真看，需VPN/登入/被擋誠實標通知穆穆不假裝看過。清單頁可讀，詳情頁有完整獎項與期間。","frequency":"每 1 小時","tier":"active","enabled":true,"status":"與小房間同步（2026-12-30）"},{"id":"user-platform-webpon","name":"ウェブポン（webpon 線上くじ）","url":"https://webpon.net/gacha","category":"線上くじ平台","channel":"官方網站（官方 X/IG 一併搜尋）","note":"穆穆2026-12-29指派。篩選：台日有人認識宣傳的IP、食物類不要家電類可、結束日距今5天以上才收；補入前先查台灣熱度（Threads/IG/社群/廠商廣告），有證據才收並附卡上，沒熱度不收；官方X/IG一併搜最新情報；JS頁瀏覽器逐頁真看，需VPN/登入/被擋誠實標通知穆穆不假裝看過。獨立插畫家與小眾 IP 多，台灣熱度門檻照舊把關。","frequency":"每 1 小時","tier":"active","enabled":true,"status":"與小房間同步（2026-12-30）"},{"id":"user-platform-dmm-scratch","name":"DMMスクラッチ（scratch.dmm.com）","url":"https://scratch.dmm.com/","category":"線上くじ平台","channel":"官方網站（官方 X/IG 一併搜尋）","note":"穆穆2026-12-29指派。篩選：台日有人認識宣傳的IP、食物類不要家電類可、結束日距今5天以上才收；補入前先查台灣熱度（Threads/IG/社群/廠商廣告），有證據才收並附卡上，沒熱度不收；官方X/IG一併搜最新情報；JS頁瀏覽器逐頁真看，需VPN/登入/被擋誠實標通知穆穆不假裝看過。抓取被擋，DMM 一般需日本 IP，可能需 VPN，請穆穆確認後再巡。","frequency":"每 1 小時","tier":"active","enabled":true,"status":"與小房間同步（2026-12-30）"},{"id":"user-platform-sega-lucky-kuji","name":"SEGAラッキーくじオンライン","url":"https://www.segaluckykujionline.net/","category":"線上くじ平台","channel":"官方網站（官方 X/IG 一併搜尋）","note":"穆穆2026-12-29指派。篩選：台日有人認識宣傳的IP、食物類不要家電類可、結束日距今5天以上才收；補入前先查台灣熱度（Threads/IG/社群/廠商廣告），有證據才收並附卡上，沒熱度不收；官方X/IG一併搜最新情報；JS頁瀏覽器逐頁真看，需VPN/登入/被擋誠實標通知穆穆不假裝看過。JS 頁抓不到文字，巡邏用瀏覽器逐頁真看＋SEGA 官方新聞補查。","frequency":"每 1 小時","tier":"active","enabled":true,"status":"與小房間同步（2026-12-30）"},{"id":"user-platform-web-kuji","name":"WEBくじ（web-kuji.jp）","url":"https://web-kuji.jp/","category":"線上くじ平台","channel":"X @web_kuji（官方 X/IG 一併搜尋）","note":"穆穆2026-12-29指派。篩選：台日有人認識宣傳的IP、食物類不要家電類可、結束日距今5天以上才收；補入前先查台灣熱度（Threads/IG/社群/廠商廣告），有證據才收並附卡上，沒熱度不收；官方X/IG一併搜最新情報；JS頁瀏覽器逐頁真看，需VPN/登入/被擋誠實標通知穆穆不假裝看過。JS 頁抓不到文字，巡邏用瀏覽器逐頁真看＋官方 X 補查。","frequency":"每 1 小時","tier":"active","enabled":true,"status":"與小房間同步（2026-12-30）"},{"id":"user-platform-amnibus-drawdraw","name":"DRAW!DRAW!（amnibus 線上くじ）","url":"https://amnibus.com/drawdraw","category":"線上くじ平台","channel":"官方網站（官方 X/IG 一併搜尋）","note":"穆穆2026-12-29指派。篩選：台日有人認識宣傳的IP、食物類不要家電類可、結束日距今5天以上才收；補入前先查台灣熱度（Threads/IG/社群/廠商廣告），有證據才收並附卡上，沒熱度不收；官方X/IG一併搜最新情報；JS頁瀏覽器逐頁真看，需VPN/登入/被擋誠實標通知穆穆不假裝看過。清單與詳情頁可讀，逐套看結束日與台灣熱度。","frequency":"每 1 小時","tier":"active","enabled":true,"status":"與小房間同步（2026-12-30）"},{"id":"user-platform-animate-online","name":"アニメイトオンラインショップ くじコーナー","url":"https://www.animate-onlineshop.jp/sphone/corner/corner.php?corner_id=3992","category":"線上くじ平台","channel":"官方網站（官方 X/IG 一併搜尋）","note":"穆穆2026-12-29指派。篩選：台日有人認識宣傳的IP、食物類不要家電類可、結束日距今5天以上才收；補入前先查台灣熱度（Threads/IG/社群/廠商廣告），有證據才收並附卡上，沒熱度不收；官方X/IG一併搜最新情報；JS頁瀏覽器逐頁真看，需VPN/登入/被擋誠實標通知穆穆不假裝看過。403 被擋，需瀏覽器真看或 VPN 確認，抓不到誠實標。","frequency":"每 1 小時","tier":"active","enabled":true,"status":"與小房間同步（2026-12-30）"},{"id":"user-platform-onlinekujira","name":"オンラインくじら（onlinekujira）","url":"https://onlinekujira.com/","category":"線上くじ平台","channel":"官方網站（官方 X/IG 一併搜尋）","note":"穆穆2026-12-29指派。篩選：台日有人認識宣傳的IP、食物類不要家電類可、結束日距今5天以上才收；補入前先查台灣熱度（Threads/IG/社群/廠商廣告），有證據才收並附卡上，沒熱度不收；官方X/IG一併搜最新情報；JS頁瀏覽器逐頁真看，需VPN/登入/被擋誠實標通知穆穆不假裝看過。清單頁可讀，先確認有販售中套組再收。","frequency":"每 1 小時","tier":"active","enabled":true,"status":"與小房間同步（2026-12-30）"},{"id":"user-platform-sanrio-atari","name":"サンリオ当りくじオンライン（ガチャ得）","url":"https://plus.gachatoku.me/sanrio","category":"線上くじ平台","channel":"X @gacha_toku_plus（官方 X/IG 一併搜尋）","note":"穆穆2026-12-29指派。篩選：台日有人認識宣傳的IP、食物類不要家電類可、結束日距今5天以上才收；補入前先查台灣熱度（Threads/IG/社群/廠商廣告），有證據才收並附卡上，沒熱度不收；官方X/IG一併搜最新情報；JS頁瀏覽器逐頁真看，需VPN/登入/被擋誠實標通知穆穆不假裝看過。開催中套組結束日要查證到才收，查不到不補。","frequency":"每 1 小時","tier":"active","enabled":true,"status":"與小房間同步（2026-12-30）"},{"id":"user-platform-kotobukiya-kuji","name":"壽屋オンラインくじ（kotobukiya）","url":"https://kuji.kotobukiya.co.jp/index.html","category":"線上くじ平台","channel":"官方網站（官方 X/IG 一併搜尋）","note":"穆穆2026-12-29指派。篩選：台日有人認識宣傳的IP、食物類不要家電類可、結束日距今5天以上才收；補入前先查台灣熱度（Threads/IG/社群/廠商廣告），有證據才收並附卡上，沒熱度不收；官方X/IG一併搜最新情報；JS頁瀏覽器逐頁真看，需VPN/登入/被擋誠實標通知穆穆不假裝看過。清單頁可讀，小眾 IP 照台灣熱度門檻把關。","frequency":"每 1 小時","tier":"active","enabled":true,"status":"與小房間同步（2026-12-30）"},{"id":"user-platform-aniplex-kuji","name":"Aniplex オンラインくじ","url":"https://kuji.aniplex.co.jp/store","category":"線上くじ平台","channel":"X @aniplex_plus（官方 X/IG 一併搜尋）","note":"穆穆2026-12-29指派。篩選：台日有人認識宣傳的IP、食物類不要家電類可、結束日距今5天以上才收；補入前先查台灣熱度（Threads/IG/社群/廠商廣告），有證據才收並附卡上，沒熱度不收；官方X/IG一併搜最新情報；JS頁瀏覽器逐頁真看，需VPN/登入/被擋誠實標通知穆穆不假裝看過。JS 頁抓不到文字，巡邏用瀏覽器逐頁真看＋官方公布補查。","frequency":"每 1 小時","tier":"active","enabled":true,"status":"與小房間同步（2026-12-30）"},{"id":"user-platform-happy-kuji-online","name":"Happyくじオンライン","url":"https://happykuji-online.com/store","category":"線上くじ平台","channel":"官方網站（官方 X/IG 一併搜尋）","note":"穆穆2026-12-29指派。篩選：台日有人認識宣傳的IP、食物類不要家電類可、結束日距今5天以上才收；補入前先查台灣熱度（Threads/IG/社群/廠商廣告），有證據才收並附卡上，沒熱度不收；官方X/IG一併搜最新情報；JS頁瀏覽器逐頁真看，需VPN/登入/被擋誠實標通知穆穆不假裝看過。JS 頁抓不到文字，巡邏用瀏覽器逐頁真看，線上店現行套查證到才收。","frequency":"每 1 小時","tier":"active","enabled":true,"status":"與小房間同步（2026-12-30）"},{"id":"user-platform-kujitomo","name":"くじとも（kujitomo 線上くじ）","url":"https://kujitomo.com/","category":"線上くじ平台","channel":"X @kujitomo_pr（官方 X/IG 一併搜尋）","note":"穆穆2026-12-29指派。篩選：台日有人認識宣傳的IP、食物類不要家電類可、結束日距今5天以上才收；補入前先查台灣熱度（Threads/IG/社群/廠商廣告），有證據才收並附卡上，沒熱度不收；官方X/IG一併搜最新情報；JS頁瀏覽器逐頁真看，需VPN/登入/被擋誠實標通知穆穆不假裝看過。JS 頁抓不到文字，巡邏用瀏覽器逐頁真看＋官方 X/IG 補查。","frequency":"每 1 小時","tier":"active","enabled":true,"status":"與小房間同步（2026-12-30）"},{"id":"user-platform-piccoma-kuji","name":"ピッコマくじ（piccoma 線上くじ）","url":"https://kuji.piccoma.com/","category":"線上くじ平台","channel":"官方網站（官方 X/IG 一併搜尋）","note":"穆穆2026-12-29指派。篩選：台日有人認識宣傳的IP、食物類不要家電類可、結束日距今5天以上才收；補入前先查台灣熱度（Threads/IG/社群/廠商廣告），有證據才收並附卡上，沒熱度不收；官方X/IG一併搜最新情報；JS頁瀏覽器逐頁真看，需VPN/登入/被擋誠實標通知穆穆不假裝看過。清單頁可讀，韓漫與輕小說 IP 照台灣熱度門檻把關。","frequency":"每 1 小時","tier":"active","enabled":true,"status":"與小房間同步（2026-12-30）"},{"id":"user-platform-kuji-cliffe","name":"くじクリッフェ（kuji-cliffe）","url":"https://kuji-cliffe.com/","category":"線上くじ平台","channel":"官方網站（官方 X/IG 一併搜尋）","note":"穆穆2026-12-29指派。篩選：台日有人認識宣傳的IP、食物類不要家電類可、結束日距今5天以上才收；補入前先查台灣熱度（Threads/IG/社群/廠商廣告），有證據才收並附卡上，沒熱度不收；官方X/IG一併搜最新情報；JS頁瀏覽器逐頁真看，需VPN/登入/被擋誠實標通知穆穆不假裝看過。清單頁可讀，小眾 IP 照台灣熱度門檻把關。","frequency":"每 1 小時","tier":"active","enabled":true,"status":"與小房間同步（2026-12-30）"},{"id":"user-platform-taito-onkuji","name":"TAITO オンラインくじ","url":"https://www-onkuji.taito-olcg.com/","category":"線上くじ平台","channel":"X @taito_kuji（官方 X/IG 一併搜尋）","note":"穆穆2026-12-29指派。篩選：台日有人認識宣傳的IP、食物類不要家電類可、結束日距今5天以上才收；補入前先查台灣熱度（Threads/IG/社群/廠商廣告），有證據才收並附卡上，沒熱度不收；官方X/IG一併搜最新情報；JS頁瀏覽器逐頁真看，需VPN/登入/被擋誠實標通知穆穆不假裝看過。登入牆且規約限日本國內，需登入／可能需 VPN，請穆穆確認。","frequency":"每 1 小時","tier":"active","enabled":true,"status":"與小房間同步（2026-12-30）"},{"id":"user-platform-slash-gift","name":"Slash Gift 線上くじ","url":"https://slash.gift/store","category":"線上くじ平台","channel":"官方網站（官方 X/IG 一併搜尋）","note":"穆穆2026-12-29指派。篩選：台日有人認識宣傳的IP、食物類不要家電類可、結束日距今5天以上才收；補入前先查台灣熱度（Threads/IG/社群/廠商廣告），有證據才收並附卡上，沒熱度不收；官方X/IG一併搜最新情報；JS頁瀏覽器逐頁真看，需VPN/登入/被擋誠實標通知穆穆不假裝看過。JS 頁，巡邏用瀏覽器逐頁真看＋搜尋補查。","frequency":"每 1 小時","tier":"active","enabled":true,"status":"與小房間同步（2026-12-30）"},{"id":"user-platform-eureka-kuji","name":"エウレカくじ（eureka-kuji）","url":"https://eureka-kuji.com/index.html","category":"線上くじ平台","channel":"官方網站（官方 X/IG 一併搜尋）","note":"穆穆2026-12-29指派。篩選：台日有人認識宣傳的IP、食物類不要家電類可、結束日距今5天以上才收；補入前先查台灣熱度（Threads/IG/社群/廠商廣告），有證據才收並附卡上，沒熱度不收；官方X/IG一併搜最新情報；JS頁瀏覽器逐頁真看，需VPN/登入/被擋誠實標通知穆穆不假裝看過。清單頁可讀，有新套再照篩選收。","frequency":"每 1 小時","tier":"active","enabled":true,"status":"與小房間同步（2026-12-30）"},{"id":"user-platform-famkuji","name":"ファミくじ（全家線上くじ）","url":"https://famkuji.jp/","category":"線上くじ平台","channel":"官方網站（官方 X/IG 一併搜尋）","note":"穆穆2026-12-29指派。篩選：台日有人認識宣傳的IP、食物類不要家電類可、結束日距今5天以上才收；補入前先查台灣熱度（Threads/IG/社群/廠商廣告），有證據才收並附卡上，沒熱度不收；官方X/IG一併搜最新情報；JS頁瀏覽器逐頁真看，需VPN/登入/被擋誠實標通知穆穆不假裝看過。JS 頁，巡邏用瀏覽器逐頁真看＋搜尋補查。","frequency":"每 1 小時","tier":"active","enabled":true,"status":"與小房間同步（2026-12-30）"},{"id":"user-platform-capcom-kuji","name":"カプくじ（CAPCOM 線上くじ）","url":"https://capcom-capkujionline.com/","category":"線上くじ平台","channel":"X @Capcom_capkuji（官方 X/IG 一併搜尋）","note":"穆穆2026-12-29指派。篩選：台日有人認識宣傳的IP、食物類不要家電類可、結束日距今5天以上才收；補入前先查台灣熱度（Threads/IG/社群/廠商廣告），有證據才收並附卡上，沒熱度不收；官方X/IG一併搜最新情報；JS頁瀏覽器逐頁真看，需VPN/登入/被擋誠實標通知穆穆不假裝看過。清單與詳情頁可讀，逐套看結束日與台灣熱度。","frequency":"每 1 小時","tier":"active","enabled":true,"status":"與小房間同步（2026-12-30）"},{"id":"user-platform-chiikawa-kuji","name":"吉伊卡哇線上くじ（chiikawa market）","url":"https://online-kuji.chiikawamarket.jp/store/lottery","category":"線上くじ平台","channel":"官方網站（官方 X/IG 一併搜尋）","note":"穆穆2026-12-29指派。篩選：台日有人認識宣傳的IP、食物類不要家電類可、結束日距今5天以上才收；補入前先查台灣熱度（Threads/IG/社群/廠商廣告），有證據才收並附卡上，沒熱度不收；官方X/IG一併搜最新情報；JS頁瀏覽器逐頁真看，需VPN/登入/被擋誠實標通知穆穆不假裝看過。維護公告時誠實標，有新一回再照篩選收。","frequency":"每 1 小時","tier":"active","enabled":true,"status":"與小房間同步（2026-12-30）"},{"id":"user-platform-ufotable-webkuji","name":"ufotable WEBSHOPくじ（月替わり）","url":"https://www.ufotable.co.jp/webkuji/monthly/","category":"線上くじ平台","channel":"官方網站（官方 X/IG 一併搜尋）","note":"穆穆2026-12-29指派。篩選：台日有人認識宣傳的IP、食物類不要家電類可、結束日距今5天以上才收；補入前先查台灣熱度（Threads/IG/社群/廠商廣告），有證據才收並附卡上，沒熱度不收；官方X/IG一併搜最新情報；JS頁瀏覽器逐頁真看，需VPN/登入/被擋誠實標通知穆穆不假裝看過。月替わり入口與特設頁一起看，逐套看結束日與台灣熱度。","frequency":"每 1 小時","tier":"active","enabled":true,"status":"與小房間同步（2026-12-30）"},{"id":"user-platform-dmm-kuji","name":"DMMくじ（dmm.co.jp/kuji）","url":"https://www.dmm.co.jp/kuji/","category":"線上くじ平台","channel":"官方網站（官方 X/IG 一併搜尋）","note":"穆穆2026-12-29指派。篩選：台日有人認識宣傳的IP、食物類不要家電類可、結束日距今5天以上才收；補入前先查台灣熱度（Threads/IG/社群/廠商廣告），有證據才收並附卡上，沒熱度不收；官方X/IG一併搜最新情報；JS頁瀏覽器逐頁真看，需VPN/登入/被擋誠實標通知穆穆不假裝看過。抓取被擋，DMM 一般需日本 IP，可能需 VPN，請穆穆確認後再巡。","frequency":"每 1 小時","tier":"active","enabled":true,"status":"與小房間同步（2026-12-30）"},{"id":"user-platform-fanza-kuji","name":"FANZAオンラインくじ（DMMくじ）","url":"https://www.dmm.co.jp/kuji/","category":"線上くじ平台","channel":"官方網站（官方 X/IG 一併搜尋）","note":"FANZAオンラインくじ即 DMMくじ本站（18歲以上），與既有 DMMくじ來源同站、巡邏去重不重複收；需日本 IP／可能需 VPN，2026-12-30 真看被擋、未看過不假裝，公開搜尋看到的廃村少女成人向且台灣熱度未查證未收。","frequency":"每 1 小時","tier":"active","enabled":true,"status":"與小房間同步（2026-12-30）"},{"id":"src-my2pfn94-zoddg","name":"玩具資訊整理的IG主","url":"https://www.instagram.com/doradora7syuu","category":"情報來源","channel":"","note":"","frequency":"每 1 小時","tier":"active","enabled":true,"status":"與小房間同步（2026-12-30）"},{"id":"src-my2pemk9-nkqnf","name":"一番賞官方Ig","url":"https://www.instagram.com/ichibankuji","category":"情報來源","channel":"","note":"","frequency":"每 1 小時","tier":"active","enabled":true,"status":"與小房間同步（2026-12-30）"}];
 function seedSources(){
-  var seen={},out=[];
-  DATA.forEach(function(d){
-    if(seen[d.brand]||!d.srcUrl)return;
-    seen[d.brand]=true;
-    out.push({id:"seed-"+d.id,name:d.brand+"・"+d.srcName,url:d.srcUrl,category:d.brand,
-      note:"原型已查證的來源頁；正式巡邏可編輯成品牌新品列表頁。",
-      frequency:"每 1 小時",tier:"active",enabled:true,status:"原型已查證（2026-12-25）"});
+  return ROOM_SOURCES.map(function(s,i){return sanitizeSource(s,i)}).filter(Boolean);
+}
+function mergeRoomSources(list){
+  var byId={};SOURCES.forEach(function(s){byId[s.id]=s});
+  var added=0;
+  (list||[]).forEach(function(r,i){
+    var s=sanitizeSource(r,i);if(!s)return;
+    if(!byId[s.id]){SOURCES.push(s);byId[s.id]=s;added++;}
   });
-  return out;
+  if(added)saveSources();
+  return added;
 }
 var savedSources=loadSavedSources();
 var SOURCES=savedSources!==null?savedSources:seedSources();
-if(savedSources===null)saveSources();
+mergeRoomSources(ROOM_SOURCES);
+saveSources();
 var editingSourceId=null;
 var sourceList=document.getElementById("sourceList");
 function patrolMethod(url){
@@ -992,10 +999,11 @@ function sourceItemHTML(s){
     +'<div class="source-head"><strong>'+esc(s.name)+'</strong>'
     +'<span class="tag '+(cand?"mid":"ok")+'">'+(cand?"候補":"追蹤中")+'</span>'
     +'<span class="tag mid">'+esc(s.category)+'</span></div>'
-    +'<a class="source-url" href="'+esc(s.url)+'" target="_blank" rel="noopener">'+esc(s.url)+'</a>'
+    +(s.url?'<a class="source-url" href="'+esc(s.url)+'" target="_blank" rel="noopener">'+esc(s.url)+'</a>'
+      :'<p class="source-url">'+esc(s.channel||"搜尋型來源（安巡邏時搜尋查證）")+'</p>')
     +'<p class="source-meta">巡邏頻率：'+esc(s.frequency)+'\n預計方式：'+esc(patrolMethod(s.url))
     +(s.note?'\n備註：'+esc(s.note):"")+'\n狀態：'+esc(s.status||"待首次巡邏")+'</p>'
-    +'<div class="actions"><a class="chipbtn" href="'+esc(s.url)+'" target="_blank" rel="noopener">開啟來源</a>'
+    +'<div class="actions">'+(s.url?'<a class="chipbtn" href="'+esc(s.url)+'" target="_blank" rel="noopener">開啟來源</a>':"")
     +'<button class="chipbtn" type="button" data-source-act="toggle">'+(cand?"提上來（開始追蹤）":"放到候補")+'</button>'
     +'<button class="chipbtn" type="button" data-source-act="edit">編輯</button>'
     +'<button class="chipbtn" type="button" data-source-act="delete">刪除</button></div></article>';
@@ -1190,7 +1198,7 @@ renderTabs();render();
 (function(){
 "use strict";
 var LS_KEY="mu-ichiban-html5-v1";
-var state={overrides:{},added:[],skills:null,notes:[],ledger:[],patrolLog:[],
+var state={overrides:{},added:[],fetched:[],skills:null,notes:[],ledger:[],patrolLog:[],
   settings:{geminiKey:"",geminiModel:"gemini-2.5-flash",hourly:true,lastPatrol:""}};
 try{var raw=localStorage.getItem(LS_KEY);if(raw){var parsed=JSON.parse(raw);
   for(var k in state){if(parsed[k]!==undefined)state[k]=parsed[k];}
@@ -1219,6 +1227,9 @@ if(!state.skills)state.skills=CORE_SKILLS.slice();
 /* ---- 資料套用本機狀態 ---- */
 state.added.forEach(function(item){
   if(item&&item.id&&!DATA.some(function(d){return d.id===item.id}))DATA.unshift(item);
+});
+(state.fetched||[]).forEach(function(item){
+  if(item&&item.id&&item.img&&!DATA.some(function(d){return d.id===item.id}))DATA.unshift(item);
 });
 DATA.forEach(function(d){
   d.status=d.status||"pending";
@@ -1765,31 +1776,64 @@ document.getElementById("hourlyToggle").addEventListener("change",function(){
 });
 
 /* ---- 每小時自動抓取 ---- */
+var MU_WORKER="https://mu-cron-alarm.mumu321921.workers.dev";
+function mergeFetchedItems(list){
+  var byId={},byUrl={};
+  DATA.forEach(function(d){byId[d.id]=d;if(d.srcUrl)byUrl[d.srcUrl.replace(/\/$/,"")]=d;});
+  var added=0,skippedNoMain=0;
+  (list||[]).forEach(function(it){
+    if(!it||!it.id)return;
+    if(!it.img){skippedNoMain++;return;}
+    if(byId[it.id])return;
+    if(it.srcUrl&&byUrl[it.srcUrl.replace(/\/$/,"")])return;
+    if(state.overrides[it.id]&&state.overrides[it.id].deleted)return;
+    it.status=it.status||"pending";it.gallery=it.gallery||[];
+    DATA.unshift(it);byId[it.id]=it;added++;
+    if(!state.fetched.some(function(x){return x.id===it.id}))state.fetched.unshift(it);
+  });
+  state.fetched=state.fetched.slice(0,300);
+  return {added:added,skippedNoMain:skippedNoMain};
+}
 function patrolCheck(manual){
   var btn=document.getElementById("btnRefresh");
   if(btn){btn.disabled=true;btn.textContent="更新中…";}
-  var active=(typeof SOURCES!=="undefined"?SOURCES:[]).filter(function(s){return s.tier!=="candidate"});
-  var statusFetch=fetch("patrol-status.json?mu="+Date.now(),{cache:"no-store"})
-    .then(function(r){return r.ok?r.json():null}).catch(function(){return null});
-  var sourceFetch=Promise.allSettled(active.map(function(s){
-    return fetch(s.url,{mode:"no-cors",cache:"no-store"});
-  }));
-  return Promise.all([statusFetch,sourceFetch]).then(function(results){
-    var status=results[0];
-    state.settings.lastPatrol=new Date().toISOString();
-    var message;
-    if(status&&status.sources&&status.sources.length){
-      var changed=status.sources.filter(function(s){return s.changed}).length;
-      var ok=status.sources.filter(function(s){return s.ok}).length;
-      message="每小時巡邏紀錄："+ok+"/"+status.sources.length+" 個來源抓得到"
-        +(changed?"，"+changed+" 個來源有變動（新套組等安巡邏寫入或按新增情報）":"，來源沒有新變動")
-        +"（上次來源變動紀錄 "+fmtLocal(status.checkedAt)+"，每小時巡邏沒變動不重寫）";
-    }else{
-      message="已檢查全部 "+active.length+" 個追蹤來源；靜態頁跨域解析不到內容，每小時巡邏紀錄還沒產生時不假裝抓到新套組。";
+  var bust="?mu="+Date.now();
+  function getJSON(u){return fetch(u,{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).catch(function(){return null});}
+  var jobs=[
+    getJSON("items.json"+bust),
+    getJSON(MU_WORKER+"/ichiban-items"),
+    getJSON("sources.json"+bust),
+    getJSON("patrol-status.json"+bust)
+  ];
+  if(manual){
+    fetch(MU_WORKER+"/ichiban-patrol",{method:"POST"}).catch(function(){});
+  }
+  return Promise.all(jobs).then(function(results){
+    var seed=results[0],live=results[1],srcDoc=results[2],status=results[3];
+    var parts=[],totalAdded=0,noMain=0;
+    if(seed&&seed.items){
+      var r1=mergeFetchedItems(seed.items);totalAdded+=r1.added;noMain+=r1.skippedNoMain;
+      parts.push("小房間同步情報 "+seed.items.length+" 篇");
+    }else parts.push("items.json 讀不到");
+    if(live&&live.items){
+      var r2=mergeFetchedItems(live.items);totalAdded+=r2.added;noMain+=live.filteredNoMain||0;
+      parts.push("官方站即時掃 "+live.scanned+" 套");
+    }else parts.push("Cloudflare 即時抓取失敗");
+    if(srcDoc&&srcDoc.sources){
+      var addedSrc=mergeRoomSources(srcDoc.sources);
+      if(addedSrc)parts.push("來源補進 "+addedSrc+" 個");
     }
+    var active=SOURCES.filter(function(s){return s.tier!=="candidate"});
+    var cand=SOURCES.filter(function(s){return s.tier==="candidate"});
+    state.settings.lastPatrol=new Date().toISOString();
+    var message="更新完成："+parts.join("、")+"。這次新增 "+totalAdded+" 篇進情報誌"
+      +(noMain?"，"+noMain+" 套沒有主圖照定案擋下不收":"")
+      +"。來源共 "+SOURCES.length+" 個（追蹤中 "+active.length+"、候補 "+cand.length+"）。"
+      +(status&&status.checkedAt?"每小時巡邏紀錄 "+fmtLocal(status.checkedAt)+"。":"")
+      +"需登入/地區封鎖的來源（DMM、IG、X）靜態頁抓不到，由小房間巡邏補，不假裝。";
     state.patrolLog.unshift({at:state.settings.lastPatrol,message:message});
     state.patrolLog=state.patrolLog.slice(0,24);
-    saveState();render();renderSettings();
+    saveState();renderStatus();render();renderSettings();renderSources();
     if(btn){btn.disabled=false;btn.textContent="更新情報";}
     if(manual)toast(message);
     checkDueSchedules();
