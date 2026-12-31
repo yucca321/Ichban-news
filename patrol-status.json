@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-31T18:18:24.017283+00:00",
+  "checkedAt": "2026-12-31T19:18:52.768450+00:00",
   "note": "Cloudflare 鬧鐘每小時 17 分叫 GitHub Actions 自動抓取：ok=抓得到公開頁，changed=內容跟上次不同（新套組等安巡邏寫入情報誌）。需登入或地區封鎖的來源不硬抓。",
   "sources": [
     {
@@ -7,31 +7,31 @@
       "url": "https://1kuji.com/",
       "ok": true,
       "status": 200,
-      "hash": "ddbd92b17b958f4e",
+      "hash": "1b89c0c85b3df005",
       "changed": true
     },
     {
       "name": "官方 X @ichibanKUJI",
       "url": "https://x.com/ichibanKUJI",
-      "ok": true,
-      "status": 200,
-      "hash": "e0419c2835b8f45a",
-      "changed": true
+      "ok": false,
+      "status": 403,
+      "hash": null,
+      "changed": false
     },
     {
       "name": "官方 IG @ichibankuji",
       "url": "https://www.instagram.com/_u/ichibankuji",
-      "ok": true,
-      "status": 200,
-      "hash": "ba3f4fbf8543530e",
+      "ok": false,
+      "status": 429,
+      "hash": null,
       "changed": false
     },
     {
       "name": "官方宣傳海報追蹤",
       "url": "https://www.instagram.com/ichibankuji",
-      "ok": true,
-      "status": 200,
-      "hash": "80693eca2aa6bcc8",
+      "ok": false,
+      "status": 429,
+      "hash": null,
       "changed": false
     },
     {
@@ -75,7 +75,7 @@
       "url": "https://www.threads.com/search?q=%E4%B8%80%E7%95%AA%E8%B3%9E",
       "ok": true,
       "status": 200,
-      "hash": "bff55a2cf8e8c437",
+      "hash": "81bc61323b8d5ec9",
       "changed": true
     },
     {
@@ -92,7 +92,7 @@
       "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item",
       "ok": true,
       "status": 200,
-      "hash": "14c21b4fd0ade62c",
+      "hash": "df76f327509ee4d9",
       "changed": true
     },
     {
@@ -114,10 +114,11 @@
     {
       "name": "くじ引き堂（KADOKAWA 線上くじ）",
       "url": "https://kujibikido.com/",
-      "ok": true,
-      "status": 200,
-      "hash": "f603e672d0b17db9",
-      "changed": false
+      "ok": false,
+      "status": null,
+      "hash": null,
+      "changed": false,
+      "error": "URLError"
     },
     {
       "name": "まるくじ（線上くじ）",
@@ -132,7 +133,7 @@
       "url": "https://webpon.net/gacha",
       "ok": true,
       "status": 200,
-      "hash": "9611c1a79600c661",
+      "hash": "c4f994d93fd1b81b",
       "changed": true
     },
     {
@@ -164,7 +165,7 @@
       "url": "https://amnibus.com/drawdraw",
       "ok": true,
       "status": 200,
-      "hash": "0e3110f3729aad34",
+      "hash": "dd33b2cc3f85f526",
       "changed": true
     },
     {
@@ -194,11 +195,10 @@
     {
       "name": "壽屋オンラインくじ（kotobukiya）",
       "url": "https://kuji.kotobukiya.co.jp/index.html",
-      "ok": false,
-      "status": null,
-      "hash": null,
-      "changed": false,
-      "error": "URLError"
+      "ok": true,
+      "status": 200,
+      "hash": "76545d495ee6058d",
+      "changed": false
     },
     {
       "name": "Aniplex オンラインくじ",
@@ -269,16 +269,17 @@
       "url": "https://famkuji.jp/",
       "ok": true,
       "status": 200,
-      "hash": "8181e8ff59c57b1d",
+      "hash": "b255ad17d67e9cdb",
       "changed": true
     },
     {
       "name": "カプくじ（CAPCOM 線上くじ）",
       "url": "https://capcom-capkujionline.com/",
-      "ok": true,
-      "status": 200,
-      "hash": "8ba28500bdca70fb",
-      "changed": false
+      "ok": false,
+      "status": null,
+      "hash": null,
+      "changed": false,
+      "error": "URLError"
     },
     {
       "name": "吉伊卡哇線上くじ（chiikawa market）",
@@ -294,7 +295,7 @@
       "ok": true,
       "status": 200,
       "hash": "0930c58c9a18a238",
-      "changed": true
+      "changed": false
     },
     {
       "name": "DMMくじ（dmm.co.jp/kuji）",
@@ -315,17 +316,17 @@
     {
       "name": "玩具資訊整理的IG主",
       "url": "https://www.instagram.com/doradora7syuu",
-      "ok": true,
-      "status": 200,
-      "hash": "03f2e8a865153947",
+      "ok": false,
+      "status": 429,
+      "hash": null,
       "changed": false
     },
     {
       "name": "一番賞官方Ig",
       "url": "https://www.instagram.com/ichibankuji",
-      "ok": true,
-      "status": 200,
-      "hash": "7acf6707017798ae",
+      "ok": false,
+      "status": 429,
+      "hash": null,
       "changed": false
     }
   ]
