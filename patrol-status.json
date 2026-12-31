@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-31T13:18:55.940313+00:00",
+  "checkedAt": "2026-12-31T14:18:15.853545+00:00",
   "note": "Cloudflare 鬧鐘每小時 17 分叫 GitHub Actions 自動抓取：ok=抓得到公開頁，changed=內容跟上次不同（新套組等安巡邏寫入情報誌）。需登入或地區封鎖的來源不硬抓。",
   "sources": [
     {
@@ -7,15 +7,15 @@
       "url": "https://1kuji.com/",
       "ok": true,
       "status": 200,
-      "hash": "af8d36af8c0230a8",
+      "hash": "8a5d7e26933656c7",
       "changed": true
     },
     {
       "name": "官方 X @ichibanKUJI",
       "url": "https://x.com/ichibanKUJI",
-      "ok": true,
-      "status": 200,
-      "hash": "ddf65973618cc22b",
+      "ok": false,
+      "status": 403,
+      "hash": null,
       "changed": false
     },
     {
@@ -75,8 +75,8 @@
       "url": "https://www.threads.com/search?q=%E4%B8%80%E7%95%AA%E8%B3%9E",
       "ok": true,
       "status": 200,
-      "hash": "4aeb616c4da39abe",
-      "changed": false
+      "hash": "ee8a01fe4fcaea37",
+      "changed": true
     },
     {
       "name": "GitHub 去 AI 味文案工具",
@@ -92,7 +92,7 @@
       "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item",
       "ok": true,
       "status": 200,
-      "hash": "47fa6df3cf064cba",
+      "hash": "88857750ec2c03d9",
       "changed": true
     },
     {
@@ -132,7 +132,7 @@
       "url": "https://webpon.net/gacha",
       "ok": true,
       "status": 200,
-      "hash": "9a2ab768f0c8dcd5",
+      "hash": "240a6927c845867b",
       "changed": true
     },
     {
@@ -164,7 +164,7 @@
       "url": "https://amnibus.com/drawdraw",
       "ok": true,
       "status": 200,
-      "hash": "41e67f18bb3b9a87",
+      "hash": "00807e66636e9085",
       "changed": true
     },
     {
@@ -227,10 +227,9 @@
       "name": "ピッコマくじ（piccoma 線上くじ）",
       "url": "https://kuji.piccoma.com/",
       "ok": false,
-      "status": null,
+      "status": 403,
       "hash": null,
-      "changed": false,
-      "error": "URLError"
+      "changed": false
     },
     {
       "name": "くじクリッフェ（kuji-cliffe）",
@@ -269,16 +268,17 @@
       "url": "https://famkuji.jp/",
       "ok": true,
       "status": 200,
-      "hash": "6bf571f21647cbcd",
+      "hash": "2dc634cea95bc985",
       "changed": true
     },
     {
       "name": "カプくじ（CAPCOM 線上くじ）",
       "url": "https://capcom-capkujionline.com/",
-      "ok": true,
-      "status": 200,
-      "hash": "8ba28500bdca70fb",
-      "changed": false
+      "ok": false,
+      "status": null,
+      "hash": null,
+      "changed": false,
+      "error": "URLError"
     },
     {
       "name": "吉伊卡哇線上くじ（chiikawa market）",
@@ -293,7 +293,7 @@
       "url": "https://www.ufotable.co.jp/webkuji/monthly/",
       "ok": true,
       "status": 200,
-      "hash": "abca419fa0bf7b5a",
+      "hash": "0930c58c9a18a238",
       "changed": true
     },
     {
