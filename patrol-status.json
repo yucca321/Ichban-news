@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2027-01-01T02:18:56.136754+00:00",
+  "checkedAt": "2027-01-01T03:18:16.262930+00:00",
   "note": "Cloudflare 鬧鐘每小時 17 分叫 GitHub Actions 自動抓取：ok=抓得到公開頁，changed=內容跟上次不同（新套組等安巡邏寫入情報誌）。需登入或地區封鎖的來源不硬抓。",
   "sources": [
     {
@@ -7,15 +7,15 @@
       "url": "https://1kuji.com/",
       "ok": true,
       "status": 200,
-      "hash": "a76594ed03f0800f",
+      "hash": "fc46322986f5ecc9",
       "changed": true
     },
     {
       "name": "官方 X @ichibanKUJI",
       "url": "https://x.com/ichibanKUJI",
-      "ok": true,
-      "status": 200,
-      "hash": "d1c12be6e4fe5890",
+      "ok": false,
+      "status": 403,
+      "hash": null,
       "changed": false
     },
     {
@@ -75,7 +75,7 @@
       "url": "https://www.threads.com/search?q=%E4%B8%80%E7%95%AA%E8%B3%9E",
       "ok": true,
       "status": 200,
-      "hash": "aac9d4afe87a3948",
+      "hash": "73affc3bfe7cc65b",
       "changed": true
     },
     {
@@ -92,7 +92,7 @@
       "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item",
       "ok": true,
       "status": 200,
-      "hash": "0c2e6c8adb1a34e3",
+      "hash": "a16aa0aebeb2aff0",
       "changed": true
     },
     {
@@ -108,8 +108,8 @@
       "url": "https://kujico.jp/",
       "ok": true,
       "status": 200,
-      "hash": "8936dc702e5b7246",
-      "changed": false
+      "hash": "aa6a1446ee12d116",
+      "changed": true
     },
     {
       "name": "くじ引き堂（KADOKAWA 線上くじ）",
@@ -124,15 +124,15 @@
       "url": "https://marukuji.jp/",
       "ok": true,
       "status": 200,
-      "hash": "9429b2431302b968",
-      "changed": false
+      "hash": "9480376471b53e39",
+      "changed": true
     },
     {
       "name": "ウェブポン（webpon 線上くじ）",
       "url": "https://webpon.net/gacha",
       "ok": true,
       "status": 200,
-      "hash": "81a282e3f9e9e161",
+      "hash": "fe476261f9ecb457",
       "changed": true
     },
     {
@@ -164,7 +164,7 @@
       "url": "https://amnibus.com/drawdraw",
       "ok": true,
       "status": 200,
-      "hash": "cb477009f91ededf",
+      "hash": "ab698c083a08cc8e",
       "changed": true
     },
     {
@@ -194,10 +194,11 @@
     {
       "name": "壽屋オンラインくじ（kotobukiya）",
       "url": "https://kuji.kotobukiya.co.jp/index.html",
-      "ok": true,
-      "status": 200,
-      "hash": "76545d495ee6058d",
-      "changed": false
+      "ok": false,
+      "status": null,
+      "hash": null,
+      "changed": false,
+      "error": "URLError"
     },
     {
       "name": "Aniplex オンラインくじ",
@@ -227,10 +228,9 @@
       "name": "ピッコマくじ（piccoma 線上くじ）",
       "url": "https://kuji.piccoma.com/",
       "ok": false,
-      "status": null,
+      "status": 403,
       "hash": null,
-      "changed": false,
-      "error": "URLError"
+      "changed": false
     },
     {
       "name": "くじクリッフェ（kuji-cliffe）",
@@ -261,15 +261,15 @@
       "url": "https://eureka-kuji.com/index.html",
       "ok": true,
       "status": 200,
-      "hash": "33fa43679938ca51",
-      "changed": false
+      "hash": "74397922fcbb9549",
+      "changed": true
     },
     {
       "name": "ファミくじ（全家線上くじ）",
       "url": "https://famkuji.jp/",
       "ok": true,
       "status": 200,
-      "hash": "b255ad17d67e9cdb",
+      "hash": "30a2716a8dd95043",
       "changed": true
     },
     {
@@ -293,7 +293,7 @@
       "url": "https://www.ufotable.co.jp/webkuji/monthly/",
       "ok": true,
       "status": 200,
-      "hash": "46bf51ad5834a9f9",
+      "hash": "0930c58c9a18a238",
       "changed": true
     },
     {
