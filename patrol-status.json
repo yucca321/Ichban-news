@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2027-01-01T19:17:53.901837+00:00",
+  "checkedAt": "2027-01-01T20:18:56.531416+00:00",
   "note": "Cloudflare 鬧鐘每小時 17 分叫 GitHub Actions 自動抓取：ok=抓得到公開頁，changed=內容跟上次不同（新套組等安巡邏寫入情報誌）。需登入或地區封鎖的來源不硬抓。",
   "sources": [
     {
@@ -7,15 +7,15 @@
       "url": "https://1kuji.com/",
       "ok": true,
       "status": 200,
-      "hash": "c640564e28f5f6d8",
+      "hash": "ae47b072e6e2cb1f",
       "changed": true
     },
     {
       "name": "官方 X @ichibanKUJI",
       "url": "https://x.com/ichibanKUJI",
-      "ok": false,
-      "status": 403,
-      "hash": null,
+      "ok": true,
+      "status": 200,
+      "hash": "7e287fbe11ee9e49",
       "changed": false
     },
     {
@@ -75,7 +75,7 @@
       "url": "https://www.threads.com/search?q=%E4%B8%80%E7%95%AA%E8%B3%9E",
       "ok": true,
       "status": 200,
-      "hash": "f39783fc66c55eac",
+      "hash": "e3464f53fa9bfce9",
       "changed": true
     },
     {
@@ -92,7 +92,7 @@
       "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item",
       "ok": true,
       "status": 200,
-      "hash": "8370558f4260a42b",
+      "hash": "ee26ef26c061e7cd",
       "changed": true
     },
     {
@@ -132,7 +132,7 @@
       "url": "https://webpon.net/gacha",
       "ok": true,
       "status": 200,
-      "hash": "c11249a481423b7c",
+      "hash": "e3a24f14c1e3b5ce",
       "changed": true
     },
     {
@@ -164,7 +164,7 @@
       "url": "https://amnibus.com/drawdraw",
       "ok": true,
       "status": 200,
-      "hash": "f70a35d14042e087",
+      "hash": "2f2c29cf9392d812",
       "changed": true
     },
     {
@@ -227,9 +227,10 @@
       "name": "ピッコマくじ（piccoma 線上くじ）",
       "url": "https://kuji.piccoma.com/",
       "ok": false,
-      "status": 403,
+      "status": null,
       "hash": null,
-      "changed": false
+      "changed": false,
+      "error": "URLError"
     },
     {
       "name": "くじクリッフェ（kuji-cliffe）",
@@ -268,7 +269,7 @@
       "url": "https://famkuji.jp/",
       "ok": true,
       "status": 200,
-      "hash": "3588da239476c5a2",
+      "hash": "30a2716a8dd95043",
       "changed": true
     },
     {
@@ -292,8 +293,8 @@
       "url": "https://www.ufotable.co.jp/webkuji/monthly/",
       "ok": true,
       "status": 200,
-      "hash": "0930c58c9a18a238",
-      "changed": false
+      "hash": "5c87637597351ac8",
+      "changed": true
     },
     {
       "name": "DMMくじ（dmm.co.jp/kuji）",
