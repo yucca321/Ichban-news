@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2027-01-01T12:18:15.071669+00:00",
+  "checkedAt": "2027-01-01T13:18:51.718873+00:00",
   "note": "Cloudflare 鬧鐘每小時 17 分叫 GitHub Actions 自動抓取：ok=抓得到公開頁，changed=內容跟上次不同（新套組等安巡邏寫入情報誌）。需登入或地區封鎖的來源不硬抓。",
   "sources": [
     {
@@ -7,15 +7,15 @@
       "url": "https://1kuji.com/",
       "ok": true,
       "status": 200,
-      "hash": "3d09d744627cb209",
+      "hash": "b973340886241479",
       "changed": true
     },
     {
       "name": "官方 X @ichibanKUJI",
       "url": "https://x.com/ichibanKUJI",
-      "ok": false,
-      "status": 403,
-      "hash": null,
+      "ok": true,
+      "status": 200,
+      "hash": "3be7654b638f3a10",
       "changed": false
     },
     {
@@ -23,16 +23,16 @@
       "url": "https://www.instagram.com/_u/ichibankuji",
       "ok": true,
       "status": 200,
-      "hash": "a05ac3e36908f348",
+      "hash": "5ced00bcb2d22a12",
       "changed": true
     },
     {
       "name": "官方宣傳海報追蹤",
       "url": "https://www.instagram.com/ichibankuji",
-      "ok": true,
-      "status": 200,
-      "hash": "0fc150c05863652e",
-      "changed": true
+      "ok": false,
+      "status": 429,
+      "hash": null,
+      "changed": false
     },
     {
       "name": "標題搜尋（繁中優先）",
@@ -75,7 +75,7 @@
       "url": "https://www.threads.com/search?q=%E4%B8%80%E7%95%AA%E8%B3%9E",
       "ok": true,
       "status": 200,
-      "hash": "56678fb7f7019c58",
+      "hash": "3d8fc30ab0da0374",
       "changed": true
     },
     {
@@ -92,7 +92,7 @@
       "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item",
       "ok": true,
       "status": 200,
-      "hash": "5cafbb3975830d3b",
+      "hash": "a684ebf02a03243c",
       "changed": true
     },
     {
@@ -132,7 +132,7 @@
       "url": "https://webpon.net/gacha",
       "ok": true,
       "status": 200,
-      "hash": "a1f43cdf2ca24e38",
+      "hash": "711381ba16b78b91",
       "changed": true
     },
     {
@@ -164,7 +164,7 @@
       "url": "https://amnibus.com/drawdraw",
       "ok": true,
       "status": 200,
-      "hash": "283a32b5a0a8ca67",
+      "hash": "550e7be552c4a798",
       "changed": true
     },
     {
@@ -194,11 +194,10 @@
     {
       "name": "壽屋オンラインくじ（kotobukiya）",
       "url": "https://kuji.kotobukiya.co.jp/index.html",
-      "ok": false,
-      "status": null,
-      "hash": null,
-      "changed": false,
-      "error": "URLError"
+      "ok": true,
+      "status": 200,
+      "hash": "76545d495ee6058d",
+      "changed": false
     },
     {
       "name": "Aniplex オンラインくじ",
@@ -228,9 +227,10 @@
       "name": "ピッコマくじ（piccoma 線上くじ）",
       "url": "https://kuji.piccoma.com/",
       "ok": false,
-      "status": 403,
+      "status": null,
       "hash": null,
-      "changed": false
+      "changed": false,
+      "error": "URLError"
     },
     {
       "name": "くじクリッフェ（kuji-cliffe）",
@@ -270,7 +270,7 @@
       "ok": true,
       "status": 200,
       "hash": "30a2716a8dd95043",
-      "changed": true
+      "changed": false
     },
     {
       "name": "カプくじ（CAPCOM 線上くじ）",
@@ -315,18 +315,18 @@
     {
       "name": "玩具資訊整理的IG主",
       "url": "https://www.instagram.com/doradora7syuu",
-      "ok": true,
-      "status": 200,
-      "hash": "d76dd18bd214509d",
-      "changed": true
+      "ok": false,
+      "status": 429,
+      "hash": null,
+      "changed": false
     },
     {
       "name": "一番賞官方Ig",
       "url": "https://www.instagram.com/ichibankuji",
-      "ok": true,
-      "status": 200,
-      "hash": "0e440716c8e5cf79",
-      "changed": true
+      "ok": false,
+      "status": 429,
+      "hash": null,
+      "changed": false
     }
   ]
 }
