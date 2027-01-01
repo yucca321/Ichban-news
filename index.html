@@ -328,6 +328,7 @@ button:active{transform:scale(.97)}
     <div id="scHumanizer" class="check-panel"></div>
     <div id="scPreview"></div>
     <div class="actions"><button class="btn" id="scConfirm" type="button">確認排程 IG</button>
+    <button class="chipbtn hidden" id="scForce" type="button">還是要發（衝過文案檢驗，照預覽排程）</button>
     <button class="chipbtn" id="scCopyIg" type="button">複製 IG</button>
     <button class="chipbtn" id="scCopyThreads" type="button">複製給安發脆</button></div>
     <div class="actions"><button class="chipbtn" id="scCancel" type="button">取消排程，回到待審</button>
@@ -1998,7 +1999,32 @@ var funnels=typeof funnelSentences==="function"?funnelSentences(d.body):[];
     else if(skeletonCount>2)findings.push({field:"內文",rule:"引流去模板化（同骨架同批 "+skeletonCount+" 次）",excerpt:funnels[0].slice(0,60),suggestion:"同骨架最多 2 次，換提問、場景、梗、揪團或收藏痛點等手法。"});
     if(methodCount>Math.max(12,Math.ceil(batch.length*0.35)))findings.push({field:"內文",rule:"引流去模板化（手法過度集中 "+methodCount+"/"+batch.length+"）",excerpt:funnels[0].slice(0,60),suggestion:"這批引流手法太集中，換較少用的一種。"});
   }
-  return{passed:findings.length===0,findings:findings};
+  /* 2027-01-01 新閘門同步小房間：故事性／品名排除／場景去重／來源不外露（公開版不放私人資料） */
+  var fullText=[d.title,d.hook,d.body].join("\n");
+  [[/你喜歡什麼|你會選誰|你選誰/,"故事性（AI 提問格式）","多聊自己的感覺，不用你喜歡什麼／你會選誰"],
+   [/我會先盯|我會先卡|先盯|先卡/,"故事性（先盯先卡）","換日常場景與個人感想開場"],
+   [/留言告訴我|快來留言|入群告訴我|先報你推/,"故事性（強制回話）","自然引流，不強制留言回話"],
+   [/https?:\/\//,"來源不外露","公開文案不寫來源名稱、標籤與網址，來源只留後台"]].forEach(function(r){
+    var m=fullText.match(r[0]); if(m)findings.push({field:"內文",rule:r[1],excerpt:m[0],suggestion:r[2]});
+  });
+  var sceneWords=(String(d.body||"").match(/包貨|客人|群組|路過|店頭|取貨|拆包|吃飯|滑到|睡前|翻舊|主題曲|拍照|上架|倉庫|清點|櫃子|桌角|展示櫃/g)||[]).length;
+  var feelingWords=(String(d.body||"").match(/我覺得|我喜歡|私心|想到|忍不住|心動|捨不得|開心|期待|回憶/g)||[]).length;
+  if(sceneWords===0||feelingWords===0)findings.push({field:"內文",rule:"故事性（缺日常場景或個人感想）",excerpt:"場景"+sceneWords+"・感想"+feelingWords,suggestion:"日常場景→我對 IP 的想法感想→獎品細節→自然引流；公告型不硬編日常，可按還是要發"});
+  if(typeof DATA!=="undefined"){
+    var stripProper=function(x){return String(x||"").replace(/MASTERLISE( EXTRA)?|MASTER|一番賞|[A-Z]賞|全\d+種/g,"").replace(/[A-Za-z][A-Za-z0-9 ]{2,}/g,"")};
+    var mine=stripProper(d.body), phrases={};
+    for(var i=0;i+6<=mine.length;i++){var ph=mine.slice(i,i+6); if(/[，。！？、\s]/.test(ph))continue; phrases[ph]=1;}
+    var others=DATA.filter(function(x){return x.id!==d.id&&!x.deleted}).slice(0,50), phraseHit=null, phraseCount=0;
+    Object.keys(phrases).forEach(function(ph){var c=others.filter(function(x){return stripProper(x.body).indexOf(ph)>-1}).length; if(c>phraseCount){phraseCount=c;phraseHit=ph;}});
+    if(phraseCount>=5)findings.push({field:"內文",rule:"跨篇重複（品名已排除，文法骨架同批 "+phraseCount+" 篇）",excerpt:phraseHit,suggestion:"換開頭招式與句法，不只換 IP 名"});
+    var sceneOf=function(x){return /櫃子|空格|桌角|展示櫃|桌子放不下/.test(x||"")};
+    if(sceneOf(d.body)){
+      var near10=others.slice(0,10).filter(function(x){return sceneOf(x.body)}).length;
+      var near50=others.filter(function(x){return sceneOf(x.body)}).length;
+      if(near10>2||near50>3)findings.push({field:"內文",rule:"場景道具去重（近10篇"+near10+"、近50篇"+near50+"）",excerpt:"櫃子／桌角同義合併",suggestion:"換整個場景（包貨、取貨拆包、路過店頭等），換同義詞不算"});
+    }
+  }
+  return{passed:findings.length<=1,findings:findings,blocking:Math.max(0,findings.length-1)};
 }
 function logLedger(d,result,event){
   state.ledger.unshift({at:new Date().toISOString(),title:d.title,event:event,
@@ -2037,16 +2063,21 @@ function renderSchedulePreview(d){
     +'<p class="hook">'+esc(threadsText(d))+'</p>'
     +'<p class="preview-note">靜態 HTML5 不能自己登入 IG 自動發文：排程先記在這台裝置，到期會提醒，穆穆按「複製 IG」或「複製給安發脆」貼出；主房間排程才是到期直接發。</p>';
   document.getElementById("scConfirm").disabled=!check.passed;
-  document.getElementById("scConfirm").textContent=check.passed?"確認排程 IG":"humanizer 檢查未過，改好再排程";
+  document.getElementById("scConfirm").textContent=check.passed?(check.findings.length?"剩 1 項提醒，照樣可排程":"確認排程 IG"):"humanizer 檢查未過（"+check.findings.length+" 項）";
+  var forceBtn=document.getElementById("scForce");
+  if(forceBtn){forceBtn.classList.toggle("hidden",check.passed);forceBtn.textContent="還是要發（衝過文案檢驗 "+check.findings.length+" 項，照預覽排程）";}
   return check;
 }
 document.getElementById("scTopic").addEventListener("input",function(){
   var d=DATA.find(function(x){return x.id===scheduleId});if(d)renderSchedulePreview(d);
 });
+var scForceAnyway=false;
+document.getElementById("scForce").addEventListener("click",function(){scForceAnyway=true;document.getElementById("scConfirm").disabled=false;document.getElementById("scConfirm").click();});
 document.getElementById("scConfirm").addEventListener("click",function(){
   var d=DATA.find(function(x){return x.id===scheduleId});if(!d)return;
-  var check=humanizerCheck(d);logLedger(d,check,"schedule");
-  if(!check.passed){toast("humanizer 檢查未過，先改好再排程");renderSchedulePreview(d);return;}
+  var check=humanizerCheck(d);logLedger(d,check,scForceAnyway?"schedule_forced_anyway":"schedule");
+  if(!check.passed&&!scForceAnyway){toast("humanizer 檢查未過，先改好或按還是要發");renderSchedulePreview(d);return;}
+  scForceAnyway=false;
   var when=document.getElementById("scWhen").value;
   if(!when){toast("先選發佈時間喔");return;}
  var nextTopic=document.getElementById("scTopic").value.trim().replace(/^#+/,"");
